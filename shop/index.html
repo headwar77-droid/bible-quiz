@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>코디 캐시백 쇼퍼</title>
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M22 26v-5a10 10 0 0 1 20 0v5' fill='none' stroke='%23E2554A' stroke-width='4.5' stroke-linecap='round'/%3E%3Crect x='11' y='24' width='42' height='32' rx='9' fill='%23E2554A'/%3E%3Ccircle cx='32' cy='40' r='8' fill='%23FFF4EC'/%3E%3Cpath d='M32 45c-3.2-2.3-5.2-4.1-5.2-6.5a3 3 0 0 1 5.2-1.7 3 3 0 0 1 5.2 1.7c0 2.4-2 4.2-5.2 6.5z' fill='%23E2554A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+/*
+  Three things this page could be:
+  1) Warm boutique dressing room & styling board (#FAF7F2 warm ivory, #D9483B coral price tag, #B87D0B gold cashback coin)
+  2) Neon arcade street-style pop-up (#161320 deep plum, neon mint/pink)
+  3) Department store VIP silver receipt (#F4F6F9 cool gray, monochrome)
+  Chosen: Warm boutique dressing room & styling board — fits fashion coordination + flex/value shopping + family chance in light and dark mode.
+*/
+:root {
+  --bg: #FAF7F2;
+  --surface: #FFFFFF;
+  --surface-2: #F3EEE6;
+  --ink: #1F1B18;
+  --muted: #6E655E;
+  --border: #E6DFD5;
+  --accent: #D9483B;
+  --accent-ink: #FFFFFF;
+  --gold: #B87D0B;
+  --gold-bg: #FDF4DC;
+  --good: #1F7A4C;
+  --good-bg: #E7F6EE;
+  --warn: #B45309;
+  --warn-bg: #FEF3C7;
+  --flex: #6D28D9;
+  --flex-bg: #F3E8FF;
+  --shadow: 0 2px 10px rgba(31, 27, 24, 0.06);
+  --radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18161C;
+    --surface: #232029;
+    --surface-2: #2D2935;
+    --ink: #F5F1EC;
+    --muted: #B0A8A0;
+    --border: #383342;
+    --accent: #F06454;
+    --accent-ink: #18161C;
+    --gold: #F5C451;
+    --gold-bg: #362C14;
+    --good: #4ADE80;
+    --good-bg: #163324;
+    --warn: #FBBF24;
+    --warn-bg: #3A2B12;
+    --flex: #C4B5FD;
+    --flex-bg: #2E1F47;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 16px 16px 24px;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand svg { width: 36px; height: 36px; display: block; flex: none; }
+.brand-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.pill.cash { background: var(--gold-bg); color: var(--gold); border-color: transparent; }
+.pill.streak { background: var(--good-bg); color: var(--good); border-color: transparent; }
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.tab-btn {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab-btn:active { transform: scale(0.98); }
+.tab-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.mission-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.mission-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.mission-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mission-round {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.mode-badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+.mode-badge.value { background: var(--good-bg); color: var(--good); }
+.mode-badge.flex { background: var(--flex-bg); color: var(--flex); }
+.mode-badge.style { background: var(--gold-bg); color: var(--gold); }
+
+.mission-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 22px;
+  margin: 4px 0;
+}
+.mission-desc { font-size: 14px; color: var(--muted); margin: 0; }
+.mission-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.mtag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.reroll-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.play-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 720px) {
+  .play-grid {
+    grid-template-columns: 1.45fr 1fr;
+    align-items: start;
+  }
+}
+
+.cat-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+.cat-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cat-chip.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.rack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+  transition: transform 0.08s ease, border-color 0.15s ease;
+}
+.item-card:active { transform: scale(0.98); }
+.item-card.selected {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+.item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.item-cat { font-size: 11px; font-weight: 700; color: var(--muted); }
+.item-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+.item-card.selected .item-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.item-img-wrap {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.item-img-wrap svg { width: 56px; height: 56px; display: block; }
+.item-img-wrap img { max-height: 58px; max-width: 58px; object-fit: contain; }
+.item-name { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.item-price { font-size: 14px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+.item-price.lux { color: var(--flex); }
+.item-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.itag {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.board {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.board-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 18px;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.slot {
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg);
+}
+.slot.filled {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+.slot svg { width: 34px; height: 34px; display: block; margin-bottom: 4px; flex: none; }
+.slot img { width: 32px; height: 32px; object-fit: contain; margin-bottom: 4px; }
+.slot-name { font-weight: 700; font-size: 12px; line-height: 1.25; }
+.slot-price { font-size: 11px; color: var(--accent); font-weight: 700; }
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.summary-row strong { font-size: 16px; }
+.warn-msg {
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin: 8px 0;
+}
+.pay-btn {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.pay-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Family Chance Box */
+.chance-box {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+.chance-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.chance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.chance-btn {
+  min-height: 48px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--gold-bg);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+}
+.chance-btn:active { transform: scale(0.97); }
+.chance-toast {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--good-bg);
+  color: var(--good);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.result-box {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.result-grade {
+  display: inline-block;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 28px;
+  padding: 4px 14px;
+  border-radius: 12px;
+  background: var(--gold-bg);
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.result-grade.S { background: var(--good-bg); color: var(--good); }
+.result-grade.A { background: var(--gold-bg); color: var(--gold); }
+.result-score { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.result-comment { font-size: 14px; color: var(--ink); margin: 0 0 12px; }
+.receipt {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.receipt-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.receipt-line.net {
+  border-top: 1px dashed var(--border);
+  padding-top: 6px;
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: 15px;
+}
+.next-btn {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wardrobe-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media (min-width: 600px) {
+  .wardrobe-stats { grid-template-columns: repeat(4, 1fr); }
+}
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.stat-val { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; color: var(--accent); }
+.stat-lbl { font-size: 12px; color: var(--muted); }
+.history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.hist-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hud">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M22 27v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#E2554A" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="11" y="24" width="42" height="32" rx="9" fill="#E2554A"/>
+        <circle cx="32" cy="40" r="8" fill="#FFF4EC"/>
+        <path d="M32 45c-3.2-2.3-5.2-4.1-5.2-6.5a3 3 0 0 1 5.2-1.7 3 3 0 0 1 5.2 1.7c0 2.4-2 4.2-5.2 6.5z" fill="#E2554A"/>
+      </svg>
+      <div class="brand-title">코디 캐시백 쇼퍼</div>
+    </div>
+    <div class="hud-stats">
+      <span class="pill cash" id="cashPill">💰 ₩120,000</span>
+      <span class="pill streak" id="streakPill">🔥 0연속</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button type="button" class="tab-btn active" id="tabPlay" onclick="switchTab('play')">🛍️ 쇼핑 · 코디하기</button>
+    <button type="button" class="tab-btn" id="tabWardrobe" onclick="switchTab('wardrobe')">👗 내 옷장 · 기록</button>
+  </nav>
+
+  <section id="viewPlay">
+    <div id="resultBox" class="result-box hidden"></div>
+
+    <div class="mission-card" id="missionCard">
+      <div class="mission-head">
+        <div>
+          <div class="mission-badges">
+            <span class="mission-round" id="missionRound">ROUND 1</span>
+            <span class="mode-badge value" id="missionMode">가성비 쇼핑</span>
+          </div>
+          <h1 class="mission-title" id="missionTitle">오늘의 코디 미션</h1>
+          <p class="mission-desc" id="missionDesc"></p>
+        </div>
+        <button type="button" class="reroll-btn" onclick="skipMission()">새 미션</button>
+      </div>
+      <div class="mission-tags" id="missionTags"></div>
+    </div>
+
+    <div class="play-grid">
+      <div style="min-width:0">
+        <div class="cat-strip">
+          <button type="button" class="cat-chip active" data-cat="all" onclick="setCat('all')">전체</button>
+          <button type="button" class="cat-chip" data-cat="top" onclick="setCat('top')">상의·아우터</button>
+          <button type="button" class="cat-chip" data-cat="bottom" onclick="setCat('bottom')">하의·원피스</button>
+          <button type="button" class="cat-chip" data-cat="shoes" onclick="setCat('shoes')">신발</button>
+          <button type="button" class="cat-chip" data-cat="acc" onclick="setCat('acc')">소품</button>
+        </div>
+        <div class="rack-grid" id="rackGrid"></div>
+      </div>
+
+      <aside class="board">
+        <h2 class="board-title">
+          <span>🪞 내 착장 보드</span>
+          <span id="pickCount" style="font-size:14px;color:var(--muted);font-family:Pretendard,sans-serif;">0/4 선택</span>
+        </h2>
+        <div class="slots" id="slotsGrid"></div>
+        <div class="summary-row">
+          <span>결제 예정 금액</span>
+          <strong id="totalCost">₩0</strong>
+        </div>
+        <div class="summary-row">
+          <span>결제 후 남는 돈</span>
+          <span id="remainCash">₩120,000</span>
+        </div>
+        <div id="warnBox" class="warn-msg hidden"></div>
+        <button type="button" class="pay-btn" id="payBtn" onclick="checkoutOutfit()" disabled>
+          아이템을 2개 이상 골라주세요
+        </button>
+
+        <div class="chance-box">
+          <div class="chance-title">💳 돈이 부족할 땐 가족 찬스!</div>
+          <div class="chance-grid">
+            <button type="button" class="chance-btn" onclick="useChance('husband')">👨 남편 찬스<br>+5만원</button>
+            <button type="button" class="chance-btn" onclick="useChance('mom')">👩 엄마 찬스<br>+6만원</button>
+            <button type="button" class="chance-btn" onclick="useChance('dad')">🧔 아빠 찬스<br>+8만원</button>
+          </div>
+          <div id="chanceToast" class="chance-toast hidden"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="viewWardrobe" class="hidden">
+    <div class="wardrobe-stats">
+      <div class="stat-box">
+        <div class="stat-val" id="statCollected">0/18</div>
+        <div class="stat-lbl">수집한 아이템</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statBest">0점</div>
+        <div class="stat-lbl">최고 코디 점수</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statCashback">₩0</div>
+        <div class="stat-lbl">누적 캐시백</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statChance">0회</div>
+        <div class="stat-lbl">가족 찬스 사용</div>
+      </div>
+    </div>
+
+    <h3 style="margin:0 0 8px;font-size:16px;">수집한 아이템</h3>
+    <div class="rack-grid" id="wardrobeGrid"></div>
+
+    <h3 style="margin:18px 0 8px;font-size:16px;">최근 쇼핑 영수증</h3>
+    <div class="history-list" id="historyList"></div>
+  </section>
+</div>
+
+<script>
+const ICONS = {
+  'striped-tee': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 10 12 16 6 28l8 4 6-8v32h24V24l6 8 8-4-6-12-12-6c-2 5-5 7-10 7s-8-2-10-7z" fill="#FFF7ED" stroke="#D8CBB8" stroke-width="2" stroke-linejoin="round"/><path d="M22 35h20M22 42h20M22 49h20" stroke="#E2554A" stroke-width="4" stroke-linecap="round"/><path d="M24 10c2 5 5 7 10 7s8-2 10-7" fill="none" stroke="#E2554A" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  'sweater': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 10 11 15 5 31l9 3 6-9v31h24V25l6 9 9-3-6-16-13-5c-2 4-5 6-10 6s-8-2-10-6z" fill="#F2B84B" stroke="#C98A1E" stroke-width="2" stroke-linejoin="round"/><path d="M24 10c2 4 5 6 10 6s8-2 10-6" fill="none" stroke="#C98A1E" stroke-width="2.5" stroke-linecap="round"/><path d="M20 35l4 4 4-4 4 4 4-4 4 4 4-4M20 45l4 4 4-4 4 4 4-4 4 4 4-4" fill="none" stroke="#B97C12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 55h24" stroke="#C98A1E" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  'denim-jacket': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 10 12 16 7 29l7 4 6-8v31h24V25l6 8 7-4-5-13-12-6-8 12z" fill="#4A82C2" stroke="#2F5F99" stroke-width="2" stroke-linejoin="round"/><path d="M24 10l6 14-6 4M40 10l-6 14 6 4" fill="none" stroke="#2F5F99" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 24v32" stroke="#2F5F99" stroke-width="2.2"/><circle cx="32" cy="30" r="1.8" fill="#F4D47C"/><circle cx="32" cy="39" r="1.8" fill="#F4D47C"/><circle cx="32" cy="48" r="1.8" fill="#F4D47C"/><rect x="22" y="40" width="8" height="8" rx="1.5" fill="none" stroke="#2F5F99" stroke-width="1.8"/><rect x="34" y="40" width="8" height="8" rx="1.5" fill="none" stroke="#2F5F99" stroke-width="1.8"/></svg>`,
+  'blazer': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 10 12 16 7 29l7 4 6-8v31h24V25l6 8 7-4-5-13-12-6z" fill="#4A4458" stroke="#2E2A38" stroke-width="2" stroke-linejoin="round"/><path d="M26 10 32 26 38 10z" fill="#FFF7ED"/><path d="M24 10l8 16-7 6-5-10zM40 10l-8 16 7 6 5-10z" fill="#6B637E" stroke="#2E2A38" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 26v30" stroke="#2E2A38" stroke-width="2"/><circle cx="35.5" cy="37" r="1.8" fill="#F2C14E"/><circle cx="35.5" cy="45" r="1.8" fill="#F2C14E"/><rect x="40" y="38" width="7" height="4" rx="1" fill="#E2554A"/></svg>`,
+  'jeans': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M19 10h26l3 46H36l-4-26-4 26H16z" fill="#4B7FBF" stroke="#2F5F99" stroke-width="2" stroke-linejoin="round"/><rect x="19" y="10" width="26" height="7" fill="#35639B"/><path d="M32 17v13" stroke="#2F5F99" stroke-width="2"/><path d="M22 23c2 3 5 4 8 4M42 23c-2 3-5 4-8 4" fill="none" stroke="#F4D47C" stroke-width="1.8" stroke-linecap="round"/><path d="M18 52h14M36 52h13" stroke="#F4D47C" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 3"/><circle cx="32" cy="13.5" r="1.6" fill="#F4D47C"/></svg>`,
+  'dress': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17V8M39 17V8" stroke="#9B55B8" stroke-width="3" stroke-linecap="round"/><path d="M22 16h20l-2 14H24z" fill="#C77DE0" stroke="#9B55B8" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 30h16l14 26c-6 3-12-1-18 2-6-3-12 1-18-2z" fill="#C77DE0" stroke="#9B55B8" stroke-width="2" stroke-linejoin="round"/><path d="M24 30h16" stroke="#9B55B8" stroke-width="3"/><path d="M30 37c-1 8-2 13-4 18M40 37c-1 8 0 13 2 18" fill="none" stroke="#EBC7F5" stroke-width="2" stroke-linecap="round"/></svg>`,
+  'socks': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M34 14h12v26h10a7 7 0 0 1 0 14H34z" fill="#F2B84B" stroke="#C98A1E" stroke-width="2" stroke-linejoin="round"/><rect x="34" y="14" width="12" height="6" fill="#FFF7ED"/><path d="M14 10h16v30h10a7 7 0 0 1 0 14H14z" fill="#E2554A" stroke="#B33A30" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="10" width="16" height="7" fill="#FFF7ED"/><path d="M14 26h16M14 32h16" stroke="#FFF7ED" stroke-width="3"/></svg>`,
+  'sneakers': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 44c0-6 5-9 11-10l8-10c2-3 7-3 9 1l4 7c8 1 17 4 22 10 2 3 0 6-4 6H10c-3 0-4-2-4-4z" fill="#FFF7ED" stroke="#C9BCAE" stroke-width="2" stroke-linejoin="round"/><path d="M6 44h52v6c0 3-2 4-5 4H11c-3 0-5-2-5-4z" fill="#E2554A"/><path d="M26 25l6 4M29 22l6 4M25 30l5 3" stroke="#C9BCAE" stroke-width="2" stroke-linecap="round"/><path d="M38 34c-3 3-7 4-11 4" fill="none" stroke="#C9BCAE" stroke-width="2" stroke-linecap="round"/></svg>`,
+  'high-heels': `<svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M7 52 11 28c1-6 7-8 11-4 5 6 13 10 22 12 8 2 14 6 16 12l1 4zM14 52c3-8 15-9 26-6v6z" fill="#9B55B8" stroke="#6E3A8A" stroke-width="2" stroke-linejoin="round"/><path d="M22 27c4 4 8 6 13 8" fill="none" stroke="#EBC7F5" stroke-width="2" stroke-linecap="round"/><path d="M50 24l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#F2C14E"/></svg>`,
+  'hiking-boots': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 10h18v28h12c6 0 10 4 10 10H12V30c0-4 4-6 4-10z" fill="#8A5A3B" stroke="#5E3A22" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="48" width="50" height="8" rx="2" fill="#3A2A20"/><rect x="16" y="10" width="18" height="6" fill="#6B4227"/><path d="M34 29h10M34 35h12M34 41h14" stroke="#FFF7ED" stroke-width="2.4" stroke-linecap="round"/><path d="M50 10c3 4 5 6 5 8a5 5 0 0 1-10 0c0-2 2-4 5-8z" fill="#5CA7E0"/><circle cx="58" cy="24" r="2.4" fill="#5CA7E0"/></svg>`,
+  'handbag': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M21 27v-6a11 11 0 0 1 22 0v6" fill="none" stroke="#A66B32" stroke-width="4.5" stroke-linecap="round"/><rect x="9" y="26" width="46" height="32" rx="9" fill="#C98A4B" stroke="#A66B32" stroke-width="2"/><path d="M14 34c2-4 6-5 10-5h16c4 0 8 1 10 5" fill="none" stroke="#E0A96C" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 5"/><rect x="27" y="34" width="10" height="11" rx="3" fill="#F2C14E" stroke="#B88A1E" stroke-width="1.5"/><path d="M32 34v11" stroke="#B88A1E" stroke-width="1.5"/></svg>`,
+  'sunglasses': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 26h8M52 26h8" stroke="#F2C14E" stroke-width="4" stroke-linecap="round"/><rect x="10" y="20" width="19" height="16" rx="8" fill="#3B3550" stroke="#F2C14E" stroke-width="3"/><rect x="35" y="20" width="19" height="16" rx="8" fill="#3B3550" stroke="#F2C14E" stroke-width="3"/><path d="M29 27c1-4 5-4 6 0" fill="none" stroke="#F2C14E" stroke-width="3" stroke-linecap="round"/><path d="M15 24l5 8M40 24l5 8" stroke="#FFF" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  'cap': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 34c0-13 10-22 22-22s22 9 22 22z" fill="#4A82C2" stroke="#2F5F99" stroke-width="2" stroke-linejoin="round"/><path d="M30 31c16 0 28 3 30 9-8 4-20 4-30 1z" fill="#35639B" stroke="#2F5F99" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="12" r="3" fill="#2F5F99"/><path d="M32 15v19M22 21c1 4 1 9 1 13" fill="none" stroke="#2F5F99" stroke-width="1.8" opacity="0.6"/></svg>`,
+  'watch': `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="25" y="2" width="14" height="16" rx="3" fill="#8A5A3B"/><rect x="25" y="46" width="14" height="16" rx="3" fill="#8A5A3B"/><path d="M25 10h14M25 54h14" stroke="#5E3A22" stroke-width="1.6"/><circle cx="32" cy="32" r="16" fill="#F2C14E" stroke="#B88A1E" stroke-width="2"/><circle cx="32" cy="32" r="11.5" fill="#FFF8EC"/><path d="M32 24v3M32 37v3M24 32h3M37 32h3" stroke="#B88A1E" stroke-width="1.8" stroke-linecap="round"/><path d="M32 32V25M32 32l5 3" stroke="#2E2A38" stroke-width="2.2" stroke-linecap="round"/><rect x="47" y="29" width="4" height="6" rx="1.5" fill="#F2C14E" stroke="#B88A1E" stroke-width="1.2"/></svg>`,
+  'scarf': `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="8" width="18" height="46" rx="4" fill="#FFF0E0" stroke="#D8CBB8" stroke-width="2"/><path d="M27 22h18M27 34h18M27 46h18M36 8v46" stroke="#F2B84B" stroke-width="2.2" opacity="0.85"/><rect x="15" y="14" width="18" height="42" rx="4" fill="#FFE6DC" stroke="#D8CBB8" stroke-width="2"/><path d="M15 24h18M15 36h18M15 48h18M24 14v42" stroke="#E2554A" stroke-width="2.2" opacity="0.75"/><path d="M17 55v6M22 55v6M27 55v6M33 53v6M38 53v6M43 53v6" stroke="#D8CBB8" stroke-width="2" stroke-linecap="round"/></svg>`,
+  'umbrella': `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34C10 19 20 10 32 10s22 9 24 24c-4 4-8 4-12 0-4 4-8 4-12 0-4 4-8 4-12 0-4 4-8 4-12 0z" fill="#CDEBFB" stroke="#4E9AD0" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 10v24" stroke="#4E9AD0" stroke-width="2"/><path d="M20 15c-3 5-4 11-4 19M44 15c3 5 4 11 4 19" fill="none" stroke="#4E9AD0" stroke-width="1.6" opacity="0.7"/><path d="M32 34v18a5 5 0 0 0 10 0" fill="none" stroke="#E2554A" stroke-width="4" stroke-linecap="round"/></svg>`,
+  'perfume': `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="26" y="6" width="12" height="10" rx="3" fill="#F2C14E" stroke="#B88A1E" stroke-width="1.6"/><rect x="29" y="16" width="6" height="8" fill="#D8CBB8"/><rect x="15" y="24" width="34" height="34" rx="8" fill="#FBE3EF" stroke="#D98CB5" stroke-width="2"/><rect x="20" y="34" width="24" height="19" rx="4" fill="#E58BB8"/><path d="M22 30h20" stroke="#FFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M46 12c2-2 5-2 6 0M52 18c2 0 4 2 4 4" fill="none" stroke="#D98CB5" stroke-width="2" stroke-linecap="round"/><path d="M25 43c2-2 5-2 7 0M31 49c2-2 5-2 7 0" stroke="#FBE3EF" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`,
+  'ring-box': `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="40" r="14" fill="none" stroke="#F2C14E" stroke-width="6"/><path d="M32 8l9 8-9 10-9-10z" fill="#BFE6FA" stroke="#6DB6DF" stroke-width="1.8" stroke-linejoin="round"/><path d="M23 16h18M32 8l-4 8 4 10 4-10z" fill="none" stroke="#E3F5FF" stroke-width="1.6"/><path d="M50 14l1.4 3.6L55 19l-3.6 1.4L50 24l-1.4-3.6L45 19l3.6-1.4z" fill="#F2C14E"/><path d="M13 20l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#F2C14E"/></svg>`
+};
+
+const ITEMS = [
+  // top
+  { id: 'striped-tee', cat: 'top', catLabel: '상의·아우터', name: '스트라이프 티셔츠', price: 24000, tags: ['가성비', '캐주얼', '꾸안꾸', '산책'] },
+  { id: 'sweater', cat: 'top', catLabel: '상의·아우터', name: '포근 니트 스웨터', price: 42000, tags: ['데이트', '카페', '따뜻함', '가을'] },
+  { id: 'denim-jacket', cat: 'top', catLabel: '상의·아우터', name: '데님 재킷', price: 54000, tags: ['캐주얼', '피크닉', '꾸안꾸', '활동적'] },
+  { id: 'blazer', cat: 'top', catLabel: '상의·아우터', name: '디자이너 테일러드 블레이저', price: 118000, tags: ['플렉스', '포멀', '미팅', '하객룩', '격식'], lux: true },
+  // bottom
+  { id: 'jeans', cat: 'bottom', catLabel: '하의·원피스', name: '스트레이트 데님 팬츠', price: 38000, tags: ['가성비', '캐주얼', '산책', '피크닉', '꾸안꾸'] },
+  { id: 'dress', cat: 'bottom', catLabel: '하의·원피스', name: '실크 플레어 원피스', price: 105000, tags: ['플렉스', '데이트', '하객룩', '포멀', '우아함'], lux: true },
+  { id: 'socks', cat: 'bottom', catLabel: '하의·원피스', name: '포인트 롱 삭스 세트', price: 14000, tags: ['가성비', '캐주얼', '산책', '포인트'] },
+  // shoes
+  { id: 'sneakers', cat: 'shoes', catLabel: '신발', name: '데일리 스니커즈', price: 49000, tags: ['가성비', '캐주얼', '산책', '피크닉', '꾸안꾸', '활동적'] },
+  { id: 'high-heels', cat: 'shoes', catLabel: '신발', name: '명품 시그니처 하이힐', price: 125000, tags: ['플렉스', '포멀', '하객룩', '미팅', '우아함', '격식'], lux: true },
+  { id: 'hiking-boots', cat: 'shoes', catLabel: '신발', name: '방수 워커 부츠', price: 62000, tags: ['비오는날', '활동적', '가을', '산책'] },
+  // acc
+  { id: 'handbag', cat: 'acc', catLabel: '소품', name: '하이엔드 레더 핸드백', price: 145000, tags: ['플렉스', '포멀', '하객룩', '미팅', '데이트', '우아함'], lux: true },
+  { id: 'sunglasses', cat: 'acc', catLabel: '소품', name: '레트로 선글라스', price: 29000, tags: ['가성비', '피크닉', '여행', '꾸안꾸', '포인트'] },
+  { id: 'cap', cat: 'acc', catLabel: '소품', name: '볼캡 모자', price: 22000, tags: ['가성비', '캐주얼', '산책', '피크닉', '꾸안꾸'] },
+  { id: 'watch', cat: 'acc', catLabel: '소품', name: '럭셔리 클래식 손목시계', price: 135000, tags: ['플렉스', '미팅', '포멀', '격식', '데이트'], lux: true },
+  { id: 'scarf', cat: 'acc', catLabel: '소품', name: '체크 머플러', price: 26000, tags: ['가성비', '가을', '따뜻함', '카페'] },
+  { id: 'umbrella', cat: 'acc', catLabel: '소품', name: '투명 우산', price: 15000, tags: ['가성비', '비오는날', '카페'] },
+  { id: 'perfume', cat: 'acc', catLabel: '소품', name: '니치 향수 보틀', price: 98000, tags: ['플렉스', '데이트', '우아함', '하객룩'], lux: true },
+  { id: 'ring-box', cat: 'acc', catLabel: '소품', name: '골드 링 포인트', price: 89000, tags: ['플렉스', '포인트', '데이트', '우아함'], lux: true }
+];
+
+const MISSIONS = [
+  {
+    mode: 'value', modeLabel: '가성비 쇼핑',
+    title: '알뜰살뜰 동네 마실 꾸안꾸 룩',
+    desc: '12만 원 이하로 알차고 센스 있게 꾸며보세요! 가성비 넘치면 캐시백 대박!',
+    tags: ['가성비', '꾸안꾸', '캐주얼', '산책'],
+    rule: 'max', budgetTarget: 120000
+  },
+  {
+    mode: 'flex', modeLabel: '플렉스 쇼핑',
+    title: '오늘은 내가 주인공! VIP 하객 플렉스',
+    desc: '아낌없이 35만 원 이상 럭셔리 플렉스! 제대로 힘주면 왕창 캐시백!',
+    tags: ['플렉스', '하객룩', '포멀', '우아함', '격식'],
+    rule: 'min', budgetTarget: 350000
+  },
+  {
+    mode: 'style', modeLabel: '상황 맞춤 코디',
+    title: '비 오는 날 카페 브런치 감성 룩',
+    desc: '빗길에도 끄떡없고 카페에서 분위기 나는 따뜻한 코디!',
+    tags: ['비오는날', '카페', '따뜻함', '가을'],
+    rule: 'max', budgetTarget: 180000
+  },
+  {
+    mode: 'flex', modeLabel: '플렉스 쇼핑',
+    title: '성공적인 첫 미팅! 프리미엄 비즈니스 룩',
+    desc: '28만 원 이상 고급 아이템으로 신뢰감과 품격을 보여주세요!',
+    tags: ['플렉스', '미팅', '포멀', '격식'],
+    rule: 'min', budgetTarget: 280000
+  },
+  {
+    mode: 'value', modeLabel: '가성비 쇼핑',
+    title: '한강 피크닉 알뜰 나들이 코디',
+    desc: '14만 원 이하 가성비 아이템으로 사진 잘 나오는 피크닉 룩 완성!',
+    tags: ['가성비', '피크닉', '캐주얼', '활동적', '포인트'],
+    rule: 'max', budgetTarget: 140000
+  },
+  {
+    mode: 'style', modeLabel: '상황 맞춤 코디',
+    title: '설레는 저녁 로맨틱 데이트 룩',
+    desc: '분위기 있고 우아한 데이트 스타일링으로 심쿵 점수 노려보세요!',
+    tags: ['데이트', '우아함', '따뜻함', '포인트'],
+    rule: 'max', budgetTarget: 260000
+  }
+];
+
+const CHANCES = {
+  husband: { amount: 50000, msg: '👨 남편 찬스 발동! "여보 이번만이야~ 예쁜 거 사!" (+₩50,000)' },
+  mom:     { amount: 60000, msg: '👩 엄마 찬스 발동! "엄마가 몰래 쏴줄게, 맛있는 것도 먹고!" (+₩60,000)' },
+  dad:     { amount: 80000, msg: '🧔 아빠 찬스 발동! "우리 딸 기죽지 말고 플렉스해!" (+₩80,000)' }
+};
+
+const K = {
+  cash: 'sc_cash',
+  round: 'sc_round',
+  streak: 'sc_streak',
+  best: 'sc_best',
+  totalCb: 'sc_total_cb',
+  chanceCnt: 'sc_chance_cnt',
+  wardrobe: 'sc_wardrobe',
+  history: 'sc_history',
+  missionIdx: 'sc_mission_idx'
+};
+
+function readNum(key, def) {
+  const v = localStorage.getItem(key);
+  return v === null ? def : Number(v);
+}
+function readJson(key, def) {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? JSON.parse(v) : def;
+  } catch { return def; }
+}
+
+let state = {
+  cash: readNum(K.cash, 120000),
+  round: readNum(K.round, 1),
+  streak: readNum(K.streak, 0),
+  best: readNum(K.best, 0),
+  totalCb: readNum(K.totalCb, 0),
+  chanceCnt: readNum(K.chanceCnt, 0),
+  wardrobe: readJson(K.wardrobe, []),
+  history: readJson(K.history, []),
+  missionIdx: readNum(K.missionIdx, 0)
+};
+
+let currentCat = 'all';
+let selected = { top: null, bottom: null, shoes: null, acc: null };
+
+function fmt(n) { return '₩' + Math.round(n).toLocaleString('ko-KR'); }
+
+function saveState() {
+  localStorage.setItem(K.cash, String(state.cash));
+  localStorage.setItem(K.round, String(state.round));
+  localStorage.setItem(K.streak, String(state.streak));
+  localStorage.setItem(K.best, String(state.best));
+  localStorage.setItem(K.totalCb, String(state.totalCb));
+  localStorage.setItem(K.chanceCnt, String(state.chanceCnt));
+  localStorage.setItem(K.wardrobe, JSON.stringify(state.wardrobe));
+  localStorage.setItem(K.history, JSON.stringify(state.history.slice(0, 20)));
+  localStorage.setItem(K.missionIdx, String(state.missionIdx));
+}
+
+function renderHud() {
+  document.getElementById('cashPill').textContent = '💰 ' + fmt(state.cash);
+  document.getElementById('streakPill').textContent = '🔥 ' + state.streak + '연속';
+}
+
+function renderMission() {
+  const m = MISSIONS[state.missionIdx % MISSIONS.length];
+  document.getElementById('missionRound').textContent = 'ROUND ' + state.round;
+  const badge = document.getElementById('missionMode');
+  badge.textContent = m.modeLabel;
+  badge.className = 'mode-badge ' + m.mode;
+  document.getElementById('missionTitle').textContent = m.title;
+  document.getElementById('missionDesc').textContent = m.desc;
+  document.getElementById('missionTags').innerHTML = m.tags.map(t => `<span class="mtag">#${t}</span>`).join('');
+}
+
+function setCat(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === cat);
+  });
+  renderRack();
+}
+
+function renderRack() {
+  const list = currentCat === 'all' ? ITEMS : ITEMS.filter(i => i.cat === currentCat);
+  document.getElementById('rackGrid').innerHTML = list.map(item => {
+    const isSel = selected[item.cat] && selected[item.cat].id === item.id;
+    return `
+      <button type="button" class="item-card ${isSel ? 'selected' : ''}" onclick="toggleItem('${item.id}')">
+        <div class="item-top">
+          <span class="item-cat">${item.catLabel}</span>
+          <span class="item-check">${isSel ? '✓' : ''}</span>
+        </div>
+        <div class="item-img-wrap">
+          ${ICONS[item.id]}
+        </div>
+        <div class="item-name">${item.name}</div>
+        <div class="item-price ${item.lux ? 'lux' : ''}">${fmt(item.price)}</div>
+        <div class="item-tags">
+          ${item.tags.slice(0, 3).map(t => `<span class="itag">#${t}</span>`).join('')}
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+function toggleItem(id) {
+  const item = ITEMS.find(i => i.id === id);
+  if (!item) return;
+  if (selected[item.cat] && selected[item.cat].id === id) {
+    selected[item.cat] = null;
+  } else {
+    selected[item.cat] = item;
+  }
+  renderRack();
+  renderBoard();
+}
+
+function renderBoard() {
+  const slotsMeta = [
+    { key: 'top', label: '상의·아우터' },
+    { key: 'bottom', label: '하의·원피스' },
+    { key: 'shoes', label: '신발' },
+    { key: 'acc', label: '소품' }
+  ];
+  const picked = Object.values(selected).filter(Boolean);
+  const total = picked.reduce((s, i) => s + i.price, 0);
+  const remain = state.cash - total;
+
+  document.getElementById('pickCount').textContent = picked.length + '/4 선택';
+  document.getElementById('totalCost').textContent = fmt(total);
+  document.getElementById('remainCash').textContent = fmt(remain);
+
+  document.getElementById('slotsGrid').innerHTML = slotsMeta.map(s => {
+    const it = selected[s.key];
+    if (!it) return `<div class="slot">${s.label}<br>비어 있음</div>`;
+    return `
+      <div class="slot filled" onclick="toggleItem('${it.id}')" title="탭해서 빼기">
+        ${ICONS[it.id]}
+        <div class="slot-name">${it.name}</div>
+        <div class="slot-price">${fmt(it.price)}</div>
+      </div>
+    `;
+  }).join('');
+
+  const warnBox = document.getElementById('warnBox');
+  const payBtn = document.getElementById('payBtn');
+
+  if (picked.length < 2) {
+    warnBox.classList.add('hidden');
+    payBtn.disabled = true;
+    payBtn.textContent = '아이템을 2개 이상 골라주세요';
+  } else if (remain < 0) {
+    warnBox.classList.remove('hidden');
+    warnBox.textContent = `₩${Math.abs(remain).toLocaleString('ko-KR')} 부족해요! 아래 가족 찬스를 쓰거나 아이템을 바꿔보세요.`;
+    payBtn.disabled = true;
+    payBtn.textContent = '잔액 부족 — 가족 찬스 써볼까요?';
+  } else {
+    warnBox.classList.add('hidden');
+    payBtn.disabled = false;
+    payBtn.textContent = `${fmt(total)} 결제하고 캐시백 받기`;
+  }
+}
+
+function useChance(who) {
+  const c = CHANCES[who];
+  if (!c) return;
+  state.cash += c.amount;
+  state.chanceCnt += 1;
+  saveState();
+  renderHud();
+  renderBoard();
+  const toast = document.getElementById('chanceToast');
+  toast.textContent = c.msg;
+  toast.classList.remove('hidden');
+}
+
+function checkoutOutfit() {
+  const picked = Object.values(selected).filter(Boolean);
+  const total = picked.reduce((s, i) => s + i.price, 0);
+  if (picked.length < 2 || total > state.cash) return;
+
+  const m = MISSIONS[state.missionIdx % MISSIONS.length];
+
+  let tagHits = 0;
+  picked.forEach(item => {
+    tagHits += item.tags.filter(t => m.tags.includes(t)).length;
+  });
+  const tagScore = Math.min(55, tagHits * 9);
+  const catScore = picked.length === 4 ? 25 : picked.length === 3 ? 18 : 10;
+
+  let budgetScore = 8;
+  if (m.rule === 'max') {
+    if (total <= m.budgetTarget) budgetScore = 20;
+    else if (total <= m.budgetTarget * 1.2) budgetScore = 12;
+    else budgetScore = 4;
+  } else {
+    if (total >= m.budgetTarget) budgetScore = 20;
+    else if (total >= m.budgetTarget * 0.75) budgetScore = 12;
+    else budgetScore = 4;
+  }
+
+  const score = Math.min(100, tagScore + catScore + budgetScore);
+
+  let grade = 'C', rate = 0.45, comment = '미션 테마나 예산 컨셉이랑 살짝 어긋났어요! 태그를 맞추면 캐시백이 확 늘어나요.';
+  if (score >= 90) {
+    grade = 'S'; rate = 1.40;
+    comment = m.mode === 'flex'
+      ? '제대로 플렉스 성공! 완벽한 럭셔리 코디로 결제 금액의 140%를 돌려받았어요!'
+      : '알뜰하고 센스 만점! 결제 금액의 140% 캐시백으로 지갑이 두둑해졌어요!';
+  } else if (score >= 75) {
+    grade = 'A'; rate = 1.15;
+    comment = '아주 훌륭한 코디예요! 115% 캐시백으로 쇼핑 자금이 불어났어요!';
+  } else if (score >= 60) {
+    grade = 'B'; rate = 0.80;
+    comment = '무난하고 깔끔한 코디예요. 80% 캐시백을 돌려받았어요!';
+  }
+
+  let streakBonusRate = 0;
+  if (grade === 'S' || grade === 'A') {
+    state.streak += 1;
+    if (state.streak >= 2) streakBonusRate = Math.min(0.30, (state.streak - 1) * 0.10);
+  } else {
+    state.streak = 0;
+  }
+
+  const finalRate = rate + streakBonusRate;
+  const cashback = Math.round(total * finalRate / 100) * 100;
+  const net = cashback - total;
+
+  state.cash = state.cash - total + cashback;
+  state.totalCb += cashback;
+  if (score > state.best) state.best = score;
+  picked.forEach(i => { if (!state.wardrobe.includes(i.id)) state.wardrobe.push(i.id); });
+  state.history.unshift({
+    round: state.round,
+    mission: m.title,
+    score, grade, spent: total, cashback, net
+  });
+
+  state.round += 1;
+  state.missionIdx = (state.missionIdx + 1) % MISSIONS.length;
+  saveState();
+
+  const resBox = document.getElementById('resultBox');
+  resBox.classList.remove('hidden');
+  resBox.innerHTML = `
+    <span class="result-grade ${grade}">${grade}등급 · ${score}점</span>
+    <div class="result-score">${net >= 0 ? '🎉 ' + fmt(net) + ' 순수익!' : '💸 아쉽지만 ' + fmt(Math.abs(net)) + ' 지출'}</div>
+    <p class="result-comment">${comment}${streakBonusRate > 0 ? ` (🔥 ${state.streak}연속 보너스 +${Math.round(streakBonusRate*100)}% 적용!)` : ''}</p>
+    <div class="receipt">
+      <div class="receipt-line"><span>결제 금액</span><span>-${fmt(total)}</span></div>
+      <div class="receipt-line"><span>캐시백 (${Math.round(finalRate*100)}%)</span><span style="color:var(--good);font-weight:700;">+${fmt(cashback)}</span></div>
+      <div class="receipt-line net"><span>현재 보유 금액</span><span>${fmt(state.cash)}</span></div>
+    </div>
+    <button type="button" class="next-btn" onclick="nextRound()">다음 라운드 쇼핑하기 →</button>
+  `;
+
+  selected = { top: null, bottom: null, shoes: null, acc: null };
+  document.getElementById('chanceToast').classList.add('hidden');
+  renderHud();
+  renderRack();
+  renderBoard();
+  resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function nextRound() {
+  document.getElementById('resultBox').classList.add('hidden');
+  renderMission();
+}
+
+function skipMission() {
+  state.missionIdx = (state.missionIdx + 1) % MISSIONS.length;
+  saveState();
+  renderMission();
+}
+
+function switchTab(tab) {
+  document.getElementById('tabPlay').classList.toggle('active', tab === 'play');
+  document.getElementById('tabWardrobe').classList.toggle('active', tab === 'wardrobe');
+  document.getElementById('viewPlay').classList.toggle('hidden', tab !== 'play');
+  document.getElementById('viewWardrobe').classList.toggle('hidden', tab !== 'wardrobe');
+  if (tab === 'wardrobe') renderWardrobe();
+}
+
+function renderWardrobe() {
+  document.getElementById('statCollected').textContent = state.wardrobe.length + '/' + ITEMS.length;
+  document.getElementById('statBest').textContent = state.best + '점';
+  document.getElementById('statCashback').textContent = fmt(state.totalCb);
+  document.getElementById('statChance').textContent = state.chanceCnt + '회';
+
+  const owned = ITEMS.filter(i => state.wardrobe.includes(i.id));
+  document.getElementById('wardrobeGrid').innerHTML = owned.length
+    ? owned.map(item => `
+        <div class="item-card" style="cursor:default;">
+          <div class="item-top"><span class="item-cat">${item.catLabel}</span><span style="color:var(--good);font-weight:800;">보유</span></div>
+          <div class="item-img-wrap">${ICONS[item.id]}</div>
+          <div class="item-name">${item.name}</div>
+          <div class="item-price ${item.lux ? 'lux' : ''}">${fmt(item.price)}</div>
+        </div>
+      `).join('')
+    : '<p style="color:var(--muted);grid-column:1/-1;">아직 구매한 아이템이 없어요. 첫 코디를 결제해 보세요!</p>';
+
+  document.getElementById('historyList').innerHTML = state.history.length
+    ? state.history.map(h => `
+        <div class="hist-row">
+          <div>
+            <strong>R${h.round} · ${h.mission}</strong><br>
+            <span style="color:var(--muted)">${h.grade}등급 (${h.score}점) · 결제 ${fmt(h.spent)}</span>
+          </div>
+          <div style="text-align:right;font-weight:800;color:${h.net >= 0 ? 'var(--good)' : 'var(--accent)'}">
+            캐시백 +${fmt(h.cashback)}<br>
+            <span style="font-size:12px;">(${h.net >= 0 ? '+' : ''}${fmt(h.net)})</span>
+          </div>
+        </div>
+      `).join('')
+    : '<p style="color:var(--muted);">아직 쇼핑 영수증이 없어요.</p>';
+}
+
+renderHud();
+renderMission();
+renderRack();
+renderBoard();
+</script>
+</body>
+</html>
