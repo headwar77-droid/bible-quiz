@@ -1769,7 +1769,7 @@ function analyzeQuestion(raw, stage, trackKey) {
           bank.push({
             date: dayKey,
             theme: philo.theme || '',
-            title: r.stageTitle || '',
+            title: r.stageTitle || '지난 탐구',
             emoji: r.stageEmoji || '🏛️',
             question: r.bestQuestion,
             score: r.bestScore || 0,
@@ -1823,7 +1823,7 @@ function analyzeQuestion(raw, stage, trackKey) {
         bank.push({
           date: st.dayDate || dailyInfo.date || '',
           theme: st.theme || dailyInfo.theme || '',
-          title: r.stageTitle || (stages[i] && stages[i].title) || '',
+          title: r.stageTitle || (stages[i] && stages[i].title) || '지난 탐구',
           emoji: r.stageEmoji || (stages[i] && stages[i].emoji) || '🏛️',
           question: r.bestQuestion,
           score: r.bestScore || 0,
@@ -2001,7 +2001,7 @@ function analyzeQuestion(raw, stage, trackKey) {
             '<div class="bf-item">' +
               '<span class="pf-grade bf-grade g-' + esc(b.grade) + '">' + esc(b.grade) + ' ' + b.score + '</span>' +
               '<div><div class="bf-q">“' + esc(b.question) + '”</div>' +
-              '<div class="bf-meta">' + esc((b.emoji || '🏛️') + ' ' + (b.title || '') + (b.date ? ' · ' + b.date : '')) + '</div></div>' +
+              '<div class="bf-meta">' + esc((b.emoji || '🏛️') + ' ' + (b.title || '지난 탐구') + (b.date ? ' · ' + b.date : '')) + '</div></div>' +
             '</div>'
           ).join('') +
         '</div>';
