@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>💡 실전 아이디어 뱅크 | 특허·투자·수출까지 하는 창업 게임</title>
+<meta name="theme-color" content="#0B1024">
+<meta name="description" content="아이디어를 실전 4대 평가 엔진으로 심사받고 가상 투자금을 버세요. 특허 초안, 1-Page IR 사업계획서, MVP 플랜, 해외 무역 영문 제안서까지 바로 만들어 실행하는 실전 아이디어 뱅크 게임.">
+<meta property="og:title" content="💡 실전 아이디어 뱅크">
+<meta property="og:description" content="내 아이디어를 평가받고 특허·투자·수출까지 실행하는 창업 게임">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%23FFD166'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='bold' text-anchor='middle' fill='%232A1B00'%3E%F0%9F%92%A1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{
+  --bg:#0B1024;
+  --card:rgba(255,255,255,.055);
+  --card-solid:#171E3F;
+  --card-2:#1E274F;
+  --border:rgba(255,255,255,.11);
+  --ink:#F4F6FF;
+  --muted:#A8B0D3;
+  --gold:#FFD166;
+  --gold-2:#FF9F1C;
+  --mint:#4ADE80;
+  --pink:#F472B6;
+  --blue:#60A5FA;
+  --orange:#FB923C;
+  --violet:#A78BFA;
+  --gray:#94A3B8;
+  --red:#F87171;
+  --radius:20px;
+  --font:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --display:'Jua', 'Pretendard', -apple-system, sans-serif;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  min-height:100dvh;
+  color:var(--ink);
+  font-family:var(--font);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(820px 480px at 88% -8%, rgba(255,159,28,.20), transparent 62%),
+    radial-gradient(680px 480px at -12% 18%, rgba(244,114,182,.12), transparent 62%),
+    radial-gradient(760px 560px at 50% 112%, rgba(96,165,250,.14), transparent 62%),
+    var(--bg);
+  background-attachment:fixed;
+}
+button{font-family:var(--font);}
+a{color:var(--gold);}
+.hidden{display:none !important;}
+.app{
+  max-width:520px;
+  margin:0 auto;
+  padding:0 14px calc(30px + env(safe-area-inset-bottom));
+  position:relative;
+}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  margin:0 -14px 12px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 12px;
+  background:rgba(11,16,36,.88);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  cursor:default;
+}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;}
+.brand{font-family:var(--display);font-size:17px;letter-spacing:.2px;display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;}
+.brand span{font-family:var(--font);font-size:11px;font-weight:700;color:#2A1B00;background:linear-gradient(135deg,#FFE08A,#FFB830);padding:2px 7px;border-radius:99px;letter-spacing:0;}
+.top-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+.share-chip{
+  background:rgba(255,209,102,.14); color:var(--gold);
+  border:1px solid rgba(255,209,102,.4);
+  padding:7px 12px; border-radius:99px; font-size:12.5px; font-weight:800; cursor:pointer;
+  transition:transform .12s, background .2s; white-space:nowrap;
+}
+.share-chip:active{transform:scale(.95);}
+.assets-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;}
+.stat-label{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.2px;display:block;margin-bottom:1px;}
+.assets-val{
+  font-family:var(--display); font-size:28px; line-height:1.1; letter-spacing:.4px;
+  background:linear-gradient(180deg,#FFF1B8 10%,#FFD166 48%,#FF9F1C 95%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(255,159,28,.28));
+  transition:transform .18s;
+  white-space:nowrap;
+}
+.assets-val.pulse{animation:assetPulse .6s ease;}
+@keyframes assetPulse{0%{transform:scale(1)}35%{transform:scale(1.13)}100%{transform:scale(1)}}
+.title-badge{text-align:right;}
+.title-val{
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:13px; font-weight:800; padding:4px 10px; border-radius:99px;
+  background:rgba(244,114,182,.14); border:1px solid rgba(244,114,182,.38); color:#FFD3EC;
+  white-space:nowrap;
+}
+.mini-row{display:grid;grid-template-columns:1.2fr .9fr 1fr;gap:7px;margin-top:9px;}
+.mini{
+  background:rgba(255,255,255,.05); border:1px solid var(--border);
+  border-radius:12px; padding:6px 9px; display:flex; flex-direction:column; min-width:0;
+}
+.mini span{font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap;}
+.mini b{font-size:13px;font-weight:800;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.title-progress{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.tp-bar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;}
+.tp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFD166,#FF9F1C);transition:width .5s ease;width:0%;}
+#tpNext{font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap;}
+
+/* ---------- Shared ---------- */
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.22);
+  margin-bottom:12px;
+}
+.card-solid{background:linear-gradient(160deg,#1B2450,#141A38);}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;padding:15px;border-radius:16px;border:none;
+  font-size:16px;font-weight:800;cursor:pointer;letter-spacing:.2px;
+  transition:transform .12s, filter .2s, opacity .2s;
+  user-select:none; color:var(--ink);
+}
+.btn:active{transform:scale(.97);}
+.btn:disabled{opacity:.38;cursor:default;transform:none;}
+.btn-gold{
+  background:linear-gradient(135deg,#FFE08A 0%,#FFC23C 48%,#FF9F1C 100%);
+  color:#2A1B00; box-shadow:0 8px 22px rgba(255,159,28,.28);
+}
+.btn-blue{background:linear-gradient(135deg,#60A5FA,#3B82F6); color:#07142E; box-shadow:0 8px 22px rgba(59,130,246,.24);}
+.btn-mint{background:linear-gradient(135deg,#6EE7A0,#34D399); color:#052218;}
+.btn-ghost{background:rgba(255,255,255,.07); border:1px solid var(--border); color:var(--ink);}
+.btn-outline{background:transparent; border:1.5px solid rgba(255,209,102,.5); color:var(--gold);}
+.btn-danger{background:rgba(248,113,113,.12); border:1px solid rgba(248,113,113,.4); color:#FCA5A5;}
+.btn-sm{padding:10px 12px;font-size:13.5px;border-radius:12px;width:auto;}
+.btn-xs{padding:7px 10px;font-size:12px;border-radius:10px;width:auto;}
+.row{display:flex;gap:8px;}
+.row > *{flex:1;}
+.muted{color:var(--muted);}
+.small{font-size:12.5px;}
+.tiny{font-size:11.5px;}
+.center{text-align:center;}
+.section-title{font-family:var(--display);font-size:16.5px;margin:0 0 10px;display:flex;align-items:center;gap:6px;letter-spacing:.2px;}
+.view-head{display:flex;align-items:center;gap:8px;margin:2px 0 12px;}
+.back-btn{background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--ink);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer;flex:0 0 auto;}
+.view-title{font-family:var(--display);font-size:18px;margin:0;letter-spacing:.2px;}
+.hr{height:1px;background:var(--border);margin:12px 0;border:0;}
+
+/* ---------- Home ---------- */
+.hero{
+  position:relative; overflow:hidden; text-align:center;
+  padding:24px 16px 20px;
+  background:
+    radial-gradient(260px 160px at 50% 0%, rgba(255,209,102,.22), transparent 70%),
+    linear-gradient(160deg,#1D2757,#141A38 70%);
+  border:1px solid rgba(255,209,102,.22);
+}
+.hero .bulb{font-size:42px;line-height:1;display:inline-block;animation:floaty 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 16px rgba(255,209,102,.4));}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.hero h1{font-family:var(--display);font-size:25px;margin:8px 0 4px;letter-spacing:.3px;line-height:1.25;}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,#FFF1B8,#FFD166 50%,#FF9F1C);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero p{margin:0 auto 14px;font-size:13.5px;color:#CBD3F5;max-width:360px;line-height:1.55;}
+.hero-badges{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.hero-badges span{font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--border);color:#DDE3FF;}
+.hero .btn{margin-bottom:8px;}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px;text-align:center;}
+.flow div{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;padding:8px 4px;font-size:10.5px;font-weight:700;color:#D7DDFA;line-height:1.35;}
+.flow b{display:block;font-size:18px;margin-bottom:2px;}
+.axis-list{display:flex;flex-direction:column;gap:8px;}
+.axis-line{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:10px 12px;}
+.axis-line .ico{font-size:20px;flex:0 0 auto;line-height:1.3;}
+.axis-line b{font-size:13.5px;display:block;}
+.axis-line small{font-size:11.5px;color:var(--muted);display:block;line-height:1.45;}
+.axis-line .pt{margin-left:auto;font-family:var(--display);font-size:13px;color:var(--gold);white-space:nowrap;flex:0 0 auto;}
+.grade-table{display:flex;flex-direction:column;gap:6px;}
+.grade-row{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:12.5px;}
+.g-bond{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:15px;flex:0 0 auto;color:#0B1024;}
+.g-S{background:linear-gradient(135deg,#FFE08A,#FF9F1C);}
+.g-A{background:linear-gradient(135deg,#86EFAC,#34D399);}
+.g-B{background:linear-gradient(135deg,#93C5FD,#60A5FA);}
+.g-C{background:linear-gradient(135deg,#FDBA74,#FB923C);}
+.g-D{background:linear-gradient(135deg,#CBD5E1,#94A3B8);}
+.grade-row .cond{color:var(--muted);width:56px;flex:0 0 auto;}
+.grade-row .rw{margin-left:auto;font-weight:800;color:var(--gold);white-space:nowrap;}
+.step-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.step-tile{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:10px 11px;}
+.step-tile b{display:block;font-size:13px;margin-bottom:2px;}
+.step-tile small{font-size:11px;color:var(--muted);line-height:1.4;display:block;}
+.step-tile .bonus{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;color:#2A1B00;background:linear-gradient(135deg,#FFE08A,#FFB830);padding:2px 7px;border-radius:99px;}
+.recent-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--border);margin-bottom:6px;cursor:pointer;}
+.recent-item .nm{font-size:13.5px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* ---------- Form ---------- */
+.field{margin-bottom:13px;}
+.field label{display:flex;align-items:baseline;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:5px;gap:8px;}
+.field label .req{color:var(--gold);font-size:11px;font-weight:700;}
+.field label .cnt{font-size:11px;color:var(--muted);font-weight:600;}
+.field input[type=text], .field textarea{
+  width:100%; background:rgba(9,13,30,.65); color:var(--ink);
+  border:1.5px solid var(--border); border-radius:14px; padding:12px 13px;
+  font-family:var(--font); font-size:15px; line-height:1.5; resize:vertical;
+  outline:none; transition:border-color .2s, box-shadow .2s;
+}
+.field textarea{min-height:74px;}
+.field input:focus, .field textarea:focus{border-color:rgba(255,209,102,.65); box-shadow:0 0 0 3px rgba(255,209,102,.12);}
+.field input::placeholder, .field textarea::placeholder{color:#69729B;}
+.field .tip{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45;}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  background:rgba(255,255,255,.06); border:1px solid var(--border); color:#D7DDFA;
+  padding:7px 11px; border-radius:99px; font-size:12px; font-weight:700; cursor:pointer;
+  transition:transform .1s, background .2s, border-color .2s;
+}
+.chip:active{transform:scale(.95);}
+.chip.on{background:rgba(255,209,102,.16); border-color:rgba(255,209,102,.55); color:var(--gold);}
+.chip-note{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45;}
+
+/* ---------- Result ---------- */
+.result-hero{text-align:center;padding:22px 16px 18px;position:relative;overflow:hidden;
+  background:radial-gradient(260px 180px at 50% 10%, rgba(255,209,102,.18), transparent 70%), linear-gradient(160deg,#1D2757,#141A38 70%);
+  border:1px solid rgba(255,209,102,.22);}
+.grade-badge{
+  width:78px;height:78px;border-radius:24px;margin:0 auto 10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:42px;color:#0B1024;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+  animation:popIn .55s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes popIn{0%{transform:scale(.3) rotate(-18deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.score-num{font-family:var(--display);font-size:40px;line-height:1;letter-spacing:.5px;
+  background:linear-gradient(180deg,#FFF1B8 10%,#FFD166 48%,#FF9F1C 95%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.score-num small{font-size:17px;color:var(--muted);-webkit-text-fill-color:var(--muted);font-family:var(--font);font-weight:700;}
+.result-hero .reward-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;border-radius:99px;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.42);color:var(--gold);font-size:14px;font-weight:800;}
+.result-hero .reward-chip.zero{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.4);color:#FCA5A5;}
+.result-hero .overall{font-size:13px;color:#CBD3F5;margin:10px auto 0;max-width:380px;line-height:1.55;}
+.axis-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:16px;padding:13px 14px;margin-bottom:9px;}
+.axis-card .top{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.axis-card .top .ico{font-size:19px;}
+.axis-card .top b{font-size:14px;flex:1;}
+.axis-card .top .sc{font-family:var(--display);font-size:15px;color:var(--gold);white-space:nowrap;}
+.axis-card .top .sc small{font-size:11px;color:var(--muted);font-family:var(--font);}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:10px;}
+.bar i{display:block;height:100%;border-radius:99px;width:0;transition:width .8s cubic-bezier(.2,.8,.3,1);}
+.bar .f-market{background:linear-gradient(90deg,#60A5FA,#818CF8);}
+.bar .f-orig{background:linear-gradient(90deg,#FFD166,#FF9F1C);}
+.bar .f-rev{background:linear-gradient(90deg,#4ADE80,#10B981);}
+.bar .f-scale{background:linear-gradient(90deg,#F472B6,#FB7185);}
+.fb-line{display:flex;gap:7px;font-size:12.5px;line-height:1.5;margin-top:5px;}
+.fb-line .tag{flex:0 0 auto;font-weight:800;font-size:11px;padding:2px 7px;border-radius:8px;height:fit-content;margin-top:2px;white-space:nowrap;}
+.fb-line.strength .tag{background:rgba(74,222,128,.15);color:#86EFAC;}
+.fb-line.fix .tag{background:rgba(251,146,60,.16);color:#FDBA74;}
+
+/* ---------- Vault ---------- */
+.idea-card{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:18px;padding:13px 14px;margin-bottom:10px;cursor:pointer;transition:transform .12s, border-color .2s;}
+.idea-card:active{transform:scale(.985);}
+.idea-card .head{display:flex;align-items:flex-start;gap:9px;}
+.grade-mini{width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:20px;color:#0B1024;}
+.idea-card .nm{font-size:14.5px;font-weight:800;line-height:1.35;flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere;}
+.idea-card .meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center;}
+.meta-pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--border);color:#D7DDFA;white-space:nowrap;}
+.meta-pill.gold{background:rgba(255,209,102,.13);border-color:rgba(255,209,102,.35);color:var(--gold);}
+.stage-badges{display:flex;gap:5px;margin-top:8px;}
+.sbadge{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:#6E78A3;display:flex;align-items:center;gap:3px;}
+.sbadge.on{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.4);color:#86EFAC;}
+.idea-card .actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.idea-card .actions button{flex:1;}
+.empty{text-align:center;padding:30px 16px;color:var(--muted);font-size:13.5px;line-height:1.6;}
+.empty .big{font-size:40px;display:block;margin-bottom:8px;}
+
+/* ---------- Work view ---------- */
+.work-hero{background:radial-gradient(240px 150px at 85% 0%, rgba(255,209,102,.16), transparent 70%), linear-gradient(160deg,#1D2757,#141A38 70%);border:1px solid rgba(255,209,102,.22);border-radius:20px;padding:15px 15px 13px;margin-bottom:12px;}
+.work-hero .nm{font-size:17px;font-weight:800;line-height:1.4;font-family:var(--display);letter-spacing:.2px;word-break:keep-all;overflow-wrap:anywhere;}
+.work-hero .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center;}
+.mini-axes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px;}
+.mini-ax{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:11px;padding:6px 5px;text-align:center;}
+.mini-ax span{display:block;font-size:10px;color:var(--muted);font-weight:600;}
+.mini-ax b{font-size:13px;font-family:var(--display);color:var(--gold);}
+.stage{background:rgba(255,255,255,.045);border:1px solid var(--border);border-radius:18px;margin-bottom:10px;overflow:hidden;transition:border-color .3s;}
+.stage.done{border-color:rgba(74,222,128,.35);}
+.stage-head{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px;background:transparent;border:none;color:var(--ink);cursor:pointer;text-align:left;}
+.stage-head .ico{font-size:21px;flex:0 0 auto;}
+.stage-head .txt{flex:1;min-width:0;}
+.stage-head .txt b{display:block;font-size:14px;font-weight:800;line-height:1.35;}
+.stage-head .txt small{display:block;font-size:11px;color:var(--muted);line-height:1.4;margin-top:1px;}
+.stage-head .st{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap;flex:0 0 auto;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.35);color:var(--gold);}
+.stage.done .stage-head .st{background:rgba(74,222,128,.14);border-color:rgba(74,222,128,.4);color:#86EFAC;}
+.stage-head .arr{color:var(--muted);font-size:13px;flex:0 0 auto;transition:transform .2s;}
+.stage.open .stage-head .arr{transform:rotate(180deg);}
+.stage-body{padding:0 14px 15px;border-top:1px solid var(--border);}
+.stage-body .inner{padding-top:13px;}
+.box{background:rgba(9,13,30,.5);border:1px solid var(--border);border-radius:13px;padding:11px 12px;margin-bottom:10px;}
+.box h4{margin:0 0 7px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:5px;letter-spacing:.2px;}
+.box p{margin:0 0 6px;font-size:12px;color:#C6CEEE;line-height:1.55;}
+.box p:last-child{margin-bottom:0;}
+.box ul{margin:0;padding-left:16px;font-size:12px;color:#C6CEEE;line-height:1.6;}
+.box li{margin-bottom:3px;}
+.kw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.kw-chip{background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.4);color:#BFDBFE;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;}
+.kw-chip:active{transform:scale(.95);}
+.link-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--ink);text-decoration:none;font-size:13px;font-weight:800;flex:1;text-align:center;}
+.link-btn.gold{background:rgba(255,209,102,.13);border-color:rgba(255,209,102,.4);color:var(--gold);}
+.link-btn.blue{background:rgba(96,165,250,.13);border-color:rgba(96,165,250,.4);color:#BFDBFE;}
+.link-row{display:flex;gap:7px;margin-bottom:10px;}
+.draft-box{width:100%;background:rgba(9,13,30,.7);color:#E4E9FF;border:1px solid var(--border);border-radius:13px;padding:12px;font-family:'Pretendard',monospace;font-size:12.5px;line-height:1.6;resize:vertical;outline:none;white-space:pre-wrap;}
+.draft-box:focus{border-color:rgba(255,209,102,.55);}
+.check-item{display:flex;gap:9px;align-items:flex-start;padding:8px 9px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid var(--border);margin-bottom:6px;cursor:pointer;transition:background .2s, border-color .2s;}
+.check-item input{margin-top:3px;width:17px;height:17px;accent-color:#FFD166;flex:0 0 auto;cursor:pointer;}
+.check-item .ct b{display:block;font-size:12.5px;font-weight:700;line-height:1.4;}
+.check-item .ct small{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:1px;}
+.check-item.on{background:rgba(74,222,128,.09);border-color:rgba(74,222,128,.35);}
+.check-item.on .ct b{color:#86EFAC;}
+.mvp-progress{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:12px;font-weight:700;color:var(--muted);}
+.mvp-progress .bar{flex:1;margin:0;}
+.mvp-progress .bar i{background:linear-gradient(90deg,#6EE7A0,#34D399);transition:width .4s;}
+.tier{display:flex;gap:9px;padding:8px 0;border-bottom:1px dashed var(--border);}
+.tier:last-child{border-bottom:none;}
+.tier .num{width:24px;height:24px;border-radius:8px;background:rgba(255,209,102,.16);color:var(--gold);font-family:var(--display);font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.tier b{display:block;font-size:12.5px;}
+.tier small{display:block;font-size:11px;color:var(--muted);line-height:1.45;}
+
+/* ---------- Modal / Toast ---------- */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(4,7,18,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom));}
+.modal-card{width:100%;max-width:520px;background:#171E3F;border:1px solid var(--border);border-radius:22px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);max-height:86dvh;overflow:auto;}
+.modal-title{font-family:var(--display);font-size:17px;margin-bottom:4px;}
+.modal-sub{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.5;}
+.modal-card textarea{width:100%;background:rgba(9,13,30,.7);color:var(--ink);border:1px solid var(--border);border-radius:13px;padding:11px;font-family:var(--font);font-size:13px;line-height:1.55;resize:vertical;outline:none;margin-bottom:10px;}
+.modal-actions{display:flex;gap:8px;}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:90;background:rgba(23,30,63,.97);border:1px solid rgba(255,209,102,.45);color:var(--ink);padding:11px 16px;border-radius:99px;font-size:13px;font-weight:800;box-shadow:0 12px 34px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;max-width:92vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.foot{text-align:center;font-size:11px;color:#6F78A3;margin-top:18px;line-height:1.7;}
+.foot a{color:#9AA5D6;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ========== TOP DASHBOARD ========== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-row">
+      <div class="brand" onclick="goHome()">💡 아이디어 뱅크 <span>실전 창업</span></div>
+      <div class="top-actions">
+        <button class="share-chip" id="shareTopBtn" onclick="shareSummary()">📤 자랑하기</button>
+      </div>
+    </div>
+    <div class="assets-row">
+      <div>
+        <span class="stat-label">보유 사업 자산</span>
+        <div class="assets-val" id="statAssets">0원</div>
+      </div>
+      <div class="title-badge">
+        <span class="stat-label">창업가 등급</span>
+        <span class="title-val" id="statTitle">🌱 예비 창업가</span>
+      </div>
+    </div>
+    <div class="mini-row">
+      <div class="mini"><span>총 기업가치</span><b id="statVal">0원</b></div>
+      <div class="mini"><span>등록 아이디어</span><b id="statIdeas">0개</b></div>
+      <div class="mini"><span>완료한 실전 단계</span><b id="statStages">0개</b></div>
+    </div>
+    <div class="title-progress">
+      <div class="tp-bar"><i id="tpFill"></i></div>
+      <span id="tpNext">다음 등급까지 1,000만 원</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HOME ========== -->
+    <section id="viewHome">
+      <div class="card hero">
+        <span class="bulb">💡</span>
+        <h1>내 아이디어로 <em>특허 · 투자 · 수출</em>까지</h1>
+        <p>아이디어를 한 줄만 적어도 심사가 시작돼요. 실전 4대 엔진으로 평가받고 가상 투자금을 모으며, 진짜 특허 초안·IR 사업계획서·해외 바이어 제안서까지 만들어 실행해 보세요!</p>
+        <div class="hero-badges">
+          <span>🎯 실전 4대 심사</span><span>📜 특허 출원 준비</span><span>💼 투자 유치</span><span>🌍 해외 무역</span>
+        </div>
+        <button class="btn btn-gold" onclick="openForm(null)">✍️ 내 아이디어 등록하고 심사받기</button>
+        <button class="btn btn-ghost" onclick="showView('vault')">🏦 아이디어 뱅크 금고 <span id="homeVaultCount">(0개)</span></button>
+        <div class="flow">
+          <div><b>1</b>아이디어<br>등록</div>
+          <div><b>2</b>4대 엔진<br>심사</div>
+          <div><b>3</b>투자금<br>획득</div>
+          <div><b>4</b>실전 실행<br>보너스</div>
+        </div>
+      </div>
+
+      <div id="homeRecentWrap" class="card hidden">
+        <h3 class="section-title">🗂️ 최근 아이디어</h3>
+        <div id="homeRecent"></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:4px;" onclick="showView('vault')">금고 모두 보기 →</button>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">⚖️ 실전 4대 심사 기준 <span class="muted small" style="font-family:var(--font);font-weight:600;">(100점 만점)</span></h3>
+        <div class="axis-list">
+          <div class="axis-line"><span class="ico">🎯</span><div><b>시장성 · 고객 문제</b><small>누가, 무엇 때문에 얼마나 불편한가 · 타깃과 문제의 명확성, 실제 수요 신호</small></div><span class="pt">25점</span></div>
+          <div class="axis-line"><span class="ico">💡</span><div><b>독창성 · 특허 가능성</b><small>기존 대비 차별성 · 기술·구조·방식의 결합 여부</small></div><span class="pt">25점</span></div>
+          <div class="axis-line"><span class="ico">💰</span><div><b>수익 모델 · 투자 매력</b><small>누가 왜 돈을 내는가 · 반복 수익과 확장 구조</small></div><span class="pt">25점</span></div>
+          <div class="axis-line"><span class="ico">🌍</span><div><b>사업화 · 해외 무역 확장성</b><small>현지화·수출·물류·규격/인증 고려</small></div><span class="pt">25점</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">🏅 심사 등급 &amp; 가상 투자금</h3>
+        <div class="grade-table">
+          <div class="grade-row"><span class="g-bond g-S">S</span><span class="cond">85점+</span><span>유니콘급! 바로 실행 가능</span><span class="rw">5,000만 원</span></div>
+          <div class="grade-row"><span class="g-bond g-A">A</span><span class="cond">70점+</span><span>투자 유치 가능한 수준</span><span class="rw">3,000만 원</span></div>
+          <div class="grade-row"><span class="g-bond g-B">B</span><span class="cond">55점+</span><span>가능성 있는 씨앗</span><span class="rw">1,500만 원</span></div>
+          <div class="grade-row"><span class="g-bond g-C">C</span><span class="cond">40점+</span><span>첫걸음, 보완하면 쑥쑥</span><span class="rw">700만 원</span></div>
+          <div class="grade-row"><span class="g-bond g-D">D</span><span class="cond">~39점</span><span>스팸·무의미 입력만 0원</span><span class="rw">200만 원</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">🚀 실제 사업화 4단계 보너스</h3>
+        <div class="step-list">
+          <div class="step-tile"><b>📜 특허 출원 준비실</b><small>키워드 추출 · KIPRIS 검색 · 청구항 초안</small><span class="bonus">+1,000만 원</span></div>
+          <div class="step-tile"><b>💼 투자 유치 · IR</b><small>1-Page 사업계획서 · K-Startup</small><span class="bonus">+1,500만 원</span></div>
+          <div class="step-tile"><b>🏭 국내 사업화 · MVP</b><small>MVP 3단계 · 초기 고객 10명 · 원가</small><span class="bonus">+1,500만 원</span></div>
+          <div class="step-tile"><b>🌍 해외 무역 · 수출</b><small>권역별 체크리스트 · 영문 바이어 메일</small><span class="bonus">+2,500만 원</span></div>
+        </div>
+        <p class="tiny muted" style="margin:10px 0 0;line-height:1.55;">💡 등록한 아이디어 카드에서 4단계를 하나씩 완료할 때마다 보너스 자산이 적립돼요. 단계는 아이디어마다 1회 지급됩니다.</p>
+      </div>
+    </section>
+
+    <!-- ========== FORM ========== -->
+    <section id="viewForm" class="hidden">
+      <div class="view-head">
+        <button class="back-btn" onclick="goBackFromForm()">← 뒤로</button>
+        <h2 class="view-title" id="formTitle">✍️ 새 아이디어 등록</h2>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label for="fName"><span>아이디어 이름 <span class="req">*필수</span></span><span class="cnt" id="cntName">0/60</span></label>
+          <input type="text" id="fName" maxlength="60" placeholder="예: 스마트 신선 닭고기 온도 추적 수출 박스" autocomplete="off">
+          <div class="tip">한 줄만 써도 심사가 시작돼요! 칸을 채울수록 평가가 높아져요.</div>
+        </div>
+        <div class="field">
+          <label for="fProblem"><span>해결하려는 문제</span><span class="cnt" id="cntProblem">0/300</span></label>
+          <textarea id="fProblem" maxlength="300" rows="3" placeholder="누가, 무엇 때문에 불편한가요? 예) 동남아로 수출되는 냉장 닭고기는 운송 중 온도 이탈로 10~15%가 변질·폐기돼 수출 업체와 농가가 큰 손실을 본다."></textarea>
+        </div>
+        <div class="field">
+          <label for="fSolution"><span>핵심 해결책 / 차별점</span><span class="cnt" id="cntSolution">0/300</span></label>
+          <textarea id="fSolution" maxlength="300" rows="3" placeholder="어떻게 해결하나요? (기술·유통·서비스) 예) IoT 온도 센서와 LTE 모듈을 결합한 재사용 스마트 박스로 실시간 온도 추적·이탈 알림·도착 품질 리포트를 앱으로 제공"></textarea>
+        </div>
+        <div class="field">
+          <label for="fRevenue"><span>수익 모델 &amp; 타깃 시장</span><span class="cnt" id="cntRevenue">0/300</span></label>
+          <textarea id="fRevenue" maxlength="300" rows="3" placeholder="국내/해외 어디에 어떻게 파나요? 예) 수출 업체에 박스당 월 3만 원 구독형 렌탈 + 건당 수수료, 해외 바이어에게 프리미엄 냉장 가격 판매"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">✨ 영감이 필요하면 눌러보세요</h3>
+        <div class="chip-row" id="ideaChips"></div>
+        <div class="chip-note">칩을 누르면 실전 예시가 칸에 채워져요. 내 아이디어로 자유롭게 고쳐 보세요!</div>
+      </div>
+
+      <button class="btn btn-gold" id="submitIdeaBtn" onclick="submitIdea()">🔍 실전 심사 시작하기</button>
+      <div class="tiny muted center" style="margin-top:8px;">등록한 아이디어는 금고에 영구 저장(이 기기)됩니다.</div>
+    </section>
+
+    <!-- ========== RESULT ========== -->
+    <section id="viewResult" class="hidden">
+      <div class="view-head">
+        <button class="back-btn" onclick="showView('vault')">🏦 금고</button>
+        <h2 class="view-title">📊 심사 결과</h2>
+      </div>
+      <div id="resultBody"></div>
+    </section>
+
+    <!-- ========== VAULT ========== -->
+    <section id="viewVault" class="hidden">
+      <div class="view-head">
+        <button class="back-btn" onclick="showView('home')">← 홈</button>
+        <h2 class="view-title">🏦 아이디어 뱅크 금고</h2>
+      </div>
+      <div id="vaultBody"></div>
+      <button class="btn btn-gold" style="margin-top:4px;" onclick="openForm(null)">✍️ 새 아이디어 등록하기</button>
+    </section>
+
+    <!-- ========== WORKSPACE ========== -->
+    <section id="viewWork" class="hidden">
+      <div class="view-head">
+        <button class="back-btn" onclick="showView('vault')">← 금고</button>
+        <h2 class="view-title">🏗️ 실전 워크스페이스</h2>
+      </div>
+      <div id="workBody"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    💡 실전 아이디어 뱅크 · <a href="https://headwar77-droid.github.io/bible-quiz/idea/">headwar77-droid.github.io/bible-quiz/idea/</a><br>
+    이 게임의 투자금·보너스는 가상의 숫자이며, 특허·투자·수출 문서는 실제 실행 전 전문가 상담을 권장하는 초안입니다.
+  </footer>
+</div>
+
+<!-- share modal -->
+<div class="modal hidden" id="shareModal" role="dialog" aria-modal="true" aria-label="공유 텍스트">
+  <div class="modal-card">
+    <div class="modal-title">📤 공유할 텍스트</div>
+    <p class="modal-sub">복사 버튼을 누르거나, 아래 글을 길게 눌러 전체 선택 후 복사해 카톡에 붙여넣으세요.</p>
+    <textarea id="shareText" rows="10" readonly></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-gold" onclick="copyModalText()">📋 복사하기</button>
+      <button class="btn btn-ghost" onclick="closeShareModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   실전 아이디어 뱅크 — single-file app
+   ===================================================================== */
+const STORAGE_KEY = 'ideaBank.v1';
+const SHARE_URL = 'https://headwar77-droid.github.io/bible-quiz/idea/';
+
+const STAGE_INFO = [
+  {key:'patent', emoji:'📜', label:'특허', bonus:1000, title:'특허 출원 준비실', sub:'선행기술 검색 · 발명요약서·청구항 초안 · 출원 체크리스트'},
+  {key:'ir', emoji:'💼', label:'IR', bonus:1500, title:'투자 유치 & 1-Page IR 사업계획서', sub:'1-Page IR 피치덱 자동 조립 · 정부지원사업 안내'},
+  {key:'mvp', emoji:'🏭', label:'사업화', bonus:1500, title:'국내 사업화 & MVP 실행 플랜', sub:'MVP 3단계 · 초기 고객 10명 · 원가·마진 점검'},
+  {key:'trade', emoji:'🌍', label:'해외무역', bonus:2500, title:'해외 무역 · 수출 실행실', sub:'수출 권역별 체크리스트 · 영문 바이어 제안서'}
+];
+const STAGE_KEYS = STAGE_INFO.map(s=>s.key);
+const STAGE_BONUS = {}; STAGE_INFO.forEach(s=>{STAGE_BONUS[s.key]=s.bonus;});
+const STAGE_MAP = {}; STAGE_INFO.forEach(s=>{STAGE_MAP[s.key]=s;});
+
+const TITLES = [
+  {min:0, name:'🌱 예비 창업가'},
+  {min:1000, name:'💡 발명가'},
+  {min:3000, name:'🚀 시드 스타트업'},
+  {min:7000, name:'📜 특허 보유 대표'},
+  {min:15000, name:'🌍 글로벌 무역상'},
+  {min:30000, name:'👑 유니콘 창업가'}
+];
+
+const REWARD = {S:5000, A:3000, B:1500, C:700, D:200};
+
+const AXES = [
+  {key:'market', icon:'🎯', label:'시장성 · 고객 문제', sub:'타깃과 문제의 명확성, 실제 수요 신호'},
+  {key:'orig', icon:'💡', label:'독창성 · 특허 가능성', sub:'기존 대비 차별성, 기술·구조·방식 결합'},
+  {key:'rev', icon:'💰', label:'수익 모델 · 투자 매력', sub:'누가 왜 돈을 내는지, 반복 수익·확장 구조'},
+  {key:'scale', icon:'🌍', label:'사업화 · 해외 무역 확장성', sub:'현지화·수출·물류·규격/인증 고려'}
+];
+
+const KW = {
+  market: ['고객','소비자','사용자','업체','식당','마트','농가','가정','병원','직장인','주부','학생','소상공인','시장','수요','불편','문제','손실','폐기','비용','번거','신선','유통','타깃','바이어','수출업체','기업','b2b','b2c'],
+  orig: ['스마트','ai','인공지능','iot','센서','자동','추적','데이터','앱','플랫폼','알고리즘','블록체인','특허','독자','최초','신기술','결합','융합','모듈','구조','시스템','무선','qr','nfc','실시간','맞춤','자체'],
+  rev: ['구독','수수료','판매','렌탈','대여','라이선스','광고','마진','원가','단가','월','건당','수익','가격','프리미엄','계약','납품','중개','커미션','패키지','반복','정산'],
+  scale: ['수출','해외','글로벌','물류','콜드체인','인증','hs','fob','cif','바이어','현지','다국어','통관','컨테이너','항공','해운','유통망','아마존','알리바바','쿠팡','국내','온라인','확장','지사','파트너','무역']
+};
+
+const LEN_MULT = {
+  market: {problem:1.0, name:0.5, solution:0.15, revenue:0.25},
+  orig:   {solution:1.0, name:0.5, problem:0.25, revenue:0.1},
+  rev:    {revenue:1.0, solution:0.3, name:0.4, problem:0.15},
+  scale:  {revenue:0.55, solution:0.35, name:0.45, problem:0.15}
+};
+
+const TARGET_RE = /(고객|사용자|소비자|업체|식당|마트|농가|가정|병원|직장인|주부|학생|소상공인|바이어|수출업체|기업|위해|때문|불편|어려|손실|폐기)/;
+const TECH_RE = /(스마트|AI|인공지능|IoT|센서|자동|앱|플랫폼|시스템|구조|결합|융합|알고리즘|모듈|데이터|추적|실시간|무선|기술|QR|NFC)/i;
+const MONEY_RE = /(구독|수수료|판매|렌탈|대여|라이선스|광고|마진|원가|단가|건당|수익|가격|프리미엄|계약|납품|중개|정산|원|%|만\s?원)/;
+const GLOBAL_RE = /(수출|해외|글로벌|물류|콜드체인|인증|HS|FOB|CIF|바이어|현지|다국어|통관|컨테이너|항공|해운|유통망|아마존|알리바바|쿠팡|온라인|확장|파트너|무역)/i;
+
+const MVP_CHECKS = [
+  {t:'고객 인터뷰 5명 완료', d:'잠재 고객 5명에게 "가장 불편한 순간"과 "얼마까지 낼 의향이 있는지"를 물어보고 메모하세요.'},
+  {t:'MVP 1단계 — 수기·노코드로 핵심 가치 1개 검증', d:'앱·공장 없이도 노션 시트, 수기 제작, 기존 제품 개조 등으로 핵심 가치 하나만 먼저 확인하세요.'},
+  {t:'MVP 2단계 — 실제 고객 3명 유료/파일럿 테스트', d:'작아도 실제 돈을 받고 써보게 하고 사용 후기와 불편을 기록하세요.'},
+  {t:'MVP 3단계 — 개선 후 재구매·추천 확인', d:'피드백을 반영해 가격·구성을 다듬고 재구매 또는 추천 의사를 확인하세요.'},
+  {t:'초기 고객 10명 리스트 작성', d:'지인 소개, 업계 커뮤니티·SNS, B2B 미팅, 직접 방문 등으로 10명의 이름과 연락처를 적으세요.'},
+  {t:'원가·마진 점검', d:'재료비+물류비+수수료를 합친 원가가 판매가의 40% 이하인지 계산해 보세요.'},
+  {t:'자금 사용 계획 정리', d:'투자금·지원금을 어디에 얼마나 쓸지 항목과 비율로 정리하세요 (IR 초안 ⑥ 참고).'}
+];
+
+const REGIONS = {
+  sea: {
+    label:'동남아', emoji:'🌴', en:'Southeast Asia',
+    items:[
+      {t:'HS코드 확인', d:'품목별 6~10자리 HS코드를 관세청 UNI-PASS에서 확인하고 관세율·FTA(RCEP 등) 혜택을 조회하세요.'},
+      {t:'인증·라벨', d:'국가별 식품/제품 인증(태국 FDA, 인도네시아 BPOM·할랄, 베트남 식품안전)과 현지 언어 라벨을 준비하세요.'},
+      {t:'포장·콜드체인', d:'고온다습한 기후에 맞는 방습·보냉 포장과 냉장 컨테이너 온도 기록계를 점검하세요.'},
+      {t:'인코텀즈 (FOB/CIF)', d:'첫 거래는 FOB(본선 인도) 또는 CIF(운임·보험료 포함) 중 하나로 정하고 통관 책임을 견적서에 명시하세요.'},
+      {t:'결제 조건 (T/T·L/C)', d:'신규 바이어는 T/T 30% 선수금 + 잔금 선적 전, 큰 거래는 취소불능 L/C(신용장)를 권장합니다.'},
+      {t:'서류·파트너', d:'원산지증명서·상업송장·패킹리스트를 준비하고 KOTRA 현지 무역관·전시회로 바이어를 만나보세요.'}
+    ]
+  },
+  na: {
+    label:'북미', emoji:'🗽', en:'North America',
+    items:[
+      {t:'HS코드·HTS', d:'미국 수입은 HTS(10자리) 코드와 관세율을 확인하고 한미FTA 원산지증명서 혜택을 검토하세요.'},
+      {t:'FDA·규제', d:'식품·화장품·의료기기는 FDA 등록/사전신고(FSVP 등)와 영문 라벨·성분표시가 필요합니다.'},
+      {t:'포장·콜드체인', d:'소매 진열까지 신선도를 유지하도록 냉장 운송 온도·유통기한 표기·리콜 대비 로트번호를 관리하세요.'},
+      {t:'인코텀즈 (FOB/CIF/DDP)', d:'DDP(관세지급 인도)를 요구하는 바이어가 많으니 FOB/CIF 대비 비용 차이를 미리 계산하세요.'},
+      {t:'결제 조건 (T/T·L/C)', d:'첫 거래는 T/T 30% 선금 또는 L/C, 아마존 FBA라면 플랫폼 정산 주기를 확인하세요.'},
+      {t:'채널·보험', d:'아마존·월마트 입점, 무역박람회 바이어 미팅, 제품 책임보험 가입을 고려하세요.'}
+    ]
+  },
+  eu: {
+    label:'유럽', emoji:'🇪🇺', en:'Europe',
+    items:[
+      {t:'HS코드·TARIC', d:'EU 수입은 TARIC 코드로 관세율과 반덤핑·쿼터 여부를 확인하세요.'},
+      {t:'CE·EU 규제', d:'제품 유형별 CE 마크, 식품은 EU 위생규정·첨가물 기준, 포장재 재활용 규정(PPWR)도 확인하세요.'},
+      {t:'EU 책임자', d:'식품·화장품·의료기기는 EU 내 책임자(Responsible Person) 지정이 필요할 수 있습니다.'},
+      {t:'포장·콜드체인', d:'재활용 가능 포장, 다국어(영·독·불 등) 라벨과 냉장 유통 온도 기록을 준비하세요.'},
+      {t:'인코텀즈·결제', d:'FOB/CIF로 견적하고, 첫 거래는 T/T 선금 또는 취소불능 L/C로 리스크를 줄이세요.'},
+      {t:'시장 진출', d:'현지 유통사·온라인 마켓, 유럽 박람회(예: Anuga, Biofach)와 KOTRA 무역관을 활용하세요.'}
+    ]
+  },
+  me: {
+    label:'중동', emoji:'🕌', en:'the Middle East',
+    items:[
+      {t:'HS코드·관세', d:'GCC 통일관세(대개 5%)와 국가별 추가 관세·수입 금지 품목을 확인하세요.'},
+      {t:'할랄·인증', d:'식품·화장품은 할랄(Halal) 인증, UAE는 ESMA/MOiat, 사우디는 SASO/SABER 인증이 필요할 수 있습니다.'},
+      {t:'포장·콜드체인', d:'40~50℃ 고온에 견디는 보냉·단열 포장과 냉장 컨테이너 온도 기록계를 점검하세요.'},
+      {t:'인코텀즈 (CIF/CFR)', d:'CIF/CFR(운임 포함) 요구가 많으니 항구까지 물류비·보험료를 견적에 반영하세요.'},
+      {t:'결제 조건 (L/C)', d:'취소불능·확인 L/C 또는 T/T 선금 비중을 높이고, 계약서에 지연이자 조항을 넣으세요.'},
+      {t:'파트너·서류', d:'현지 유통사·에이전트(스폰서)와 계약하고 아랍어 라벨·원산지증명·보건증명을 준비하세요.'}
+    ]
+  },
+  jp: {
+    label:'일본', emoji:'🗾', en:'Japan',
+    items:[
+      {t:'HS코드·관세', d:'품목별 HS코드와 한·일 FTA 등 협정세율, 식품 위생법상 수입신고를 확인하세요.'},
+      {t:'인증·표시', d:'식품 성분표시(일본어), JAS/특정 인증, 화장품은 일본 화장품외국제조판매업 등록이 필요할 수 있습니다.'},
+      {t:'포장·콜드체인', d:'소량·다빈도 배송이 많으니 항공 냉장 운송과 신선도 유지 포장, 유통기한 표기를 챙기세요.'},
+      {t:'인코텀즈 (FOB/CIF)', d:'기본은 FOB/CIF, 소량 시험 수출은 항공 운송(DAP 등) 견적을 비교해 보세요.'},
+      {t:'결제 조건 (T/T·L/C)', d:'첫 거래는 T/T 선금(30~50%) 또는 L/C. 엔화 환율 변동을 대비해 결제 통화를 정하세요.'},
+      {t:'채널·파트너', d:'일본 도매상·EC몰(라쿠텐·아마존 재팬), KOTRA 오사카·도쿄 무역관, 일본 전시회를 활용하세요.'}
+    ]
+  }
+};
+const REGION_ORDER = ['sea','na','eu','me','jp'];
+
+/* ---------- Korean → English glossary for cold emails ---------- */
+const GLOSSARY = {
+  '스마트':'Smart','신선':'Fresh','냉장':'Refrigerated','냉동':'Frozen','닭고기':'Chicken','고기':'Meat','육류':'Meat','수산물':'Seafood','수산':'Seafood','생선':'Fish',
+  '과일':'Fruit','채소':'Vegetable','야채':'Vegetable','식품':'Food','김치':'Kimchi','온도':'Temperature','추적':'Tracking','수출':'Export','박스':'Box','포장':'Packaging',
+  '용기':'Container','앱':'App','플랫폼':'Platform','센서':'Sensor','자동':'Automatic','무선':'Wireless','실시간':'Real-time','데이터':'Data','배달':'Delivery','배송':'Shipping',
+  '물류':'Logistics','유통':'Distribution','콜드체인':'Cold Chain','친환경':'Eco-friendly','재활용':'Recycled','일회용':'Disposable','소형':'Compact','휴대':'Portable',
+  '모니터링':'Monitoring','알림':'Alert','관리':'Management','예약':'Booking','구독':'Subscription','렌탈':'Rental','공유':'Sharing','마켓':'Market','커뮤니티':'Community',
+  '반려':'Pet','강아지':'Dog','고양이':'Cat','사료':'Feed','장난감':'Toy','의류':'Clothing','패션':'Fashion','화장품':'Cosmetic','뷰티':'Beauty','피부':'Skin','마스크':'Mask',
+  '건강':'Health','헬스':'Fitness','운동':'Exercise','교육':'Education','학습':'Learning','아동':'Children','시니어':'Senior','영양':'Nutrition','식단':'Diet','레시피':'Recipe',
+  '주방':'Kitchen','조리':'Cooking','포장재':'Packing','스티커':'Sticker','인식':'Recognition','태그':'Tag','안전':'Safety','방수':'Waterproof','접이식':'Foldable',
+  '맞춤':'Custom','간편':'Easy','스마트팜':'Smart Farm','재고':'Inventory','주문':'Order','결제':'Payment','정산':'Settlement','리필':'Refill','텀블러':'Tumbler',
+  '도시락':'Lunchbox','반찬':'Side Dish','간식':'Snack','음료':'Beverage','커피':'Coffee','선물':'Gift','세트':'Set','키트':'Kit','패키지':'Package','스타터':'Starter',
+  '홈':'Home','식당':'Restaurant','카페':'Cafe','마트':'Mart','병원':'Hospital','약국':'Pharmacy','학교':'School','농가':'Farm','공장':'Factory','창고':'Warehouse',
+  '차량':'Vehicle','드론':'Drone','로봇':'Robot','인공지능':'AI','빅데이터':'Big Data','블록체인':'Blockchain','클라우드':'Cloud','키오스크':'Kiosk','매칭':'Matching',
+  '번역':'Translation','상자':'Crate','팔레트':'Pallet','컨테이너':'Container','화물':'Cargo','항공':'Air','해운':'Sea','통관':'Customs','인증':'Certification',
+  '라벨':'Label','배터리':'Battery','태양광':'Solar','충전':'Charging','절전':'Power-saving','필터':'Filter','공기':'Air','정수':'Water Purifier','살균':'Sterilization',
+  '위생':'Hygiene','의료':'Medical','재활':'Rehab','보조':'Aid','유모차':'Stroller','아기':'Baby','숙성':'Aged','제어':'Controlled','발주':'Ordering','예측':'Forecast',
+  '리워드':'Reward','반납':'Return','복약':'Medication','케어':'Care','스피커':'Speaker','정기':'Regular','소분':'Portioned','냄새':'Odor','탈취':'Deodorizing'
+};
+
+/* ---------- Domain profiles for cold email ---------- */
+const DOMAINS = [
+  {id:'food', re:/(신선|냉장|냉동|닭고기|육류|고기|수산|과일|채소|김치|식품|농산|음식|반찬|식단|도시락|커피|음료|숙성)/,
+    label:'신선·식품', title:'Smart Freshness & Cold-Chain Solution',
+    problem:'Perishable food exports often lose value when temperature goes out of range during long-distance transit, leading to spoilage, rejected shipments and write-offs for suppliers.',
+    solution:'Our product combines smart packaging with real-time temperature tracking and alerts, so freshness is protected from the farm or factory all the way to the buyer\'s shelf.',
+    benefit:'It is designed to reduce spoilage losses and keep product quality consistent during export.',
+    model:'We offer flexible B2B supply, subscription rental and per-shipment pricing for importers and distributors.'},
+  {id:'logi', re:/(물류|배송|유통|창고|포장|박스|추적|운송|화물|재고|발주|반납|리워드)/,
+    label:'유통·물류', title:'Smart Logistics & Distribution Solution',
+    problem:'Many SMEs still manage shipping, inventory and packaging by hand, which causes delays, errors and avoidable logistics costs.',
+    solution:'Our solution adds tracking, alerts and simple automation to the shipping and distribution process, so partners can monitor every step in real time.',
+    benefit:'It is designed to cut handling errors and improve delivery visibility for distributors and retailers.',
+    model:'We work with B2B subscription, per-transaction fees and pilot packages for distributors and logistics partners.'},
+  {id:'ai', re:/(AI|인공지능|자동화|센서|로봇|알고리즘|데이터|IoT|플랫폼|앱|예측|모니터링)/i,
+    label:'AI·자동화', title:'AI-Powered Automation Solution',
+    problem:'Small businesses often lack the time and data tools to predict demand, prevent mistakes and respond to customers quickly.',
+    solution:'Our solution uses sensors, data and AI-driven automation to turn repetitive manual work into fast, reliable decisions.',
+    benefit:'It is designed to save time and reduce operating costs without requiring a large IT team.',
+    model:'We offer monthly SaaS subscriptions, setup fees and white-label partnerships for local service providers.'},
+  {id:'beauty', re:/(화장품|뷰티|K-뷰티|스킨케어|마스크팩|코스메틱|피부)/,
+    label:'K-뷰티', title:'K-Beauty Skincare Innovation',
+    problem:'Global consumers want effective K-beauty products, but importers struggle to find reliable Korean brands with clear documentation and stable supply.',
+    solution:'Our product delivers a differentiated K-beauty formula and packaging designed for today\'s skincare needs, backed by Korean R&D and quality control.',
+    benefit:'It is designed to stand out on shelf and online with a clear story, clean labeling and export-ready documentation.',
+    model:'We offer distributor pricing, MOQ-based supply and private-label partnerships for beauty retailers and e-commerce sellers.'},
+  {id:'health', re:/(건강|의료|병원|재활|약|시니어|운동|헬스|영양|복약|케어)/,
+    label:'헬스케어', title:'Smart Healthcare & Wellness Solution',
+    problem:'Aging populations and busy families struggle to manage medication, rehabilitation and daily wellness consistently, which raises care costs.',
+    solution:'Our product provides friendly reminders, tracking and simple tools that help users and caregivers manage health routines with less effort.',
+    benefit:'It is designed to improve adherence and peace of mind for families, clinics and senior-care providers.',
+    model:'We offer device sales, monthly care subscriptions and B2B contracts with clinics and care facilities.'},
+  {id:'eco', re:/(친환경|재활용|일회용|탄소|에너지|태양광|절전|제로웨이스트|리필|텀블러|반납)/,
+    label:'친환경', title:'Eco-Friendly Circular Solution',
+    problem:'Single-use waste is under growing regulatory pressure, and businesses need practical ways to reduce waste without hurting convenience.',
+    solution:'Our solution makes reuse and recycling easy with durable design, a simple return or refill process, and rewards that keep users coming back.',
+    benefit:'It is designed to help partners meet sustainability goals while creating a repeatable, profitable service.',
+    model:'We offer B2B supply, per-use service fees and brand partnership programs for retailers and institutions.'},
+  {id:'generic', re:/$^/,
+    label:'실전 아이디어', title:'Practical Business Solution from Korea',
+    problem:'Buyers in this market often face inefficiency and high costs because existing products are not designed for their daily reality.',
+    solution:'Our product is a practical Korean-made solution that addresses this gap with a focused design, reliable quality and clear value.',
+    benefit:'It is designed to deliver measurable value to importers, distributors and end customers.',
+    model:'We offer flexible B2B supply, distributor pricing and pilot programs for overseas partners.'}
+];
+
+/* ---------- Inspiration samples ---------- */
+const SAMPLES = [
+  {chip:'🚚 유통·물류', name:'스마트 신선 닭고기 온도 추적 수출 박스',
+    problem:'동남아로 수출되는 냉장 닭고기는 운송 중 온도 이탈로 10~15%가 변질·폐기되어 수출 업체와 농가가 큰 손실을 보고 있습니다.',
+    solution:'IoT 온도 센서와 LTE 모듈을 결합한 재사용 스마트 박스로 실시간 온도 추적, 이탈 시 자동 알림, 목적지 도착 품질 리포트를 앱으로 제공합니다.',
+    revenue:'수출 업체에 박스당 월 3만 원 구독형 렌탈 + 건당 수수료 2%, 해외 바이어에게 프리미엄 냉장 가격 판매로 반복 수익을 만듭니다.'},
+  {chip:'🍜 K-푸드·수출', name:'K-김치 맞춤 숙성도 제어 스마트 용기',
+    problem:'해외 소비자는 김치를 사도 집에서 제대로 익히지 못해 시큼해지거나 물러져 버리는 경우가 많고, 수출 업체는 유통 중 숙성 정도를 관리하기 어렵습니다.',
+    solution:'용기 뚜껑에 온도·가스 센서와 소형 냉각 모듈을 결합해 숙성 단계를 앱으로 설정하면 자동으로 온도를 제어하고, 익는 시기를 알림으로 알려줍니다.',
+    revenue:'가정용은 용기 판매(개당 8만 원) + 전용 리필 키트 구독(월 9,900원), B2B는 수출 업체 대상 대량 납품과 라이선스로 수익을 냅니다.'},
+  {chip:'🤖 AI·자동화', name:'AI 매장 재고 예측 자동 발주 앱',
+    problem:'동네 마트와 소상공인 매장은 재고를 눈대중으로 관리하다 보니 인기 상품은 품절되고 잘 안 팔리는 상품은 쌓여 폐기 손실이 매달 발생합니다.',
+    solution:'POS 판매 데이터와 날씨·요일·행사 정보를 AI로 분석해 내일 팔릴 수량을 예측하고, 거래처로 자동 발주까지 해주는 모바일 앱입니다.',
+    revenue:'매장당 월 4만 원 구독형 SaaS로 시작해, 거래처 발주 중개 수수료 1%와 식자재 도매업체 제휴 광고로 확장합니다.'},
+  {chip:'🏠 생활 밀착', name:'1인 가구 반찬 소분 정기배달 키트',
+    problem:'혼자 사는 직장인과 학생은 반찬을 만들면 양이 많아 남기기 쉽고, 장을 봐도 재료를 버리는 경우가 많아 매일 식비와 시간이 부담됩니다.',
+    solution:'1인분씩 진공 소분한 반찬 kit를 냉장 택배로 정기 배달하고, 매주 선택한 메뉴 구성과 알레르기·맛 선호를 앱에서 맞춤 설정합니다.',
+    revenue:'주 1회 정기 구독(1주 3만 원대)으로 반복 수익을 만들고, 인기 메뉴 단품 판매와 기업 복지몰 납품으로 확장합니다.'},
+  {chip:'♻️ 친환경', name:'재사용 배달 용기 리워드 반납함',
+    problem:'배달 음식이 늘면서 일회용 플라스틱 용기가 대량으로 버려지지만, 식당은 회수 수단이 없고 소비자는 재사용 용기에 참여할 이유가 없습니다.',
+    solution:'QR·NFC 태그가 붙은 재사용 용기와 매장·아파트 반납함을 운영하고, 반납할 때마다 앱 포인트를 적립해 다음 주문이나 제휴 카페에서 사용하도록 합니다.',
+    revenue:'식당에서 용기 사용 건당 서비스 수수료 500원, 반납함 설치·운영 월 렌탈료, 친환경 브랜드 제휴 광고로 수익을 만듭니다.'},
+  {chip:'👵 시니어·헬스', name:'어르신 복약 알림 AI 스피커 케어',
+    problem:'혼자 사는 어르신은 약 복용 시간을 자주 잊거나 중복 복용해 병원 재입원과 가족의 걱정이 커지고 있습니다.',
+    solution:'큰 글씨 화면과 음성으로 복약 시간을 알려주고 복용 여부를 확인하는 AI 스피커·앱으로, 이상 신호가 있으면 보호자에게 자동 알림을 보냅니다.',
+    revenue:'기기 판매(10만 원대) + 월 9,900원 케어 구독, 지자체·요양병원·복지관 B2B 납품 계약으로 수익을 확장합니다.'}
+];
+
+/* =====================================================================
+   State & storage
+   ===================================================================== */
+let state = { ideas: [] };
+const ui = { editingId: null, resultId: null, prevReward: null, openStages: {}, deleteArm: null, chipTimer: null, lastView: 'home' };
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw){ state = { ideas: [] }; return; }
+    const parsed = JSON.parse(raw);
+    const ideas = Array.isArray(parsed && parsed.ideas) ? parsed.ideas : [];
+    state = { ideas: ideas.filter(i=>i && i.id && i.eval && i.stages).map(migrateIdea) };
+  } catch(e){ state = { ideas: [] }; }
+}
+function migrateIdea(i){
+  STAGE_KEYS.forEach(k=>{
+    if(!i.stages[k]) i.stages[k] = { done:false };
+    if(k==='patent'||k==='ir'||k==='trade'){ if(typeof i.stages[k].draft !== 'string') i.stages[k].draft=''; }
+    if(k==='trade'){ if(!i.stages[k].region) i.stages[k].region='sea'; }
+    if(k==='mvp'){ if(!Array.isArray(i.stages[k].checks)) i.stages[k].checks = MVP_CHECKS.map(()=>false); }
+    i.stages[k].done = !!i.stages[k].done;
+  });
+  if(!i.eval.feedback) i.eval.feedback = {};
+  if(!Array.isArray(i.eval.keywords)) i.eval.keywords = extractKeywords(i);
+  return i;
+}
+function saveState(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ideas: state.ideas })); } catch(e){ /* ignore */ }
+}
+
+/* =====================================================================
+   Helpers
+   ===================================================================== */
+const $ = (sel)=>document.querySelector(sel);
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function clean(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+function nspLen(s){ return String(s||'').replace(/\s+/g,'').length; }
+function fmtNum(n){ return Number(n||0).toLocaleString('ko-KR'); }
+function fmtMan(man){
+  man = Math.round(Number(man)||0);
+  if(man===0) return '0원';
+  if(man >= 10000){
+    const eok = Math.floor(man/10000), rest = man%10000;
+    return rest ? `${eok}억 ${fmtNum(rest)}만 원` : `${eok}억 원`;
+  }
+  return `${fmtNum(man)}만 원`;
+}
+function titleOf(assets){
+  let t = TITLES[0];
+  for(const x of TITLES){ if(assets >= x.min) t = x; }
+  return t;
+}
+function nextTitleOf(assets){
+  for(const x of TITLES){ if(assets < x.min) return x; }
+  return null;
+}
+function uid(){ return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function dateStr(ts){
+  try { const d = new Date(ts); return `${d.getMonth()+1}.${d.getDate()}`; } catch(e){ return ''; }
+}
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2300);
+}
+function pulseAssets(){
+  const el = $('#statAssets');
+  el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
+}
+
+/* ---------- Clipboard ---------- */
+async function copyText(text, okMsg){
+  try {
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      toast(okMsg || '복사했어요! 📋');
+      return true;
+    }
+  } catch(e){ /* fall through */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if(ok){ toast(okMsg || '복사했어요! 📋'); return true; }
+  } catch(e){ /* fall through */ }
+  openShareModal(text);
+  return false;
+}
+function openShareModal(text){
+  $('#shareText').value = text;
+  $('#shareModal').classList.remove('hidden');
+  setTimeout(()=>{ try{ $('#shareText').focus(); $('#shareText').select(); }catch(e){} }, 50);
+}
+function closeShareModal(){ $('#shareModal').classList.add('hidden'); }
+function copyModalText(){
+  const ta = $('#shareText');
+  ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+  if(ok){ toast('복사했어요! 카톡에 붙여넣으세요 📋'); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(ta.value).then(()=>toast('복사했어요! 📋')).catch(()=>toast('길게 눌러 전체 선택 후 복사해 주세요')); }
+  else { toast('길게 눌러 전체 선택 후 복사해 주세요'); }
+}
+$('#shareModal').addEventListener('click', (e)=>{ if(e.target && e.target.id === 'shareModal') closeShareModal(); });
+
+/* =====================================================================
+   Evaluation engine
+   ===================================================================== */
+function structScore(k, f, lens){
+  if(k === 'market'){
+    if(!f.problem) return 0;
+    return (TARGET_RE.test(f.problem) || lens.problem >= 14) ? 1 : 0.5;
+  }
+  if(k === 'orig'){
+    if(!f.solution) return 0;
+    return (TECH_RE.test(f.solution) && lens.solution >= 12) ? 1 : 0.5;
+  }
+  if(k === 'rev'){
+    if(!f.revenue) return 0;
+    return (MONEY_RE.test(f.revenue) && lens.revenue >= 10) ? 1 : 0.5;
+  }
+  const txt = f.revenue + ' ' + f.solution + ' ' + f.name;
+  if(!f.revenue && !f.solution) return 0;
+  return GLOBAL_RE.test(txt) ? 1 : 0.5;
+}
+function concreteScore(k, f){
+  if(k === 'market') return /\d/.test(f.problem) ? 1 : 0;
+  if(k === 'orig') return /(특허|최초|독자|신기술|결합|융합|알고리즘|자체|센서|모듈)/.test(f.solution + ' ' + f.name) ? 1 : 0;
+  if(k === 'rev') return (/\d/.test(f.revenue) || /(원|%|만|억)/.test(f.revenue)) ? 1 : 0;
+  return /(수출|해외|글로벌|현지|인증|HS|FOB|CIF|바이어|물류|콜드체인|아마존)/i.test(f.revenue + ' ' + f.solution + ' ' + f.name) ? 1 : 0;
+}
+function gradeOf(total){
+  if(total >= 85) return 'S';
+  if(total >= 70) return 'A';
+  if(total >= 55) return 'B';
+  if(total >= 40) return 'C';
+  return 'D';
+}
+
+function evalIdea(input){
+  const f = {name:clean(input.name), problem:clean(input.problem), solution:clean(input.solution), revenue:clean(input.revenue)};
+  const lens = {name:nspLen(f.name), problem:nspLen(f.problem), solution:nspLen(f.solution), revenue:nspLen(f.revenue)};
+  const totalChars = lens.name + lens.problem + lens.solution + lens.revenue;
+  const all = [f.name, f.problem, f.solution, f.revenue].join(' ').toLowerCase();
+  const squeezed = all.replace(/\s+/g,'');
+  const uniqueRatio = totalChars ? new Set(squeezed).size / squeezed.length : 0;
+  const mash = /(asdf|qwer|zxcv|ㅁㄴㅇㄹ|ㅋㅋㅋ|ㅎㅎㅎ|ㅇㅇㅇ|ㅠㅠㅠ|123456|aaaa|testtest|아무거나)/i.test(all);
+  const spam = totalChars < 5 || uniqueRatio < 0.2 || (mash && totalChars < 40);
+
+  const scores = {market:0, orig:0, rev:0, scale:0};
+  const detail = {};
+  let total = 0, grade = 'D', reward = 0;
+
+  if(!spam){
+    AXES.forEach(ax=>{
+      const k = ax.key;
+      const mult = LEN_MULT[k];
+      let eff = 0;
+      Object.keys(mult).forEach(fk=>{ eff += lens[fk] * mult[fk]; });
+      const L = Math.min(1, Math.pow(eff / 32, 0.8));
+      const hits = KW[k].filter(w=>all.includes(w));
+      const K = Math.min(1, hits.length / 3);
+      const S = structScore(k, f, lens);
+      const C = concreteScore(k, f);
+      const raw = 25 * (0.40 * L + 0.30 * K + 0.15 * S + 0.15 * C);
+      scores[k] = Math.max(0, Math.min(25, Math.round(raw * 10) / 10));
+      detail[k] = {L, K, S, C, hits};
+      total += scores[k];
+    });
+    total = Math.max(0, Math.min(100, Math.round(total)));
+    grade = gradeOf(total);
+    reward = REWARD[grade];
+  }
+
+  const feedback = spam ? {} : buildFeedback(f, lens, scores, detail, grade);
+  const overall = spam
+    ? '음... 내용을 읽을 수 없어요. 어떤 문제를 어떻게 해결하는지 한 줄만 적어 주세요! (스팸·무의미 입력은 투자금 0원)'
+    : ({
+        S:'와! 실전 사업으로 바로 밀어붙일 수 있는 수준이에요. 이제 특허·IR·수출 워크스페이스로 실행에 옮겨 보세요!',
+        A:'충분히 투자받을 수 있는 아이디어예요. 약점 한 가지만 보완하면 S등급이 보여요.',
+        B:'가능성이 보이는 아이디어예요. 칸을 조금만 더 채우면 투자금이 쑥 올라가요.',
+        C:'좋은 씨앗이에요. 문제·해결책·수익 모델을 한 줄씩만 더 적어보면 등급이 확 올라가요.',
+        D:'첫걸음이에요! 아이디어 이름만으로도 시작은 충분해요. 아래 보완 포인트를 참고해 한두 줄만 더 적어보세요.'
+      }[grade]);
+
+  const keywords = extractKeywords(f);
+  return {total, grade, reward, spam, scores, feedback, overall, keywords};
+}
+
+function buildFeedback(f, lens, scores, detail, grade){
+  const fb = {};
+
+  /* --- market --- */
+  {
+    const s = scores.market, d = detail.market;
+    let strength;
+    if(s >= 19) strength = '타깃 고객과 불편을 구체적으로 짚었어요. 실제 수요가 느껴지는 문제 정의예요.';
+    else if(f.problem) strength = d.hits.length ? `'${d.hits[0]}' 같은 핵심 단어로 고객의 불편을 잘 드러냈어요.` : '해결하려는 문제의 방향이 분명해요.';
+    else strength = '아이디어 이름만으로도 어떤 문제를 겨냥하는지 방향이 보여요.';
+    let fix;
+    if(lens.problem < 12) fix = "누가·왜 불편한지 한 문장으로 적어보세요. 예: '동남아로 수출되는 냉장 닭고기가 운송 중 변질돼 업체가 10% 손해를 본다.'";
+    else if(!/\d/.test(f.problem)) fix = "문제의 크기를 숫자 하나로 보여주세요. '월 3건 폐기', '손실 10%'처럼 쓰면 설득력이 확 올라가요.";
+    else if(!TARGET_RE.test(f.problem)) fix = "누가 겪는 문제인지 주인공을 한 단어로 밝혀보세요. 예: '수출 업체', '1인 가구', '소상공인 사장님'.";
+    else fix = "초기 고객 5명에게 '가장 아픈 순간'을 인터뷰해서 그 표현을 문제 칸에 그대로 옮겨 적어보세요.";
+    fb.market = {strength, fix};
+  }
+  /* --- originality --- */
+  {
+    const s = scores.orig, d = detail.orig;
+    let strength;
+    if(s >= 19) strength = '기술적 차별점과 새로움이 분명해 특허·투자 모두에서 매력적인 아이디어예요.';
+    else if(f.solution) strength = d.hits.length ? `'${d.hits.slice(0,2).join(', ')}' 등 차별 요소가 잘 보여요.` : '어떻게 해결할지에 대한 방향이 잡혀 있어요.';
+    else strength = '단순한 이름이 아니라 실현할 수 있는 제품·서비스 이미지가 떠올라요.';
+    let fix;
+    const sol = f.solution + ' ' + f.name;
+    if(lens.solution < 12) fix = "기존 방식과 무엇이 다른지 한 문장으로 적어보세요. 예: '기존 A와 달리 B 기술을 결합해 C를 자동으로 한다.'";
+    else if(!TECH_RE.test(f.solution)) fix = "차별점을 기술·구조·방식 중 무엇이 새로운지 명시해 보세요. 예: '온도 센서 + 앱 알림 + 재사용 박스 구조'.";
+    else if(!/(특허|최초|독자|신기술|결합|융합|알고리즘|자체)/.test(sol)) fix = "비슷한 선행특허 2~3건을 KIPRIS에서 찾아 '우리는 ○○가 다르다'를 한 줄로 적어보세요.";
+    else fix = "핵심 차별 구조를 청구항 1개처럼 '~를 포함하는 장치' 형태로 정리해 보세요. (아래 특허 준비실에서 초안 자동 생성!)";
+    fb.orig = {strength, fix};
+  }
+  /* --- revenue --- */
+  {
+    const s = scores.rev, d = detail.rev;
+    let strength;
+    if(s >= 19) strength = '누가 왜 돈을 내는지, 어떻게 반복 수익을 만드는지가 잘 보여요. 투자자가 좋아하는 구조예요.';
+    else if(f.revenue) strength = d.hits.length ? `'${d.hits.slice(0,2).join(', ')}' 등 수익 구조가 구체적으로 보여요.` : '수익을 어떻게 만들지에 대한 고민이 들어 있어요.';
+    else strength = '아이디어를 돈으로 바꿀 수 있는 가능성이 충분해 보여요.';
+    let fix;
+    if(lens.revenue < 12) fix = "누가 돈을 내고 얼마를 어떻게 받는지 한 문장으로 적어보세요. 예: '수출 업체가 박스당 월 3만 원 구독료를 낸다.'";
+    else if(!/\d/.test(f.revenue)) fix = "가격을 숫자로 적어보세요. 예: '박스당 월 3만 원 + 건당 수수료 2%'.";
+    else if(!/(구독|렌탈|라이선스|반복|수수료|프리미엄)/.test(f.revenue)) fix = "한 번 팔고 끝나는지, 반복 수익(구독·렌탈·수수료)이 있는지 한 줄 더해보세요.";
+    else fix = "투자금이 들어오면 어디에 쓸지 항목과 비율을 한 줄 적어보세요. (아래 투자 유치실에서 사업계획서 초안 자동 생성!)";
+    fb.rev = {strength, fix};
+  }
+  /* --- scale --- */
+  {
+    const s = scores.scale;
+    const txt = f.revenue + ' ' + f.solution + ' ' + f.name;
+    let strength;
+    if(s >= 19) strength = '수출·해외 확장을 내다보는 사업화 감각이 좋아요. 글로벌 무역상의 자질이 보여요.';
+    else if(f.revenue || f.solution) strength = GLOBAL_RE.test(txt) ? '해외·유통 확장의 방향이 보여요.' : '국내에서 검증한 뒤 확장할 수 있는 여지가 있어요.';
+    else strength = '확장 가능한 사업의 씨앗이 보여요.';
+    let fix;
+    if(!(f.revenue || f.solution) || !GLOBAL_RE.test(txt)) fix = "첫 수출 권역 한 곳(동남아·북미·유럽·중동·일본 중)을 정하고, 인증·물류·현지화 중 필요한 것을 한 줄 적어보세요.";
+    else if(lens.solution + lens.revenue < 30) fix = "해외 판매 방식을 적어보세요. 직수출, 현지 유통 파트너, 아마존·알리바바 같은 온라인 플랫폼 중 무엇인가요?";
+    else fix = "타깃 국가의 HS코드·인증·포장/콜드체인·결제조건(T/T·L/C)을 한 줄씩 점검해 보세요. (아래 해외 무역 실행실에서 체크리스트 제공)";
+    fb.scale = {strength, fix};
+  }
+  return fb;
+}
+
+/* =====================================================================
+   Keywords & document builders
+   ===================================================================== */
+const KW_POOL = ['스마트','신선','닭고기','온도','추적','수출','박스','냉장','냉동','콜드체인','센서','IoT','AI','인공지능','플랫폼','앱','자동','자동화','구독','렌탈','배송','물류','포장','용기','친환경','재활용','헬스','시니어','재고','발주','예측','김치','숙성','식품','반찬','키트','배달','리워드','화장품','뷰티','건강','알림','모니터링','데이터','바이어','인증','유통','맞춤','무선','실시간','절전','태양광','드론','로봇'];
+
+function extractKeywords(idea){
+  const text = [idea.name, idea.problem, idea.solution, idea.revenue].join(' ');
+  const found = [];
+  KW_POOL.forEach(w=>{ if(text.includes(w) && !found.includes(w)) found.push(w); });
+  String(idea.name || '').split(/[\s,·\/+&()]+/).forEach(t=>{
+    t = t.replace(/[^가-힣A-Za-z0-9]/g,'');
+    if(t.length >= 2 && !found.includes(t) && !/^(스마트|신선|수출|박스|앱)$/.test(t)) found.push(t);
+  });
+  const uniq = [...new Set(found)].sort((a,b)=>b.length - a.length);
+  const out = [];
+  uniq.forEach(w=>{ if(!out.some(o=>o.includes(w))) out.push(w); });
+  return out.slice(0, 6);
+}
+function detectDomain(idea){
+  const text = [idea.name, idea.problem, idea.solution, idea.revenue].join(' ');
+  for(const d of DOMAINS){ if(d.re.test(text)) return d; }
+  return DOMAINS[DOMAINS.length - 1];
+}
+function cap(w){ return w ? w.charAt(0).toUpperCase() + w.slice(1) : w; }
+function translateName(name){
+  const tokens = String(name || '').split(/[\s,·\/+&()]+/).filter(Boolean);
+  const out = [];
+  tokens.forEach(tok=>{
+    const raw = tok.replace(/[^가-힣A-Za-z0-9]/g,'');
+    if(!raw) return;
+    if(/^[A-Za-z0-9]+$/.test(raw)){ out.push(raw.toUpperCase() === 'AI' ? 'AI' : cap(raw.toLowerCase())); return; }
+    let best = '';
+    for(const k in GLOSSARY){ if(raw.includes(k) && k.length > best.length) best = k; }
+    if(best) out.push(GLOSSARY[best]);
+  });
+  const uniq = [];
+  out.forEach(w=>{ if(!uniq.some(u=>u.toLowerCase() === w.toLowerCase())) uniq.push(w); });
+  return uniq.length ? uniq.join(' ') : name;
+}
+
+function buildPatentDraft(idea){
+  const name = clean(idea.name);
+  const kw = extractKeywords(idea);
+  const kwStr = kw.length ? kw.join(', ') : '핵심 구성 요소';
+  const kwFirst = kw.slice(0, 3).join(', ') || '핵심 기술';
+  const domain = detectDomain(idea);
+  const problem = clean(idea.problem) || `종래의 ${name} 관련 방식은 ${kwFirst} 정보를 사람이 일일이 확인·관리해야 하여 시간과 비용이 많이 들고, 문제 발생 시 즉시 대응하기 어려운 문제가 있었다.`;
+  const solution = clean(idea.solution) || `상기 과제를 해결하기 위해, 본 발명은 ${name}에 있어서 ${kwFirst}를 결합한 구성을 포함한다.`;
+  const hasTech = /(센서|모듈|앱|서버|시스템|장치|구조|알고리즘|플랫폼|데이터)/.test(clean(idea.solution) + name);
+  return `【발명의 명칭】
+${name}
+
+【기술 분야】
+본 발명은 ${domain.label} 기술 분야에 관한 것으로, 더욱 상세하게는 ${name}에 관한 것이다.
+
+【배경기술 및 해결하려는 과제】
+${problem}
+
+【과제의 해결 수단】
+${solution}
+
+【발명의 효과】
+본 발명에 따르면, ${kwFirst} 등을 통해 종래 기술의 문제를 해결하고 사용자·운영자의 편의성과 신뢰성을 높일 수 있다. 또한 반복 사용과 확장이 가능하여 ${domain.label} 분야의 산업적 이용 가능성이 크다.
+
+【청구항 1】 (독립항 뼈대)
+${name}에 있어서,
+${solution}
+상기 구성을 포함하는 것을 특징으로 하는 ${hasTech ? '장치(또는 시스템)' : '장치(또는 방법)'}.
+(※ 위 해결책 문장을 '~부, ~모듈, ~수단을 포함하는' 형태의 구성요소로 다듬어 주세요.)
+
+【청구항 2】 (종속항 뼈대)
+청구항 1에 있어서, 상기 ${kwFirst}에 관한 데이터를 수집하고, 수집된 데이터를 기반으로 알림 또는 리포트를 생성하는 것을 특징으로 하는 장치.
+
+【청구항 3】 (종속항 뼈대)
+청구항 1에 있어서, 상기 장치는 사용자 단말기(앱)와 데이터를 송수신하고, 상기 데이터를 서버에 저장·관리하는 것을 특징으로 하는 장치.
+(※ 청구항 2·3은 아이디어의 실제 동작에 맞게 구체화하세요. 예: 센서 측정값, 알림 조건, 제어 방법, 사용자 인터페이스 등)
+
+【실시예】
+실시예 1: ${name}의 기본 구성과 동작 순서를 단계별로 설명한다.
+실시예 2: ${kw.slice(0, 2).join('·') || '핵심 구성'}의 구체적인 수치·재질·통신 방식을 예시한다.
+실시예 3: 실제 사용 환경(국내 사용자 / 해외 수출 환경)에서의 적용 예를 설명한다.
+
+【도면 예시】
+도 1: 전체 구성도 (${kwFirst})
+도 2: 주요부 상세도 및 동작 흐름도
+도 3: 실시예 및 사용 상태도
+
+【출원 전 체크】
+1) KIPRIS에서 위 키워드로 선행기술 조사 → 유사 특허와의 차이점 정리
+2) 도면·실시예 정리 (수치·재질·동작 순서 구체적으로)
+3) 특허청 전자출원(특허로) 또는 변리사 상담
+
+※ 본 초안은 입력하신 아이디어를 바탕으로 자동 생성된 뼈대이며, 실제 출원 전에는 선행기술 조사와 변리사 상담을 권장합니다.`;
+}
+
+function buildIRDraft(idea){
+  const name = clean(idea.name);
+  const kw = extractKeywords(idea);
+  const domain = detectDomain(idea);
+  const problem = clean(idea.problem) || '[작성 팁] 이 아이디어가 해결하는 고객의 불편을 "누가, 왜, 얼마나" 구체적으로 한 문장 적어보세요.';
+  const solution = clean(idea.solution) || '[작성 팁] 기존 방식과 달리 무엇을 어떻게 해결하는지(기술·구조·방식) 한 문장으로 적어보세요.';
+  const revenue = clean(idea.revenue) || '[작성 팁] 누가 얼마를 어떻게 내는지(구독·건당·판매·수수료) 적어보세요.';
+  const oneLineProblem = problem.length > 70 ? problem.slice(0, 70) + '…' : problem;
+  return `📄 1-PAGE IR / 사업계획서 초안
+(자동 초안 · 내용을 다듬어 발표자료로 활용하세요)
+
+■ 프로젝트명
+${name}
+
+■ 한 줄 소개 (Elevator Pitch)
+${name} — ${oneLineProblem} 이를 ${domain.label} 분야의 차별화된 방식으로 해결하는 사업입니다.
+
+■ ① 문제 정의 (Problem)
+${problem}
+
+■ ② 솔루션 (Solution)
+${solution}
+
+■ ③ 차별성 (Why Us / Unfair Advantage)
+- 핵심 차별 요소: ${kw.length ? kw.join(', ') : '핵심 기술·구조·서비스 결합'}
+- 기존 방식과 달리 ${domain.label} 분야에 특화된 문제 해결에 집중합니다.
+- 한 번 만들면 반복 사용·확장이 가능한 구조로 진입장벽을 만듭니다.
+(※ 실제 차별점을 수치·비교표로 한 줄 더 보강해 보세요.)
+
+■ ④ 수익 모델 (Business Model)
+${revenue}
+
+■ ⑤ 타깃 시장 & 확장 전략 (Market & GTM)
+- 1차 타깃: 국내 ${domain.label} 분야의 초기 고객(업체·소비자) 10곳
+- 2차 확장: 국내 검증 후 해외 수출(동남아·북미·유럽·중동·일본 중 우선 권역 1곳)
+- 채널: 직접 영업·업계 제휴·온라인 플랫폼·무역 전시회
+
+■ ⑥ 자금 사용 계획 (Use of Funds)
+- 제품·MVP 고도화: 40%
+- 특허·인증·규제 대응: 20%
+- 초기 고객 확보·마케팅: 25%
+- 물류·수출 준비: 15%
+
+■ ⑦ 1년 목표 (Milestones)
+- 3개월: MVP 검증 및 초기 고객 10명 확보
+- 6개월: 유료 전환 및 특허 출원 준비 완료
+- 12개월: 첫 수출 계약 또는 투자 유치
+
+※ 정부지원사업: K-Startup(https://www.k-startup.go.kr)에서 예비창업패키지·초기창업패키지 공고를 확인해 보세요.`;
+}
+
+function buildTradeEmail(idea, regionId){
+  const region = REGIONS[regionId] || REGIONS.sea;
+  const d = detectDomain(idea);
+  const en = translateName(idea.name);
+  const subject = `${en} – ${d.title} | Distribution Inquiry for ${region.en} Market`;
+  return `Subject: ${subject}
+
+Dear ${region.en} Buyer / Procurement Team,
+
+I hope this email finds you well. My name is [Your Name], founder of [Company Name], a startup based in Seoul, South Korea. I am writing to introduce our ${en}.
+
+■ What it is
+${d.solution}
+
+■ The problem we solve
+${d.problem}
+
+■ Why it is different
+${d.benefit} It is designed for ${region.en} importers and distributors looking for reliable Korean suppliers.
+
+■ Business model we can offer
+${d.model}
+
+We are currently looking for a distribution partner in ${region.en}. We can provide product samples, MOQ and Incoterms options (FOB / CIF), and payment terms via T/T or L/C.
+
+Would you be open to a short 15-minute call next week to discuss how ${en} can add value to your product line?
+
+Best regards,
+[Your Name]
+[Company Name] | Seoul, Korea
+[Phone] | [Email]
+
+(※ 입력하신 한국어 아이디어를 바탕으로 자동 작성된 영문 초안입니다. 제품명·수치·회사명은 실제 내용에 맞게 다듬어 주세요.)`;
+}
+
+/* =====================================================================
+   Totals / top bar
+   ===================================================================== */
+function computeTotals(){
+  let assets = 0, stages = 0, rewards = 0;
+  state.ideas.forEach(i=>{
+    const r = (i.eval && Number(i.eval.reward)) || 0;
+    rewards += r; assets += r;
+    STAGE_KEYS.forEach(k=>{
+      if(i.stages && i.stages[k] && i.stages[k].done){ assets += STAGE_BONUS[k]; stages++; }
+    });
+  });
+  const valuation = assets + Math.round(rewards * 0.5);
+  return {assets, valuation, count: state.ideas.length, stages, rewards};
+}
+
+function refreshTop(){
+  const t = computeTotals();
+  $('#statAssets').textContent = fmtMan(t.assets);
+  $('#statTitle').textContent = titleOf(t.assets).name;
+  $('#statVal').textContent = fmtMan(t.valuation);
+  $('#statIdeas').textContent = t.count + '개';
+  $('#statStages').textContent = t.stages + '개';
+  const nx = nextTitleOf(t.assets);
+  if(nx){
+    const cur = titleOf(t.assets);
+    const span = Math.max(1, nx.min - cur.min);
+    const done = Math.max(0, Math.min(1, (t.assets - cur.min) / span));
+    $('#tpFill').style.width = Math.round(done * 100) + '%';
+    $('#tpNext').textContent = `${nx.name}까지 ${fmtMan(nx.min - t.assets)}`;
+  } else {
+    $('#tpFill').style.width = '100%';
+    $('#tpNext').textContent = '최고 등급 달성! 👑';
+  }
+  $('#homeVaultCount').textContent = `(${t.count}개)`;
+  renderHomeRecent();
+}
+
+function renderHomeRecent(){
+  const wrap = $('#homeRecentWrap');
+  const box = $('#homeRecent');
+  if(!state.ideas.length){ wrap.classList.add('hidden'); box.innerHTML=''; return; }
+  wrap.classList.remove('hidden');
+  box.innerHTML = state.ideas.slice(0, 3).map(i=>{
+    const badges = STAGE_KEYS.filter(k=>i.stages[k].done).map(k=>STAGE_MAP[k].emoji).join(' ');
+    return `<div class="recent-item" onclick="openWork('${i.id}')">
+      <span class="grade-mini g-${i.eval.grade}" style="width:28px;height:28px;border-radius:9px;font-size:15px;">${i.eval.grade}</span>
+      <span class="nm">${esc(i.name)}</span>
+      <span class="tiny muted">${i.eval.total}점 ${badges}</span>
+    </div>`;
+  }).join('');
+}
+
+/* =====================================================================
+   Views
+   ===================================================================== */
+function showView(name){
+  ['home','form','result','vault','work'].forEach(v=>{
+    const el = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
+    if(el) el.classList.toggle('hidden', v !== name);
+  });
+  if(name === 'home') renderHomeRecent();
+  if(name === 'vault') renderVault();
+  refreshTop();
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+function goHome(){ showView('home'); }
+
+/* ---------- Form ---------- */
+function renderChips(){
+  const wrap = $('#ideaChips');
+  if(!wrap) return;
+  wrap.innerHTML = SAMPLES.map((s, idx)=>`<button type="button" class="chip" data-chip="${idx}" onclick="fillSample(${idx})">${esc(s.chip)}</button>`).join('')
+    + `<button type="button" class="chip" onclick="clearForm()">🧹 비우기</button>`;
+}
+function updateCounters(){
+  const map = {fName:'#cntName', fProblem:'#cntProblem', fSolution:'#cntSolution', fRevenue:'#cntRevenue'};
+  Object.keys(map).forEach(id=>{
+    const el = document.getElementById(id);
+    const c = document.querySelector(map[id]);
+    if(el && c) c.textContent = `${el.value.length}/${el.maxLength}`;
+  });
+}
+function fillSample(idx){
+  const s = SAMPLES[idx]; if(!s) return;
+  $('#fName').value = s.name;
+  $('#fProblem').value = s.problem;
+  $('#fSolution').value = s.solution;
+  $('#fRevenue').value = s.revenue;
+  updateCounters();
+  document.querySelectorAll('#ideaChips .chip').forEach(c=>c.classList.remove('on'));
+  const chipEl = document.querySelector(`#ideaChips .chip[data-chip="${idx}"]`);
+  if(chipEl) chipEl.classList.add('on');
+  toast('예시를 채웠어요! 내 아이디어로 고쳐 보세요 ✍️');
+}
+function clearForm(){
+  ['fName','fProblem','fSolution','fRevenue'].forEach(id=>{ document.getElementById(id).value=''; });
+  updateCounters();
+  document.querySelectorAll('#ideaChips .chip').forEach(c=>c.classList.remove('on'));
+}
+function openForm(editId){
+  ui.editingId = editId || null;
+  clearForm();
+  if(editId){
+    const idea = state.ideas.find(i=>i.id === editId);
+    if(idea){
+      $('#fName').value = idea.name || '';
+      $('#fProblem').value = idea.problem || '';
+      $('#fSolution').value = idea.solution || '';
+      $('#fRevenue').value = idea.revenue || '';
+      $('#formTitle').textContent = '✏️ 아이디어 수정 & 재심사';
+      $('#submitIdeaBtn').textContent = '🔁 수정 내용으로 다시 심사받기';
+    }
+  } else {
+    $('#formTitle').textContent = '✍️ 새 아이디어 등록';
+    $('#submitIdeaBtn').textContent = '🔍 실전 심사 시작하기';
+  }
+  updateCounters();
+  showView('form');
+}
+function goBackFromForm(){
+  if(ui.editingId && state.ideas.some(i=>i.id === ui.editingId)){ const id = ui.editingId; ui.editingId = null; openWork(id); }
+  else { ui.editingId = null; showView('home'); }
+}
+function makeStages(){
+  return {
+    patent:{done:false, draft:''},
+    ir:{done:false, draft:''},
+    mvp:{done:false, checks:MVP_CHECKS.map(()=>false)},
+    trade:{done:false, region:'sea', draft:''}
+  };
+}
+function submitIdea(){
+  const input = {
+    name: clean($('#fName').value),
+    problem: clean($('#fProblem').value),
+    solution: clean($('#fSolution').value),
+    revenue: clean($('#fRevenue').value)
+  };
+  if(!input.name){ toast('아이디어 이름을 먼저 적어주세요! ✍️'); try{$('#fName').focus();}catch(e){} return; }
+  const ev = evalIdea(input);
+  let idea, prevReward = null;
+  if(ui.editingId){
+    idea = state.ideas.find(i=>i.id === ui.editingId);
+  }
+  if(idea){
+    prevReward = idea.eval.reward;
+    idea.name = input.name; idea.problem = input.problem; idea.solution = input.solution; idea.revenue = input.revenue;
+    idea.eval = ev;
+    idea.updatedAt = Date.now();
+    // drafts are now stale — clear generated drafts but keep 'done' status & bonus
+    STAGE_KEYS.forEach(k=>{
+      if(k === 'patent' || k === 'ir' || k === 'trade'){ idea.stages[k].draft = ''; }
+    });
+  } else {
+    idea = Object.assign({id:uid(), createdAt:Date.now(), updatedAt:Date.now()}, input, {eval:ev, stages:makeStages()});
+    state.ideas.unshift(idea);
+  }
+  ui.editingId = null;
+  ui.resultId = idea.id;
+  ui.prevReward = prevReward;
+  saveState();
+  renderResult();
+  showView('result');
+  if(ev.reward > 0){ pulseAssets(); }
+}
+
+/* ---------- Result ---------- */
+let scoreAnimId = null;
+function animateNumber(el, target, dur){
+  const start = performance.now();
+  if(scoreAnimId) cancelAnimationFrame(scoreAnimId);
+  function step(now){
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(target * eased);
+    if(t < 1) scoreAnimId = requestAnimationFrame(step);
+  }
+  scoreAnimId = requestAnimationFrame(step);
+}
+function renderResult(){
+  const idea = state.ideas.find(i=>i.id === ui.resultId);
+  const box = $('#resultBody');
+  if(!idea){ box.innerHTML = '<div class="card empty">결과를 찾을 수 없어요.</div>'; return; }
+  const ev = idea.eval;
+  const g = ev.grade;
+  const prev = ui.prevReward;
+  let deltaHtml = '';
+  if(prev !== null && prev !== undefined){
+    const diff = ev.reward - prev;
+    deltaHtml = `<div class="tiny muted" style="margin-top:6px;">이전 투자금 ${fmtMan(prev)} → 현재 ${fmtMan(ev.reward)} ${diff>0?`<b style="color:#86EFAC;">+${fmtNum(diff)}만</b>`:diff<0?`<b style="color:#FCA5A5;">${fmtNum(diff)}만</b>`:'(변동 없음)'}</div>`;
+  }
+  const axesHtml = ev.spam ? '' : AXES.map(ax=>{
+    const sc = ev.scores[ax.key] || 0;
+    const pct = Math.round((sc / 25) * 100);
+    const fb = ev.feedback[ax.key] || {strength:'', fix:''};
+    return `<div class="axis-card">
+      <div class="top"><span class="ico">${ax.icon}</span><b>${ax.label}</b><span class="sc">${sc}<small> / 25</small></span></div>
+      <div class="bar"><i class="f-${ax.key}" data-w="${pct}"></i></div>
+      <div class="fb-line strength"><span class="tag">💪 강점</span><span>${esc(fb.strength)}</span></div>
+      <div class="fb-line fix"><span class="tag">🔧 딱 한 가지</span><span>${esc(fb.fix)}</span></div>
+    </div>`;
+  }).join('');
+
+  box.innerHTML = `
+    <div class="card result-hero">
+      <div class="grade-badge g-${g}">${g}</div>
+      <div class="score-num"><span id="scoreAnim">0</span><small> / 100점</small></div>
+      <div class="reward-chip ${ev.reward ? '' : 'zero'}">${ev.reward ? `💰 가상 투자금 +${fmtMan(ev.reward)} 획득!` : '🚫 가상 투자금 0원'}</div>
+      ${deltaHtml}
+      <div class="overall">${esc(ev.overall)}</div>
+    </div>
+    <div class="card" style="padding:13px 14px;">
+      <div class="tiny muted" style="line-height:1.5;"><b style="color:#DDE3FF;">${esc(idea.name)}</b><br>${ev.spam ? '내용이 너무 짧거나 반복 문자만 있어 심사할 수 없어요. 아이디어를 한두 문장만 더 적어 주세요.' : '항목별 강점과 "실제 사업으로 가기 위해 딱 한 가지 보완할 점"을 확인하세요.'}</div>
+    </div>
+    ${axesHtml}
+    <div class="row" style="margin-bottom:8px;">
+      <button class="btn btn-gold" onclick="openWork('${idea.id}')">🏗️ 실전 워크스페이스 열기</button>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost" onclick="openForm('${idea.id}')">✏️ 수정 & 재심사</button>
+      <button class="btn btn-ghost" onclick="showView('vault')">🏦 금고 보기</button>
+    </div>
+    <p class="tiny muted center" style="margin:10px 0 0;line-height:1.55;">💡 이 아이디어는 금고에 저장됐어요. 워크스페이스에서 특허·IR·MVP·해외무역 단계를 완료하면 보너스 자산이 추가됩니다!</p>
+  `;
+  const el = document.getElementById('scoreAnim');
+  if(el) animateNumber(el, ev.total, 700);
+  requestAnimationFrame(()=>{
+    box.querySelectorAll('.bar i[data-w]').forEach(i=>{ i.style.width = i.getAttribute('data-w') + '%'; });
+  });
+}
+
+/* ---------- Vault ---------- */
+function stageBadgesHtml(idea){
+  return `<div class="stage-badges">${STAGE_INFO.map(st=>{
+    const on = idea.stages[st.key] && idea.stages[st.key].done;
+    return `<span class="sbadge ${on?'on':''}" title="${st.title}">${st.emoji} ${st.label}${on?' ✓':''}</span>`;
+  }).join('')}</div>`;
+}
+function renderVault(){
+  const t = computeTotals();
+  const box = $('#vaultBody');
+  if(!state.ideas.length){
+    box.innerHTML = `<div class="card empty"><span class="big">🏦</span>아직 금고가 비어 있어요.<br>첫 아이디어를 등록하고 심사받아 투자금을 모아 보세요!</div>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="card" style="padding:12px 14px;margin-bottom:10px;">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+        <span class="small muted">보유 자산 <b style="color:var(--gold);">${fmtMan(t.assets)}</b> · 기업가치 <b style="color:#DDE3FF;">${fmtMan(t.valuation)}</b></span>
+        <span class="small muted">아이디어 ${t.count}개 · 완료 단계 ${t.stages}개</span>
+      </div>
+    </div>
+    ${state.ideas.map(i=>{
+      const stDone = STAGE_KEYS.filter(k=>i.stages[k].done).length;
+      return `<div class="idea-card" onclick="openWork('${i.id}')">
+        <div class="head">
+          <span class="grade-mini g-${i.eval.grade}">${i.eval.grade}</span>
+          <div style="flex:1;min-width:0;">
+            <div class="nm">${esc(i.name)}</div>
+            <div class="meta">
+              <span class="meta-pill gold">${i.eval.total}점 · ${fmtMan(i.eval.reward)}</span>
+              <span class="meta-pill">단계 ${stDone}/4</span>
+              <span class="meta-pill">${dateStr(i.updatedAt || i.createdAt)}</span>
+            </div>
+          </div>
+        </div>
+        ${stageBadgesHtml(i)}
+        <div class="actions">
+          <button class="btn btn-gold btn-xs" onclick="event.stopPropagation(); openWork('${i.id}')">🏗️ 열기</button>
+          <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation(); openForm('${i.id}')">✏️ 수정</button>
+          <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation(); copyIdeaSummary('${i.id}')">📋 복사</button>
+          <button class="btn ${ui.deleteArm===i.id?'btn-danger':'btn-ghost'} btn-xs" onclick="event.stopPropagation(); deleteIdea('${i.id}')">${ui.deleteArm===i.id?'정말 삭제?':'🗑'}</button>
+        </div>
+      </div>`;
+    }).join('')}
+  `;
+}
+function deleteIdea(id){
+  if(ui.deleteArm !== id){
+    ui.deleteArm = id;
+    renderVault();
+    toast('한 번 더 누르면 영구 삭제돼요');
+    return;
+  }
+  const idea = state.ideas.find(i=>i.id === id);
+  state.ideas = state.ideas.filter(i=>i.id !== id);
+  ui.deleteArm = null;
+  saveState();
+  refreshTop();
+  renderVault();
+  toast(idea ? `"${idea.name}" 삭제 완료` : '삭제 완료');
+}
+function buildIdeaSummary(idea){
+  const done = STAGE_KEYS.filter(k=>idea.stages[k].done);
+  return `💡 ${idea.name}
+등급: ${idea.eval.grade} (${idea.eval.total}점) | 가상 투자금: ${fmtMan(idea.eval.reward)}
+${idea.problem ? '🎯 문제: ' + idea.problem + '\n' : ''}${idea.solution ? '💡 해결책: ' + idea.solution + '\n' : ''}${idea.revenue ? '💰 수익모델: ' + idea.revenue + '\n' : ''}완료 단계: ${STAGE_INFO.map(st=>`${st.emoji}${st.label} ${idea.stages[st.key].done?'✅':'⬜'}`).join(' ')}
+👉 ${SHARE_URL}`;
+}
+function copyIdeaSummary(id){
+  const idea = state.ideas.find(i=>i.id === id); if(!idea) return;
+  copyText(buildIdeaSummary(idea), '아이디어 요약을 복사했어요! 📋');
+}
+
+/* ---------- Work view ---------- */
+function scrollToStage(key){
+  const el = document.getElementById('stage-' + key);
+  if(el){ try { el.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){ el.scrollIntoView(); } }
+}
+function openWork(id){
+  const idea = state.ideas.find(i=>i.id === id);
+  if(!idea){ showView('vault'); return; }
+  ui.workId = id;
+  // default: open first incomplete stage, else first stage
+  const firstIncomplete = STAGE_KEYS.find(k=>!idea.stages[k].done) || 'patent';
+  ui.openStages = {};
+  ui.openStages[firstIncomplete] = true;
+  ui.deleteArm = null;
+  renderWork();
+  showView('work');
+}
+function toggleStage(key){
+  const body = document.getElementById('stageBody-' + key);
+  const card = document.getElementById('stage-' + key);
+  if(!body || !card) return;
+  const willOpen = body.classList.contains('hidden');
+  body.classList.toggle('hidden', !willOpen);
+  card.classList.toggle('open', willOpen);
+  ui.openStages[key] = willOpen;
+}
+function renderWork(){
+  const idea = state.ideas.find(i=>i.id === ui.workId);
+  const box = $('#workBody');
+  if(!idea){ box.innerHTML = '<div class="card empty">아이디어를 찾을 수 없어요.</div>'; return; }
+  const ev = idea.eval;
+  const stDone = STAGE_KEYS.filter(k=>idea.stages[k].done).length;
+  const stagesHtml = STAGE_INFO.map(st=>{
+    const s = idea.stages[st.key];
+    const open = !!ui.openStages[st.key];
+    return `<div class="stage ${s.done?'done':''} ${open?'open':''}" id="stage-${st.key}">
+      <button type="button" class="stage-head" onclick="toggleStage('${st.key}')" aria-expanded="${open}">
+        <span class="ico">${st.emoji}</span>
+        <span class="txt"><b>${st.title}</b><small>${st.sub}</small></span>
+        <span class="st">${s.done ? '✓ 완료 +' + fmtMan(st.bonus) : '+' + fmtMan(st.bonus)}</span>
+        <span class="arr">▼</span>
+      </button>
+      <div class="stage-body ${open?'':'hidden'}" id="stageBody-${st.key}">
+        <div class="inner">${renderStageBody(idea, st.key)}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  box.innerHTML = `
+    <div class="work-hero">
+      <div class="nm">${esc(idea.name)}</div>
+      <div class="meta">
+        <span class="grade-mini g-${ev.grade}" style="width:28px;height:28px;border-radius:9px;font-size:15px;">${ev.grade}</span>
+        <span class="meta-pill gold">${ev.total}점 · ${fmtMan(ev.reward)}</span>
+        <span class="meta-pill">완료 단계 ${stDone}/4</span>
+      </div>
+      <div class="mini-axes">
+        ${AXES.map(ax=>`<div class="mini-ax"><span>${ax.icon} ${ax.label.split(' ')[0]}</span><b>${ev.scores[ax.key]}</b></div>`).join('')}
+      </div>
+      <div class="row" style="margin-top:11px;">
+        <button class="btn btn-ghost btn-xs" style="flex:1;" onclick="openForm('${idea.id}')">✏️ 수정 & 재심사</button>
+        <button class="btn btn-ghost btn-xs" style="flex:1;" onclick="copyIdeaSummary('${idea.id}')">📋 요약 복사</button>
+      </div>
+    </div>
+    ${stagesHtml}
+    <button class="btn ${ui.deleteArm===idea.id?'btn-danger':'btn-ghost'}" style="margin-top:2px;" onclick="deleteIdeaFromWork('${idea.id}')">${ui.deleteArm===idea.id?'⚠️ 정말 삭제할까요? 다시 누르세요':'🗑 이 아이디어 삭제'}</button>
+    <p class="tiny muted center" style="margin:12px 0 0;line-height:1.6;">각 단계 완료 보너스는 아이디어당 1회 지급돼요.<br>여기서 만든 문서는 실제 실행 전 전문가 상담으로 다듬어 주세요.</p>
+  `;
+}
+function deleteIdeaFromWork(id){
+  if(ui.deleteArm !== id){
+    ui.deleteArm = id;
+    renderWork();
+    toast('한 번 더 누르면 영구 삭제돼요');
+    return;
+  }
+  state.ideas = state.ideas.filter(i=>i.id !== id);
+  ui.deleteArm = null;
+  saveState();
+  refreshTop();
+  toast('아이디어를 삭제했어요');
+  showView('vault');
+}
+
+/* ---------- Stage bodies ---------- */
+function renderStageBody(idea, key){
+  if(key === 'patent') return renderPatentBody(idea);
+  if(key === 'ir') return renderIRBody(idea);
+  if(key === 'mvp') return renderMVPBody(idea);
+  if(key === 'trade') return renderTradeBody(idea);
+  return '';
+}
+
+function keywordsHtml(idea){
+  const kws = idea.eval.keywords && idea.eval.keywords.length ? idea.eval.keywords : extractKeywords(idea);
+  if(!kws.length) return '<span class="tiny muted">키워드를 뽑을 내용이 부족해요. 아이디어를 조금만 더 적어보세요.</span>';
+  return kws.map(k=>`<button type="button" class="kw-chip" onclick="copyText('${esc(k).replace(/'/g,'')}','키워드 복사: ${esc(k)}')">${esc(k)}</button>`).join('');
+}
+
+function renderPatentBody(idea){
+  const s = idea.stages.patent;
+  const kws = idea.eval.keywords && idea.eval.keywords.length ? idea.eval.keywords : extractKeywords(idea);
+  return `
+    <div class="box">
+      <h4>🔎 1단계 · 선행기술 검색 (KIPRIS)</h4>
+      <p class="tiny muted" style="margin-bottom:7px;">아이디어에서 뽑은 핵심 키워드로 KIPRIS(특허정보넷)에서 비슷한 특허가 있는지 먼저 확인하세요. 키워드를 누르면 복사돼요.</p>
+      <div class="kw-chips">${keywordsHtml(idea)}</div>
+      <div class="link-row" style="margin-bottom:8px;">
+        <a class="link-btn gold" href="https://www.kipris.or.kr" target="_blank" rel="noopener">🔗 KIPRIS 특허정보넷 열기</a>
+      </div>
+      <ul class="tiny muted" style="padding-left:16px;line-height:1.65;margin:0;">
+        <li>KIPRIS 검색창에 위 키워드를 조합해 넣고 <b>'등록특허/공개특허'</b>를 모두 확인하세요.</li>
+        <li>비슷한 특허 2~3건을 찾아 <b>청구항</b>을 읽고, 내 아이디어와 다른 점을 메모하세요.</li>
+        <li>키워드 2~3개를 띄어쓰기로 조합하면 검색 정확도가 높아져요. (예: ${esc(kws.slice(0,3).join(' ')) || '스마트 센서'})</li>
+        <li>선행특허 전부와 똑같으면 특허보다 <b>실용신안</b>이나 <b>브랜드·디자인권</b>도 검토해 보세요.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>📜 2단계 · 발명 요약서 · 청구항 초안 자동 생성</h4>
+      <p class="tiny muted" style="margin-bottom:8px;">입력한 아이디어를 바탕으로 발명의 명칭·해결 과제·해결 수단·청구항 뼈대를 만들어 드려요.</p>
+      ${s.done && s.draft ? '' : `<button type="button" class="btn btn-gold" style="margin-bottom:8px;" onclick="genPatent('${idea.id}')">📜 특허 초안 생성${s.done?'':' & 보너스 +1,000만 원'}</button>`}
+      ${s.draft ? `
+        <textarea id="draft-patent" class="draft-box" rows="16" onchange="updateDraft('${idea.id}','patent',this.value)">${esc(s.draft)}</textarea>
+        <div class="row" style="margin-top:7px;">
+          <button class="btn btn-blue btn-sm" style="flex:1;" onclick="copyDraft('patent')">📋 초안 복사</button>
+          <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="genPatent('${idea.id}', true)">🔄 다시 생성</button>
+        </div>
+      ` : `<p class="tiny muted" style="margin:0;">아직 초안을 만들지 않았어요. 버튼을 누르면 초안이 생성되고 단계 보너스가 적립됩니다.</p>`}
+    </div>
+    <div class="box" style="margin-bottom:0;">
+      <h4>✅ 3단계 · 특허 출원 실전 체크리스트</h4>
+      <div class="tier"><span class="num">1</span><div><b>선행기술 조사</b><small>KIPRIS에서 위 키워드로 검색 → 비슷한 특허와의 차이점을 한 줄씩 정리</small></div></div>
+      <div class="tier"><span class="num">2</span><div><b>도면 / 실시예 정리</b><small>전체 구성도, 주요부 상세도, 실제 사용 예(수치·재질·동작 순서)를 정리</small></div></div>
+      <div class="tier"><span class="num">3</span><div><b>전자출원 / 변리사 상담</b><small>특허청 전자출원(특허로) 준비 또는 변리사 상담으로 청구항 다듬기. 출원 전 공개하면 신규성에 주의!</small></div></div>
+    </div>
+  `;
+}
+
+function renderIRBody(idea){
+  const s = idea.stages.ir;
+  return `
+    <div class="box">
+      <h4>💼 1단계 · 1-Page IR 피치덱 / 사업계획서 초안</h4>
+      <p class="tiny muted" style="margin-bottom:8px;">문제 정의 → 솔루션 → 차별성 → 수익 모델 → 자금 사용 계획까지 투자자가 한 장으로 보는 사업계획서를 자동으로 조립해 드려요.</p>
+      ${s.done && s.draft ? '' : `<button type="button" class="btn btn-gold" style="margin-bottom:8px;" onclick="genIR('${idea.id}')">💼 사업계획서 생성${s.done?'':' & 보너스 +1,500만 원'}</button>`}
+      ${s.draft ? `
+        <textarea id="draft-ir" class="draft-box" rows="18" onchange="updateDraft('${idea.id}','ir',this.value)">${esc(s.draft)}</textarea>
+        <div class="row" style="margin-top:7px;">
+          <button class="btn btn-blue btn-sm" style="flex:1;" onclick="copyDraft('ir')">📋 사업계획서 복사</button>
+          <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="genIR('${idea.id}', true)">🔄 다시 생성</button>
+        </div>
+      ` : `<p class="tiny muted" style="margin:0;">아직 사업계획서를 만들지 않았어요. 버튼을 누르면 초안이 생성되고 단계 보너스가 적립됩니다.</p>`}
+    </div>
+    <div class="box" style="margin-bottom:0;">
+      <h4>🏛️ 2단계 · 정부지원사업 & 투자 유치 안내</h4>
+      <p class="tiny muted" style="margin-bottom:8px;">예비창업패키지·초기창업패키지 등 정부지원사업 공고를 확인하고, 사업계획서 초안을 기반으로 신청해 보세요.</p>
+      <div class="link-row" style="margin-bottom:0;">
+        <a class="link-btn gold" href="https://www.k-startup.go.kr" target="_blank" rel="noopener">🔗 K-Startup 지원사업 보기</a>
+      </div>
+      <ul class="tiny muted" style="padding-left:16px;line-height:1.65;margin:8px 0 0;">
+        <li>K-Startup → 사업공고에서 <b>예비창업패키지 / 초기창업패키지</b> 일정과 자격을 확인하세요.</li>
+        <li>IR 초안을 10장 발표자료로 늘리고, 1장 요약(팀·문제·솔루션·시장·수익·자금)을 앞에 붙이세요.</li>
+        <li>투자자는 "누가 왜 돈을 내는가"를 먼저 봅니다. ④ 수익 모델을 숫자로 다듬어 주세요.</li>
+        <li>지원사업·엑셀러레이터·엔젤투자(개인투자조합) 순서로 파이프라인을 만들어 보세요.</li>
+      </ul>
+    </div>
+  `;
+}
+
+function renderMVPBody(idea){
+  const s = idea.stages.mvp;
+  const checks = Array.isArray(s.checks) && s.checks.length === MVP_CHECKS.length ? s.checks : MVP_CHECKS.map(()=>false);
+  const doneCount = checks.filter(Boolean).length;
+  const pct = Math.round((doneCount / MVP_CHECKS.length) * 100);
+  return `
+    <div class="box">
+      <h4>🧪 1단계 · MVP 테스트 3단계</h4>
+      <div class="tier"><span class="num">1</span><div><b>수기·노코드로 핵심 가치 1개 검증</b><small>앱·공장 없이 노션 시트, 수기 제작, 기존 제품 개조 등으로 가장 중요한 가치 하나만 먼저 확인하세요.</small></div></div>
+      <div class="tier"><span class="num">2</span><div><b>유료 파일럿 테스트 (고객 3~5명)</b><small>작아도 실제 돈을 받고 써보게 하고 사용 후기·불편을 기록하세요.</small></div></div>
+      <div class="tier"><span class="num">3</span><div><b>개선 후 재구매·추천 확인</b><small>피드백을 반영해 가격·구성을 다듬고, 재구매 또는 추천 의사를 확인하세요.</small></div></div>
+    </div>
+    <div class="box">
+      <h4>🤝 2단계 · 초기 고객 10명 확보 전략</h4>
+      <ul class="tiny muted" style="padding-left:16px;line-height:1.65;margin:0;">
+        <li>내 네트워크 1촌 5명에게 소개를 부탁하고, 10명 리스트를 표로 정리하세요.</li>
+        <li>업계 커뮤니티·SNS(인스타·네이버 카페·링크드인)에 "해결하려는 문제"를 먼저 공유하세요.</li>
+        <li>실제 문제를 겪는 업체에 직접 방문·콜드콜(주 20곳), 협회·행사·KOTRA 무역관을 활용하세요.</li>
+        <li>첫 10명에게는 얼리버드 혜택(평생 할인·공동개발권·이름 새기기)을 제안하세요.</li>
+      </ul>
+    </div>
+    <div class="box" style="margin-bottom:0;">
+      <h4>✅ 3단계 · 원가·마진 &amp; 실행 체크리스트 ${s.done ? '<span class="st" style="margin-left:auto;background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.4);color:#86EFAC;padding:2px 7px;border-radius:99px;font-size:10px;">완료 ✓</span>' : `<span class="tiny" style="color:var(--gold);margin-left:auto;">전부 체크하면 +${fmtMan(STAGE_BONUS.mvp)}</span>`}</h4>
+      <div class="mvp-progress"><div class="bar"><i style="width:${pct}%"></i></div><span id="mvpCount">${doneCount}/${MVP_CHECKS.length}</span></div>
+      ${MVP_CHECKS.map((c, idx)=>`
+        <label class="check-item ${checks[idx]?'on':''}">
+          <input type="checkbox" ${checks[idx]?'checked':''} onchange="toggleMvpCheck('${idea.id}',${idx})">
+          <span class="ct"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span>
+        </label>`).join('')}
+      ${s.done ? `<p class="tiny" style="color:#86EFAC;margin:8px 0 0;font-weight:700;">🎉 MVP 실행 플랜 완료! +${fmtMan(STAGE_BONUS.mvp)} 보너스가 적립됐어요.</p>` : `<p class="tiny muted" style="margin:8px 0 0;line-height:1.55;">체크 상태는 자동 저장돼요. 7개를 모두 체크하면 국내 사업화 단계 보너스 +${fmtMan(STAGE_BONUS.mvp)}가 적립됩니다.</p>`}
+    </div>
+  `;
+}
+
+function renderTradeBody(idea){
+  const s = idea.stages.trade;
+  const regionId = REGIONS[s.region] ? s.region : 'sea';
+  const region = REGIONS[regionId];
+  return `
+    <div class="box">
+      <h4>🌐 1단계 · 타깃 수출 권역 선택</h4>
+      <div class="chip-row" style="margin-bottom:8px;">
+        ${REGION_ORDER.map(k=>`<button type="button" class="chip ${k===regionId?'on':''}" onclick="setRegion('${idea.id}','${k}')">${REGIONS[k].emoji} ${REGIONS[k].label}</button>`).join('')}
+      </div>
+      <p class="tiny muted" style="margin:0;">${region.emoji} <b style="color:#DDE3FF;">${region.label}</b> 수출 체크리스트가 아래에 표시됩니다.</p>
+    </div>
+    <div class="box">
+      <h4>✅ 2단계 · ${region.label} 수출 체크리스트</h4>
+      ${region.items.map((it, idx)=>`
+        <div class="tier"><span class="num">${idx+1}</span><div><b>${esc(it.t)}</b><small>${esc(it.d)}</small></div></div>
+      `).join('')}
+      <div class="link-row" style="margin:10px 0 0;">
+        <a class="link-btn gold" href="https://dream.kotra.or.kr" target="_blank" rel="noopener">🔗 KOTRA 해외시장뉴스</a>
+        <a class="link-btn blue" href="https://www.tradenavi.or.kr" target="_blank" rel="noopener">🔗 트레이드NAVI</a>
+      </div>
+    </div>
+    <div class="box" style="margin-bottom:0;">
+      <h4>✉️ 3단계 · 영문 해외 바이어 제안서 (Cold Email)</h4>
+      <p class="tiny muted" style="margin-bottom:8px;">내 아이디어를 바탕으로 ${region.label} 바이어에게 보낼 영문 제안 메일 초안을 만들어 드려요.</p>
+      ${s.done && s.draft ? '' : `<button type="button" class="btn btn-gold" style="margin-bottom:8px;" onclick="genTrade('${idea.id}')">🌍 영문 바이어 메일 생성${s.done?'':' & 보너스 +2,500만 원'}</button>`}
+      ${s.draft ? `
+        <textarea id="draft-trade" class="draft-box" rows="20" onchange="updateDraft('${idea.id}','trade',this.value)">${esc(s.draft)}</textarea>
+        <div class="row" style="margin-top:7px;">
+          <button class="btn btn-blue btn-sm" style="flex:1;" onclick="copyDraft('trade')">📋 영문 메일 복사</button>
+          <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="genTrade('${idea.id}', true)">🔄 다시 생성</button>
+        </div>
+      ` : `<p class="tiny muted" style="margin:0;">아직 영문 메일을 만들지 않았어요. 버튼을 누르면 초안이 생성되고 단계 보너스가 적립됩니다.</p>`}
+    </div>
+  `;
+}
+
+/* ---------- Stage actions ---------- */
+function genPatent(id, force){
+  const idea = state.ideas.find(i=>i.id === id); if(!idea) return;
+  const s = idea.stages.patent;
+  const first = !s.done;
+  s.draft = buildPatentDraft(idea);
+  s.done = true;
+  idea.stages.patent = s;
+  ui.openStages.patent = true;
+  saveState();
+  renderWork();
+  refreshTop();
+  if(first){ pulseAssets(); toast('📜 특허 초안 생성 완료! 단계 보너스 +1,000만 원 적립 🎉'); }
+  else { toast('📜 특허 초안을 새로 만들었어요'); }
+  scrollToStage('patent');
+}
+function genIR(id, force){
+  const idea = state.ideas.find(i=>i.id === id); if(!idea) return;
+  const s = idea.stages.ir;
+  const first = !s.done;
+  s.draft = buildIRDraft(idea);
+  s.done = true;
+  ui.openStages.ir = true;
+  saveState();
+  renderWork();
+  refreshTop();
+  if(first){ pulseAssets(); toast('💼 1-Page IR 사업계획서 생성 완료! 단계 보너스 +1,500만 원 적립 🎉'); }
+  else { toast('💼 사업계획서를 새로 만들었어요'); }
+  scrollToStage('ir');
+}
+function genTrade(id, force){
+  const idea = state.ideas.find(i=>i.id === id); if(!idea) return;
+  const s = idea.stages.trade;
+  const first = !s.done;
+  const regionId = REGIONS[s.region] ? s.region : 'sea';
+  s.draft = buildTradeEmail(idea, regionId);
+  s.done = true;
+  ui.openStages.trade = true;
+  saveState();
+  renderWork();
+  refreshTop();
+  if(first){ pulseAssets(); toast('🌍 영문 바이어 제안서 생성 완료! 단계 보너스 +2,500만 원 적립 🎉'); }
+  else { toast('🌍 영문 메일을 새로 만들었어요'); }
+  scrollToStage('trade');
+}
+function toggleMvpCheck(id, idx){
+  const idea = state.ideas.find(i=>i.id === id); if(!idea) return;
+  const s = idea.stages.mvp;
+  if(!Array.isArray(s.checks) || s.checks.length !== MVP_CHECKS.length) s.checks = MVP_CHECKS.map(()=>false);
+  s.checks[idx] = !s.checks[idx];
+  const allChecked = s.checks.every(Boolean);
+  let newlyDone = false;
+  if(allChecked && !s.done){ s.done = true; newlyDone = true; }
+  saveState();
+  renderWork();
+  refreshTop();
+  if(newlyDone){ pulseAssets(); toast('🏭 MVP 실행 플랜 완료! 단계 보너스 +1,500만 원 적립 🎉'); }
+  else if(allChecked){ toast('7개 모두 체크 완료! MVP 실행 플랜 완료 ✅'); }
+  scrollToStage('mvp');
+}
+function setRegion(id, regionId){
+  const idea = state.ideas.find(i=>i.id === id); if(!idea) return;
+  if(!REGIONS[regionId]) return;
+  const s = idea.stages.trade;
+  const changed = s.region !== regionId;
+  s.region = regionId;
+  if(s.done && changed && s.draft){
+    s.draft = buildTradeEmail(idea, regionId);
+  }
+  ui.openStages.trade = true;
+  saveState();
+  renderWork();
+  refreshTop();
+  toast(`${REGIONS[regionId].emoji} ${REGIONS[regionId].label} 권역 체크리스트로 바꿨어요`);
+  scrollToStage('trade');
+}
+function updateDraft(id, key, val){
+  const idea = state.ideas.find(i=>i.id === id); if(!idea) return;
+  if(idea.stages[key]) { idea.stages[key].draft = val; idea.updatedAt = Date.now(); saveState(); }
+}
+function copyDraft(key){
+  const ta = document.getElementById('draft-' + key);
+  if(!ta) return;
+  const label = {patent:'특허 초안', ir:'사업계획서', trade:'영문 메일'}[key] || '초안';
+  copyText(ta.value, `${label}을 복사했어요! 📋`);
+}
+
+/* ---------- Share ---------- */
+function buildShareText(){
+  const t = computeTotals();
+  let s = `💡 실전 아이디어 뱅크 | 나의 창업 현황\n`;
+  s += `보유 사업 자산: ${fmtMan(t.assets)}\n`;
+  s += `총 기업가치: ${fmtMan(t.valuation)}\n`;
+  s += `창업가 등급: ${titleOf(t.assets).name}\n`;
+  s += `등록 아이디어: ${t.count}개 · 완료 단계: ${t.stages}개\n`;
+  if(state.ideas.length){
+    s += `\n📂 내 아이디어 금고\n`;
+    state.ideas.slice(0,5).forEach((i, idx)=>{
+      const badges = STAGE_INFO.filter(st=>i.stages[st.key].done).map(st=>st.emoji).join('');
+      s += `${idx+1}. ${i.name} — ${i.eval.grade}등급(${i.eval.total}점) · ${fmtMan(i.eval.reward)}${badges?` · ${badges}`:''}\n`;
+    });
+  }
+  s += `\n👉 나도 아이디어 심사받고 특허·투자·수출까지: ${SHARE_URL}`;
+  return s;
+}
+function shareSummary(){
+  copyText(buildShareText(), '자랑 텍스트를 복사했어요! 카톡에 붙여넣으세요 📋');
+}
+
+/* =====================================================================
+   Init
+   ===================================================================== */
+function init(){
+  loadState();
+  renderChips();
+  ['fName','fProblem','fSolution','fRevenue'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('input', updateCounters);
+  });
+  refreshTop();
+  showView('home');
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
