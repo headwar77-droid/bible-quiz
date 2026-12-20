@@ -1802,8 +1802,8 @@ function updateDraft(id, key, val){
 function copyDraft(key){
   const ta = document.getElementById('draft-' + key);
   if(!ta) return;
-  const label = {patent:'특허 초안', ir:'사업계획서', trade:'영문 메일'}[key] || '초안';
-  copyText(ta.value, `${label}을 복사했어요! 📋`);
+  const label = {patent:'특허 초안을', ir:'사업계획서를', trade:'영문 메일을'}[key] || '초안을';
+  copyText(ta.value, `${label} 복사했어요! 📋`);
 }
 
 /* ---------- Share ---------- */
