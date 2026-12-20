@@ -261,6 +261,7 @@ body.track-philosophy .saved-preview{
 .round-head{margin-bottom:10px;}
 .round-tag{font-size:11.5px;font-weight:800;color:var(--pink);letter-spacing:.4px;margin-bottom:2px;}
 .round-tag.philo{color:#93C5FD;}
+.day-line{font-size:11px;color:#8E9CC9;font-weight:600;margin:3px 0 2px;line-height:1.45;}
 .round-title{font-family:var(--display);font-weight:400;font-size:24px;margin:0;line-height:1.25;letter-spacing:.3px;}
 .round-scene{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55;}
 
@@ -525,6 +526,54 @@ body.track-philosophy .final-title-chip{background:rgba(96,165,250,.16);border-c
   0%{transform:translate(0,0) scale(.4) rotate(0deg);opacity:0;}
   15%{opacity:1;}
   100%{transform:translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot));opacity:0;}
+}
+
+/* ---------- Daily theme / professor growth ---------- */
+.daily-banner{
+  margin:0 0 12px;border-radius:18px;padding:13px 14px;
+  background:linear-gradient(140deg, rgba(96,165,250,.22), rgba(23,30,63,.85) 60%);
+  border:1px solid rgba(147,197,253,.45);
+}
+.daily-banner .db-badge{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;
+  color:#0B1E4A;background:linear-gradient(135deg,#BFDBFE,#60A5FA);
+  padding:4px 10px;border-radius:99px;margin-bottom:7px;
+}
+.daily-banner .db-theme{font-family:var(--display);font-size:19px;line-height:1.35;color:#F4F8FF;word-break:keep-all;}
+.daily-banner .db-sub{font-size:11.5px;color:#A9BCE8;margin-top:4px;line-height:1.5;}
+.growth-card{
+  margin:0 0 12px;border-radius:18px;padding:13px 14px;
+  background:var(--card);border:1px solid var(--border);
+}
+.growth-card .gc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:700;}
+.growth-card .gc-top b{color:var(--ink);font-size:14px;text-align:right;}
+.growth-card .gc-top + .gc-top{margin-top:7px;}
+.growth-card .gc-assets{font-family:var(--display);font-weight:400;font-size:21px;color:var(--gold);}
+.growth-card .bar-track{margin-top:9px;}
+.growth-card .gc-sub{font-size:11.5px;color:var(--muted);margin-top:6px;}
+.best-card .bf-item{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--border);}
+.best-card .bf-item:first-of-type{border-top:none;padding-top:2px;}
+.best-card .bf-grade{flex:0 0 auto;}
+.best-card .bf-q{font-size:13px;line-height:1.5;color:#E7EBFF;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.best-card .bf-meta{font-size:11px;color:var(--muted);margin-top:3px;}
+.level-pill{display:inline-flex;align-items:center;font-family:var(--font);font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(96,165,250,.2);border:1px solid rgba(147,197,253,.45);color:#CFE2FF;vertical-align:middle;margin-left:6px;}
+.grow-card{
+  margin-top:12px;border-radius:18px;padding:14px;
+  background:linear-gradient(150deg, rgba(74,222,128,.15), rgba(23,30,63,.85) 55%);
+  border:1px solid rgba(74,222,128,.42);
+}
+.grow-card .grow-badge{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#052E16;
+  background:linear-gradient(135deg,#BBF7D0,#4ADE80);padding:4px 10px;border-radius:99px;margin-bottom:8px;
+}
+.grow-card .grow-main{font-size:14px;line-height:1.62;color:#E3FBEA;font-weight:700;word-break:keep-all;}
+.grow-card .grow-sub{font-size:12.5px;color:#A9D9B8;line-height:1.55;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(74,222,128,.3);word-break:keep-all;}
+.grow-card .grow-sub b{color:#D9FBE4;}
+.title-up{
+  margin:10px auto 0;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
+  font-size:13px;font-weight:800;color:#FFE7A8;background:rgba(255,209,102,.14);
+  border:1px solid rgba(255,209,102,.48);padding:8px 13px;border-radius:14px;
+  animation:comboPop .5s ease both .15s;
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -1052,38 +1101,39 @@ const TRACK_META = {
     key: 'philosophy',
     name: '철학·학문 사유 트랙',
     emoji: '🏛️',
-    tagline: '질문의 힘 · 10단계',
+    tagline: '매일 새 주제 · 10계단',
     brand: '🏛️ 질문의 힘',
     badge: '가상 자산',
-    assetsLabel: '보유 사유 자산',
-    titleLabel: '사유가 등급',
+    assetsLabel: '총 누적 사유 자산',
+    titleLabel: '교수 성장 등급',
     roundWord: '스테이지',
     bestLabel: '이번 스테이지 최고',
     foot: '가상의 자산으로 즐기는 철학·학문 사유 게임 · 실제 금액이 아닙니다',
-    docTitle: '질문의 힘 🏛️ | 철학·학문 사유 게임',
-    heroTag: '🏛️ 철학·학문 사유 게임',
-    resumeLabel: '이어서 탐구할 기록이 있어요',
-    lastLabel: '지난 최종 탐구 기록',
+    docTitle: '질문의 힘 🏛️ | 매일 자라는 교수 사유 게임',
+    heroTag: '🏛️ 교수처럼 자라는 사유 게임',
+    resumeLabel: '오늘 이어서 탐구할 기록이 있어요',
+    lastLabel: '오늘의 탐구 기록',
     rewardLabel: '이번 질문 자산',
-    modelBadge: '💎 1,000만 원짜리 거장의 질문',
-    finalTitle: '질문의 힘 최종 Report',
+    modelBadge: '💎 교수님의 모범 질문',
+    finalTitle: '오늘의 사유 보고서',
     shareTitle: '🏛️ 질문의 힘 — 내 사유 보고서',
-    shareTitleLabel: '나의 칭호',
-    shareCta: '👉 당연한 것을 의심하는 질문의 힘을 길러 보세요!',
+    shareTitleLabel: '교수 성장 등급',
+    shareCta: '👉 매일 새 주제로 질문의 힘을 키우고, 교수처럼 자라 보세요!',
     titles: [
-      { min: 0, emoji: '🌱', name: '호기심의 시작' },
-      { min: 500, emoji: '📖', name: '아고라의 문하생' },
-      { min: 1500, emoji: '🔍', name: '비판적 탐구자' },
-      { min: 3000, emoji: '🏛️', name: '사유의 건축가' },
-      { min: 4500, emoji: '🧠', name: '르네상스 지성' },
-      { min: 6000, emoji: '✨', name: '질문하는 철학자' }
+      { min: 0, emoji: '🌱', name: '호기심 학생' },
+      { min: 500, emoji: '📖', name: '학부 연구생' },
+      { min: 1500, emoji: '🔍', name: '석사 탐구자' },
+      { min: 3000, emoji: '🎓', name: '박사 수료생' },
+      { min: 5000, emoji: '👨‍🏫', name: '조교수' },
+      { min: 8000, emoji: '🏛️', name: '정교수' },
+      { min: 12000, emoji: '✨', name: '명예 석좌교수' }
     ],
     gradeMeta: {
-      S: { name: '시대를 여는 질문', overall: '경이로운 질문! 당연한 전제를 의심하고 논리로 밀어붙여, 스스로 새로운 탐구의 문을 열었어요.' },
-      A: { name: '사유를 깨우는 질문', overall: '훌륭해요! 한 겹만 더 파고들면 거장의 질문이 됩니다.' },
-      B: { name: '탐구의 문턱', overall: '좋은 출발! 전제를 의심하고 반례를 한 가지 더 얹으면 사유가 확장돼요.' },
-      C: { name: '아쉬운 질문', overall: '조금 아쉬워요. "왜·무엇이 본질인가"와 "예외는 없는가"를 함께 물어 보세요.' },
-      D: { name: '연습이 필요한 질문', overall: '질문이 막연하거나 단답을 요구해 사유가 열리지 않았어요. 거장의 질문을 참고해 다시 도전!' }
+      S: { name: '교수급 통찰 질문', overall: '교수님이 던질 법한 질문이에요! 당연한 것을 의심하고 근거와 반례로 끝까지 밀어붙였어요.' },
+      A: { name: '한 뼘 깊어진 질문', overall: '정말 좋은 질문이에요! 한 문장만 더하면 교수급 통찰에 닿아요.' },
+      B: { name: '좋은 질문의 씨앗', overall: '좋은 질문의 씨앗이에요! 한 가지 시선만 더하면 한 단계 더 깊어져요.' },
+      C: { name: '호기심이 자라는 질문', overall: '호기심이 잘 자랐어요! 질문을 한 문장 더 이어 가면 훨씬 넓어져요.' },
+      D: { name: '질문을 다시 그려 보는 시간', overall: '질문의 씨앗을 심었어요. 진짜 궁금한 것을 한 문장으로 적어 주세요.' }
     },
     dimBars: [
       { k: 'premise', color: 'linear-gradient(90deg,#3B82F6,#60A5FA)' },
@@ -1157,13 +1207,13 @@ const PHILO_WORDS = {
   essence: ['본질', '정의', '뜻', '의미', '무엇이', '무엇인', '무엇이며', '무엇입니까', '무엇이라', '라는 말', '이란', '란 무엇', '어떤 것'],
   why: ['왜', '어째서', '까닭', '이유', '때문'],
   premise: ['전제', '가정', '당연', '당위', '숨은', '숨겨진', '이면', '밑바탕', '근거', '기준', '누가 정', '어디서', '비롯', '상식', '통념', '관습', '프레임', '믿어', '보통', '참이 되려면', '성립'],
-  condition: ['되려면', '려면', '어떤 조건', '무슨 조건', '성립', '할 수 있는가', '할 수 있을까', '가능한가', '어떻게 가능', '무엇을 위해', '어떤 기준', '판단'],
+  condition: ['되려면', '려면', '어떤 조건', '무슨 조건', '성립', '할 수 있는가', '할 수 있을까', '할 수 있', '가능한가', '어떻게 가능', '무엇을 위해', '어떤 기준', '판단'],
   counter: ['반례', '예외', '만약', '만일', '라면', '다면', '경우', '사례', '예를 들', '아닌 경우', '다른 경우', '그렇지 않', '에도 불구', '하더라도'],
   causal: ['인과', '상관', '원인', '결과', '우연', '교란', '제3', '다른 요인', '매개', '때문인지', '영향', '관계', '거꾸로', '선후'],
   compare: ['비교', '차이', '반면', '그러나', '하지만', '반대로', '한편', '양면', '트레이드', '비용', '대가', '한계', '단점', '모순', '역설', '딜레마', '양립', '동시에'],
   logic: ['근거', '증거', '검증', '논리', '정당화', '일관', '추론', '비약', '일반화', '편향', '오류', '증명', '반박', '설득력', '실험', '통제', '표본', '데이터'],
   scope: ['조건', '범위', '어디까지', '한계', '에 따라', '인지 아닌지'],
-  open: ['어떻게', '어떤', '무엇', '왜', '어디서', '누가', '어느', '인지', '일까', '할까', '있을까', '보시는지', '생각하시는지', '듣고 싶', '궁금'],
+  open: ['어떻게', '어떤', '무엇', '뭐', '뭔', '무슨', '왜', '어디서', '누가', '누구', '어느', '얼마', '언제', '어디', '인지', '일까', '할까', '있을까', '보시는지', '생각하시는지', '듣고 싶', '궁금'],
   invite: ['어떻게 생각하시', '어떻게 보시', '당신의 생각', '당신은', '여쭙', '궁금', '듣고 싶', '함께', '우리', '여러 관점', '다른 해석', '열어', '이어', '검토', '대화', '논의', '논쟁'],
   humble: ['수도 있', '아닐까', '혹시', '실례지만', '조심스럽', '제 생각', '라고 생각해', '여쭤봐도', '괜찮다면', '있지 않을까'],
   aggressive: ['최악', '한심', '무능', '짜증', '어이가', '말도 안', '도대체', '책임져', '당장', '너나', '탓', '꺼져', '닥쳐', '멍청', '바보', '틀렸다', '무식', '헛소리'],
@@ -1172,7 +1222,15 @@ const PHILO_WORDS = {
 
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-function gradeOf(score) {
+/* 등급 컷: 철학·학문 트랙은 88/70/55/40 (부드러운 교수 성장형), 비즈니스 트랙은 기존 85/70/55/40 유치 */
+function gradeOf(score, trackKey) {
+  if ((trackKey || 'philosophy') === 'philosophy') {
+    if (score >= 88) return 'S';
+    if (score >= 70) return 'A';
+    if (score >= 55) return 'B';
+    if (score >= 40) return 'C';
+    return 'D';
+  }
   if (score >= 85) return 'S';
   if (score >= 70) return 'A';
   if (score >= 55) return 'B';
@@ -1181,8 +1239,16 @@ function gradeOf(score) {
 }
 
 /* 보상 (단위: 만 원) */
-function baseRewardMan(score) {
-  const g = gradeOf(score);
+function baseRewardMan(score, trackKey) {
+  const g = gradeOf(score, trackKey);
+  if ((trackKey || 'philosophy') === 'philosophy') {
+    /* 진심 질문이면 C 100만 · B 150만 · A 300만 · S 500~1,000만 */
+    if (g === 'S') return 500 + Math.round(((Math.min(score, 100) - 88) / 12) * 50) * 10;
+    if (g === 'A') return 300;
+    if (g === 'B') return 150;
+    if (g === 'C') return 100;
+    return score >= 25 ? 20 : 0;
+  }
   if (g === 'S') return 300 + Math.round(((Math.min(score, 100) - 85) / 15) * 20) * 10; /* 300 ~ 500만 */
   if (g === 'A') return 150;
   if (g === 'B') return 70;
@@ -1213,7 +1279,16 @@ function titleOf(assetsMan, trackKey) {
   for (const t of list) {
     if (assetsMan >= t.min) cur = t;
   }
-  return { name: cur.name, emoji: cur.emoji };
+  return { name: cur.name, emoji: cur.emoji, min: cur.min };
+}
+
+/* 다음에 오를 칭호 (최고 칭호면 null) */
+function nextTitleOf(assetsMan, trackKey) {
+  const list = (TRACK_META[trackKey || 'philosophy'] || TRACK_META.philosophy).titles;
+  for (const t of list) {
+    if (assetsMan < t.min) return { name: t.name, emoji: t.emoji, min: t.min };
+  }
+  return null;
 }
 
 function fmtMan(man) {
@@ -1339,19 +1414,22 @@ function analyzeBusiness(raw, stage) {
     total = dims.spec.score;
   }
   total = clamp(Math.round(total), 0, 100);
-  const grade = gradeOf(total);
+  const grade = gradeOf(total, 'business');
   const overall = TRACK_META.business.gradeMeta[grade].overall;
 
   return { total, grade, dims, flags, kwHits, kwMissed, overall };
 }
 
 /* =========================================================
-   🏛️ 철학·학문 사유 트랙 채점 엔진 (질문의 힘 4대 축, 100점)
+   🏛️ 철학·학문 사유 트랙 — 교수 성장형 채점 엔진
+   "과도하게 깎지 않고, 서서히 키운다"
    ① 전제 해체 · 본질 탐구 25
    ② 논리 · 반례 · 비판적 사고 25
    ③ 핵심 쟁점 · 학문적 깊이 30
    ④ 사유의 확장 · 열린 탐구 20
    ========================================================= */
+const PHILO_SPAM_RE = /^(ㅋ+|ㅎ+|ㅇ+|ㄱ+|ㄷ+|ㅅ+|ㅈ+|ㅊ+|ㅌ+|ㅍ+|ㄴ+|ㄹ+|ㅁ+|ㅂ+|[.?!~ㅡ_-]+|좋아요|어때요|괜찮아요|그래서요|어떻게요|뭐예요|뭐지|왜요|네|예|아니요|몰라요|모르겠어요|그냥|그냥요)[?？.~!…]*$/;
+
 function analyzePhilosophy(raw, stage) {
   const text = String(raw || '').trim().replace(/\s+/g, ' ');
   const compact = text.replace(/\s+/g, '');
@@ -1360,6 +1438,7 @@ function analyzePhilosophy(raw, stage) {
   const koreanCount = (text.match(/[가-힣]/g) || []).length;
   const distinct = new Set(compact.replace(/[^\w가-힣]/g, '').split('')).size;
 
+  const kwList = (stage && stage.kw) || [];
   const dims = {
     premise:  { key: 'premise',  label: '① 전제 해체 · 본질 탐구',      max: 25, score: 0, comment: '' },
     logic:    { key: 'logic',    label: '② 논리 · 반례 · 비판적 사고',  max: 25, score: 0, comment: '' },
@@ -1370,45 +1449,47 @@ function analyzePhilosophy(raw, stage) {
   const kwHits = [];
   const kwMissed = [];
 
-  if (koreanCount < 2) {
+  /* --- 0) 스팸·장난·1~2글자 단답만 0원 방어 (진심 질문은 절대 0점이 아님) --- */
+  const spammy = koreanCount < 2 || distinct < 4 || /(.)\1{4,}/.test(compact) || len < 4 || PHILO_SPAM_RE.test(compact);
+  if (spammy) {
     flags.invalid = true;
-    dims.premise.comment = '한국어 문장으로 질문을 써 주세요.';
-    dims.logic.comment = '질문은 상대의 생각을 여는 문장이어야 해요.';
-    dims.depth.comment = '스테이지의 쟁점을 향한 질문을 입력하면 깊이를 평가해요.';
-    dims.openness.comment = '열린 질문으로 다시 도전해 보세요!';
+    flags.vague = true;
+    dims.premise.comment = '진짜 궁금한 것을 한 문장으로 적어 주세요.';
+    dims.logic.comment = '질문이 되면 반례와 이유를 함께 살펴볼게요.';
+    dims.depth.comment = '이 스테이지의 열쇠말은 사유 도구 칩에 있어요.';
+    dims.openness.comment = '열린 질문 한 문장이면 충분해요!';
     return {
       total: 0, grade: 'D', dims, flags, kwHits, kwMissed,
-      overall: '질문을 한국어 문장으로 써 주세요. 거장의 질문을 참고해 다시 도전!'
+      overall: '진짜 궁금한 것을 한 문장으로 적어 주세요. "성공이란 무엇인가요?" 같은 짧은 질문도 좋은 출발이에요!',
+      growTip: '"왜 그런가요?" 한 마디를 더해 질문을 시작해 보세요.',
+      isInvalid: true
     };
   }
 
-  const hits = (arr) => arr.filter(w => norm.includes(w.replace(/\s+/g, '')));
-  const hasQ = /[?？]/.test(text) || /(까요|나요|인가요|는지|을까|ㄹ까|을지|인지|입니까|인가|죠)\s*[.!~…]*$/.test(text);
+  const hits = (arr) => arr.filter(w => norm.includes(w.replace(/\s+/g, '').toLowerCase()));
+  const hasQ = /[?？]/.test(text) || /(까요|나요|가요|인가요|는지|을까|ㄹ까|을지|인지|입니까|인가|죠)\s*[.!~…]*$/.test(text);
   const qMarks = (text.match(/[?？]/g) || []).length;
 
-  /* --- ① 전제 해체 · 본질 탐구 (25) --- */
-  let d1 = 0;
-  if (hasQ) d1 += 4;
+  /* --- ① 전제 해체 · 본질 탐구 (25) : 진심 질문 기본 16점에서 시작 --- */
+  let d1 = hasQ ? 16 : 9;
   const gEssence = hits(PHILO_WORDS.essence).length > 0;
   const gWhy = hits(PHILO_WORDS.why).length > 0;
   const gPremise = hits(PHILO_WORDS.premise).length > 0;
   const gCond = hits(PHILO_WORDS.condition).length > 0;
   if (gEssence) d1 += 4;
-  if (gWhy) d1 += 3;
+  if (gWhy) d1 += 2;
   if (gPremise) d1 += 4;
-  if (gCond) d1 += 3;
-  if (gEssence && gWhy) d1 += 3;
-  if (qMarks >= 2 && (gPremise || gCond)) d1 += 2;
-  if (/(무엇을|무엇이라고|라고 부르|어떤 의미|어떤 기준)/.test(text)) d1 += 2;
+  if (gCond) d1 += 2;
+  if (gEssence && gWhy) d1 += 2;
+  if (qMarks >= 2 && (gPremise || gCond)) d1 += 1;
   dims.premise.score = clamp(Math.round(d1), 0, 25);
   const p1 = dims.premise.score / 25;
-  dims.premise.comment = p1 >= 0.8 ? '당연한 전제를 의심하고 본질과 기준을 묻는 질문의 힘이 또렷해요.'
-    : p1 >= 0.5 ? '본질을 향한 물음이 보여요. "왜 그것을 그렇게 부르는지", 숨은 전제까지 한 번 더 파고들어 보세요.'
-    : '"왜·무엇이 본질인가"로 시작해 당연하게 여긴 전제를 의심하는 질문을 만들어 보세요.';
+  dims.premise.comment = p1 >= 0.8 ? '당연한 것을 의심하고 본질과 숨은 전제를 향해 질문이 또렷하게 뻗었어요.'
+    : p1 >= 0.55 ? '본질을 향한 씨앗이 보여요. "그 말이 참이 되려면 무엇이 참이어야 할까요?"를 한 문장 더 얹어 보세요.'
+    : '"성공이란 무엇인가요?"처럼 본질을 묻는 한 문장이면 충분해요. 거기에 "왜 그것을 그렇게 부를까요?"를 살짝 더해 보세요.';
 
-  /* --- ② 논리 · 반례 · 비판적 사고 (25) --- */
-  let d2 = 0;
-  if (hasQ) d2 += 2;
+  /* --- ② 논리 · 반례 · 비판적 사고 (25) : 진심 질문 기본 14점에서 시작 --- */
+  let d2 = hasQ ? 14 : 8;
   const gCounter = hits(PHILO_WORDS.counter).length > 0;
   const gCausal = hits(PHILO_WORDS.causal).length > 0;
   const gCompare = hits(PHILO_WORDS.compare).length > 0;
@@ -1417,74 +1498,89 @@ function analyzePhilosophy(raw, stage) {
   if (gCausal) d2 += 4;
   if (gCompare) d2 += 4;
   if (gLogic) d2 += 4;
-  if (hits(PHILO_WORDS.scope).length > 0) d2 += 2;
-  if (gCounter && gCompare) d2 += 3;
-  if (qMarks >= 2) d2 += 2;
+  if (hits(PHILO_WORDS.scope).length > 0) d2 += 1;
+  if (gCounter && gCompare) d2 += 2;
+  if (qMarks >= 2) d2 += 1;
   dims.logic.score = clamp(Math.round(d2), 0, 25);
   const p2 = dims.logic.score / 25;
-  dims.logic.comment = p2 >= 0.8 ? '반례와 비교, 근거를 짚으며 논리적으로 밀어붙였어요. 비판적 사고가 빛납니다.'
-    : p2 >= 0.5 ? '논리적 시도가 보여요. "만약 ~라면?"이라는 반례나 다른 관점과의 비교를 더해 보세요.'
-    : '"만약 ~라면 어떻게 달라질까요?", "다른 요인은 없을까요?" 같은 반례·비교 질문을 더해 보세요.';
+  dims.logic.comment = p2 >= 0.8 ? '반례와 비교, 근거를 짚으며 사유가 단단하게 뻗었어요. 비판적 사고가 빛납니다.'
+    : p2 >= 0.55 ? '사유의 씨앗이 보여요. "만약 ~라면 어떻게 달라질까요?"라는 반례 한 문장을 더해 보세요.'
+    : '괜찮아요! 다음 질문에는 "만약 ~라면?" 또는 "다른 요인은 없을까요?"를 한 번 살짝 넣어 볼까요?';
 
-  /* --- ③ 핵심 쟁점 · 학문적 깊이 (30) --- */
-  let d3 = 0;
-  for (const g of stage.kw) {
-    const hit = g.words.some(w => norm.includes(w.replace(/\s+/g, '')));
-    if (hit) { d3 += g.w; kwHits.push(g.label); } else kwMissed.push(g.label);
+  /* --- ③ 핵심 쟁점 · 학문적 깊이 (30) : 기본 13점 + 쟁점 적중 비례 --- */
+  let kwSum = 0;
+  let kwTotal = 0;
+  for (const g of kwList) {
+    kwTotal += g.w;
+    const hit = g.words.some(w => norm.includes(w.replace(/\s+/g, '').toLowerCase()));
+    if (hit) { kwSum += g.w; kwHits.push(g.label); } else kwMissed.push(g.label);
   }
-  dims.depth.score = Math.min(30, d3);
+  let d3 = 13 + Math.round((kwTotal ? kwSum / kwTotal : 0) * 22);
+  dims.depth.score = clamp(Math.round(d3), 0, 30);
   const p3 = dims.depth.score / 30;
-  dims.depth.comment = p3 >= 0.85 ? '이 스테이지의 학문적 핵심 쟁점을 정확히 찔렀어요!'
-    : p3 >= 0.5 ? '핵심 개념 일부를 건드렸어요. 한 가지 쟁점을 더 정확히 파고들면 S급!'
-    : '이 스테이지의 핵심 쟁점(개념·학자·논제)을 향한 표현이 부족해요. 사유 도구 칩을 참고해 보세요.';
+  dims.depth.comment = p3 >= 0.85 ? '이 주제의 학문적 핵심 쟁점을 정확히 짚었어요!'
+    : p3 >= 0.55 ? '핵심 개념 일부를 건드렸어요. 사유 도구 칩을 참고해 쟁점을 한 겹 더 파 보세요.'
+    : '이 주제의 열쇠말은 사유 도구 칩에 있어요. 칩 하나를 눌러 질문에 살짝 섞어 보세요.';
 
-  /* --- ④ 사유의 확장 · 열린 탐구 (20) --- */
-  let d4 = 0;
-  if (hasQ) d4 += 4;
+  /* --- ④ 사유의 확장 · 열린 탐구 (20) : 진심 질문 기본 13점에서 시작 --- */
+  let d4 = 13;
   const openHit = hits(PHILO_WORDS.open).length > 0;
-  if (openHit) d4 += 4;
+  if (openHit) d4 += 3;
   const invCount = hits(PHILO_WORDS.invite).length;
-  d4 += Math.min(invCount * 2, 6);
-  if (hits(PHILO_WORDS.humble).length > 0) d4 += 3;
-  if (len >= 25 && len <= 220) d4 += 3;
-  else if (len >= 10) d4 += 1;
-  if (qMarks >= 2) d4 += 2;
+  d4 += Math.min(invCount * 2, 4);
+  if (hits(PHILO_WORDS.humble).length > 0) d4 += 2;
+  if (len >= 25 && len <= 220) d4 += 1;
+  if (qMarks >= 2) d4 += 1;
   const closed = hasQ && !openHit;
-  if (closed) { d4 -= 8; flags.closed = true; }
-  if (!hasQ) d4 -= 4;
-  if (hits(PHILO_WORDS.aggressive).length) { d4 -= 8; flags.aggressive = true; }
+  if (closed) { d4 -= 1; flags.closed = true; }
+  if (!hasQ) { d4 -= 6; flags.vague = true; }
+  if (hits(PHILO_WORDS.aggressive).length) { d4 -= 6; flags.aggressive = true; }
   const dog = hits(PHILO_WORDS.dogmatic);
   const hasExcl = /[!！]/.test(text) || /(이다|한다|된다)\s*[.!]?\s*$/.test(text);
-  if (dog.length && (!hasQ || hasExcl)) { d4 -= 6; flags.dogmatic = true; }
-  const vague = len < 8 || /(그래서\s*뭐|어쩌라고|좋아요\s*[?？]|어때요\s*[?？])\s*$/.test(text);
-  if (vague) { d4 -= 4; flags.vague = true; }
+  if (dog.length && (!hasQ || hasExcl)) { d4 -= 4; flags.dogmatic = true; }
+  if (/(그래서\s*뭐|어쩌라고|좋아요\s*[?？]|어때요\s*[?？])\s*$/.test(text)) { d4 -= 2; flags.vague = true; }
   dims.openness.score = clamp(Math.round(d4), 0, 20);
   const p4 = dims.openness.score / 20;
-  if (flags.aggressive) dims.openness.comment = '공격적이거나 단정적인 표현은 대화를 닫아 버려요. 열린 질문과 존중하는 태도로 다시 물어보세요.';
-  else if (flags.closed) dims.openness.comment = "예/아니오로 끝나는 닫힌 질문이에요. '왜', '어떻게', '어떤 의미인가'로 사유를 열어 보세요.";
-  else if (p4 >= 0.75) dims.openness.comment = '상대의 생각을 열어 두고 더 깊은 대화를 부르는 훌륭한 태도예요.';
-  else if (p4 >= 0.4) dims.openness.comment = "'어떻게 생각하시는지', '함께 탐구해 보고 싶다'는 열린 초대와 겸손한 표현을 조금 더해 보세요.";
-  else dims.openness.comment = "'당신은 어떻게 생각하시는지 궁금합니다'처럼 상대의 사유를 열어 주는 표현을 넣어 보세요.";
+  if (flags.aggressive) dims.openness.comment = '공격적이거나 단정적인 표현은 대화를 닫아 버려요. 열린 질문과 존중하는 태도로 다시 물어보면 훨씬 깊어져요.';
+  else if (flags.closed) dims.openness.comment = '예/아니오로 끝나는 질문이에요. "어떤 의미인가요?", "어떻게 생각하시나요?"로 사유를 열어 보세요.';
+  else if (p4 >= 0.75) dims.openness.comment = '상대의 생각을 열어 두고 더 깊은 대화를 부르는 따뜻한 태도예요.';
+  else if (p4 >= 0.5) dims.openness.comment = '"어떻게 생각하시는지 궁금합니다"처럼 상대의 사유를 여는 한 문장을 더해 보세요.';
+  else dims.openness.comment = '"당신은 어떻게 생각하시나요?" 한 문장만 더해도 대화의 문이 활짝 열려요.';
 
-  /* --- 합산 & 스팸 방어 --- */
+  /* --- 합산: 진심 질문이면 최소 50점대 후반에서 시작 --- */
   let total = dims.premise.score + dims.logic.score + dims.depth.score + dims.openness.score;
-  if (distinct < 4 || /(.)\1{4,}/.test(compact) || len < 4) {
-    flags.vague = true;
-    dims.premise.score = Math.min(dims.premise.score, 2);
-    dims.logic.score = 0;
-    dims.depth.score = 0;
-    dims.openness.score = 0;
-    dims.premise.comment = '의미 있는 문장이 아니에요. 질문을 문장으로 써 주세요.';
-    dims.logic.comment = '질문을 문장으로 쓰면 논리와 반례를 평가해요.';
-    dims.depth.comment = '스테이지의 쟁점을 향한 질문을 입력해 보세요.';
-    dims.openness.comment = '열린 질문으로 다시 도전해 보세요!';
-    total = dims.premise.score;
-  }
   total = clamp(Math.round(total), 0, 100);
-  const grade = gradeOf(total);
-  const overall = TRACK_META.philosophy.gradeMeta[grade].overall;
+  const grade = gradeOf(total, 'philosophy');
 
-  return { total, grade, dims, flags, kwHits, kwMissed, overall };
+  /* --- 지도교수 스타일 코칭 멘트 & 한 뼘 팁 --- */
+  const lowest = [
+    { key: 'premise', r: dims.premise.score / 25,
+      short: "'그 말이 참이 되려면 무엇이 참이어야 할까요?' 같은 전제 질문",
+      tip: "'그 말이 참이 되려면 먼저 무엇이 참이어야 할까요?'를 질문 끝에 한 문장 더해 보세요." },
+    { key: 'logic', r: dims.logic.score / 25,
+      short: "'만약 ~라면?' 하고 되묻는 반례 질문",
+      tip: "'만약 ~라면 어떻게 달라질까요?'라는 반례를 한 문장 더해 보세요." },
+    { key: 'depth', r: dims.depth.score / 30,
+      short: "이 주제의 열쇠말 '" + (kwMissed[0] || kwHits[0] || '핵심 쟁점') + "'을 담은 한 마디",
+      tip: "이 주제의 열쇠말 '" + (kwMissed[0] || kwHits[0] || '핵심 쟁점') + "' 쟁점을 향해 한 번 더 물어보세요." },
+    { key: 'openness', r: dims.openness.score / 20,
+      short: "'어떻게 생각하시나요?' 하는 열린 초대",
+      tip: "'당신은 어떻게 생각하시는지 궁금합니다'처럼 상대의 사유를 여는 한 문장을 더해 보세요." }
+  ].sort((a, b) => a.r - b.r);
+  const low = lowest[0];
+
+  let overall;
+  if (grade === 'S') overall = '교수님이 던질 법한 질문이에요! 당연한 것을 의심하고 근거와 반례로 끝까지 밀어붙였어요. 오늘의 모범 질문 기록에 남겨 둘게요.';
+  else if (grade === 'A') overall = '정말 좋은 질문이에요! 여기에 ' + low.short + '만 한 문장 더하면 교수급 통찰에 닿아요.';
+  else if (grade === 'B') overall = '좋은 질문의 씨앗이에요! 여기에 ' + low.short + ' 시선만 살짝 더하면 한 단계 더 깊어져요.';
+  else if (grade === 'C') overall = '호기심이 잘 자랐어요! ' + low.short + '을 한 문장 더해 보면 훨씬 넓어져요.';
+  else overall = '질문의 씨앗을 심었어요. ' + low.short + '을 더해 한 문장으로 완성해 볼까요?';
+
+  const growTip = low.r >= 0.8
+    ? '지금 질문을 반대로 뒤집어 "만약 ~하지 않다면?" 스스로에게 꼬리 질문을 하나 던져 보세요.'
+    : low.tip;
+
+  return { total, grade, dims, flags, kwHits, kwMissed, overall, growTip };
 }
 
 function analyzeQuestion(raw, stage, trackKey) {
@@ -1497,17 +1593,23 @@ function analyzeQuestion(raw, stage, trackKey) {
    APP — UI · 트랙 상태 저장 · 공유
    ========================================================= */
 (function () {
-  const STORAGE_KEY = 'qm_ask_v2';
+  const STORAGE_KEY = 'qm_ask_v3';
   const LEGACY_KEY = 'qm_money_v1';
+  const OLD_KEY_V2 = 'qm_ask_v2';
+  const DAILY_CACHE_KEY = 'qm_ask_daily_v1';
   const MAX_CHARS = 320;
   const $ = (id) => document.getElementById(id);
+  const BUILTIN_STAGES = PHILOSOPHY_STAGES;
+
+  /* 오늘의 철학·학문 사유 트랙 (daily-stages.json → 없으면 내장 10단계로 폴백) */
+  let dailyInfo = { date: null, theme: '', stages: BUILTIN_STAGES, source: 'builtin' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
 
   function stagesOf(trackKey) {
-    return trackKey === 'philosophy' ? PHILOSOPHY_STAGES : BUSINESS_STAGES;
+    return trackKey === 'philosophy' ? dailyInfo.stages : BUSINESS_STAGES;
   }
 
   function emptyTrack(len) {
@@ -1518,13 +1620,17 @@ function analyzeQuestion(raw, stage, trackKey) {
       maxCombo: 0,
       totalAttempts: 0,
       started: false,
-      finished: false
+      finished: false,
+      /* 철학 트랙: 오늘의 날짜·테마와 날짜를 넘어 보존되는 최고의 질문 기록 */
+      dayDate: null,
+      theme: '',
+      bestBank: []
     };
   }
 
   function defaultState() {
     return {
-      v: 2,
+      v: 3,
       track: 'philosophy',
       tracks: {
         philosophy: emptyTrack(PHILOSOPHY_STAGES.length),
@@ -1538,33 +1644,38 @@ function analyzeQuestion(raw, stage, trackKey) {
     const out = Object.assign(base, raw && typeof raw === 'object' ? raw : {});
     const rounds = Array.isArray(out.rounds) ? out.rounds : [];
     out.rounds = Array.from({ length: len }, (_, i) => (rounds[i] && typeof rounds[i] === 'object') ? rounds[i] : null);
-    out.round = clamp(Number(out.round) || 0, 0, len - 1);
+    out.round = clamp(Number(out.round) || 0, 0, Math.max(0, len - 1));
     out.assets = Math.max(0, Number(out.assets) || 0);
     out.maxCombo = Math.max(0, Number(out.maxCombo) || 0);
     out.totalAttempts = Math.max(0, Number(out.totalAttempts) || 0);
     out.started = !!out.started;
     out.finished = !!out.finished;
+    out.dayDate = typeof out.dayDate === 'string' ? out.dayDate : null;
+    out.theme = typeof out.theme === 'string' ? out.theme : '';
+    out.bestBank = Array.isArray(out.bestBank) ? out.bestBank.filter((b) => b && b.question) : [];
+    return out;
+  }
+
+  function stateFromSaved(s) {
+    const out = defaultState();
+    out.track = (s && s.track === 'business') ? 'business' : 'philosophy';
+    if (s && s.tracks) {
+      out.tracks.philosophy = normalizeTrack(s.tracks.philosophy, PHILOSOPHY_STAGES.length);
+      out.tracks.business = normalizeTrack(s.tracks.business, BUSINESS_STAGES.length);
+    }
     return out;
   }
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const s = JSON.parse(raw);
-        const out = defaultState();
-        out.track = (s && s.track === 'business') ? 'business' : 'philosophy';
-        if (s && s.tracks) {
-          out.tracks.philosophy = normalizeTrack(s.tracks.philosophy, PHILOSOPHY_STAGES.length);
-          out.tracks.business = normalizeTrack(s.tracks.business, BUSINESS_STAGES.length);
-        }
-        return out;
-      }
+      if (raw) return stateFromSaved(JSON.parse(raw));
+      const v2 = localStorage.getItem(OLD_KEY_V2);
+      if (v2) return stateFromSaved(JSON.parse(v2));
       const legacyRaw = localStorage.getItem(LEGACY_KEY);
       if (legacyRaw) {
         const s = JSON.parse(legacyRaw);
         const out = defaultState();
-        out.track = 'philosophy';
         out.tracks.business = normalizeTrack({
           assets: s.assets, round: s.round, rounds: s.rounds, maxCombo: s.maxCombo,
           totalAttempts: s.totalAttempts, started: s.started, finished: s.finished
@@ -1589,6 +1700,144 @@ function analyzeQuestion(raw, stage, trackKey) {
 
   function playedCount(trackKey) {
     return state.tracks[trackKey].rounds.filter((r) => r && r.bestGrade).length;
+  }
+
+  /* ---------- 오늘의 사유 테마 (daily-stages.json) ---------- */
+  function normalizeDaily(json) {
+    if (!json || !Array.isArray(json.stages) || !json.stages.length) return null;
+    const stages = json.stages.slice(0, 12).map((s, i) => ({
+      id: s.id || (i + 1),
+      emoji: s.emoji || '🏛️',
+      avatar: s.avatar || '🧑‍🏫',
+      tag: s.tag || '오늘의 사유',
+      level: s.level || s.difficulty || '',
+      title: s.title || ('스테이지 ' + (i + 1)),
+      scene: s.scene || '',
+      speaker: s.speaker || '질문',
+      role: s.role || '',
+      line: s.line || '',
+      mission: s.mission || '',
+      kw: (Array.isArray(s.keywords) ? s.keywords : (Array.isArray(s.kw) ? s.kw : [])).map((g) => ({
+        label: g.label || '핵심 쟁점',
+        w: Number(g.w) || 7,
+        words: Array.isArray(g.words) ? g.words : []
+      })),
+      hints: (Array.isArray(s.hints) ? s.hints : []).map((h) => typeof h === 'string'
+        ? { tool: '사유 도구', text: h }
+        : { tool: h.tool || '사유 도구', text: h.text || '' }),
+      insight: (s.insight && typeof s.insight === 'object')
+        ? { thinker: s.insight.thinker || '', text: s.insight.text || '' }
+        : { thinker: '', text: String(s.insight || '') },
+      model: s.bestQuestion || s.model || '',
+      modelWhy: s.bestWhy || s.modelWhy || '',
+      followUp: s.followUp || '',
+      growTip: s.growTip || ''
+    }));
+    return {
+      date: typeof json.date === 'string' ? json.date : '',
+      theme: json.theme || '오늘의 사유 테마',
+      stages: stages,
+      source: 'remote'
+    };
+  }
+
+  function readDailyCache() {
+    try {
+      const raw = localStorage.getItem(DAILY_CACHE_KEY);
+      if (!raw) return null;
+      const d = normalizeDaily(JSON.parse(raw));
+      if (d) d.source = 'cache';
+      return d;
+    } catch (e) { return null; }
+  }
+
+  function writeDailyCache(daily) {
+    try {
+      localStorage.setItem(DAILY_CACHE_KEY, JSON.stringify({ date: daily.date, theme: daily.theme, stages: daily.stages }));
+    } catch (e) { /* ignore */ }
+  }
+
+  /* 날짜가 바뀌기 전에 오늘의 베스트 질문을 영구 기록(bestBank)에 보관 */
+  function archiveDay(philo) {
+    if (!philo || !Array.isArray(philo.rounds)) return;
+    const bank = Array.isArray(philo.bestBank) ? philo.bestBank : [];
+    const dayKey = philo.dayDate || '';
+    philo.rounds.forEach((r) => {
+      if (r && r.bestQuestion) {
+        const dup = bank.some((b) => b.question === r.bestQuestion && b.date === dayKey);
+        if (!dup) {
+          bank.push({
+            date: dayKey,
+            theme: philo.theme || '',
+            title: r.stageTitle || '',
+            emoji: r.stageEmoji || '🏛️',
+            question: r.bestQuestion,
+            score: r.bestScore || 0,
+            grade: r.bestGrade || 'B'
+          });
+        }
+      }
+    });
+    philo.bestBank = bank.slice(-60);
+  }
+
+  /* dailyInfo 적용: 같은 날이면 오늘 진행률 유지, 새 날짜면 오늘 10계단만 새로 열고 누적 자산·칭호·질문 기록은 보존 */
+  function setDaily(daily) {
+    const philo = state.tracks.philosophy;
+    dailyInfo = daily;
+    const len = daily.stages.length;
+    if (daily.date && philo.dayDate !== daily.date) {
+      archiveDay(philo);
+      philo.dayDate = daily.date;
+      philo.theme = daily.theme;
+      philo.rounds = Array(len).fill(null);
+      philo.round = 0;
+      philo.finished = false;
+      philo.started = false;
+      philo.maxCombo = 0;
+    } else {
+      if (!philo.dayDate && daily.date) philo.dayDate = daily.date;
+      if (!philo.theme && daily.theme) philo.theme = daily.theme;
+      const old = Array.isArray(philo.rounds) ? philo.rounds : [];
+      if (old.length !== len) {
+        philo.rounds = Array.from({ length: len }, (_, i) => old[i] || null);
+      }
+      philo.round = clamp(Number(philo.round) || 0, 0, Math.max(0, len - 1));
+    }
+    saveState();
+  }
+
+  /* 지금까지의 모든 최고의 질문 (오늘 것 + 날짜를 넘어 보관된 기록) */
+  function allBestQuestions(trackKey) {
+    const st = state.tracks[trackKey];
+    const bank = Array.isArray(st.bestBank) ? st.bestBank.slice() : [];
+    if (trackKey !== 'philosophy') {
+      return getPortfolio(trackKey).map((p) => ({
+        date: '', theme: '', title: p.title, emoji: p.emoji,
+        question: p.question, score: p.score, grade: p.grade
+      }));
+    }
+    const stages = stagesOf('philosophy');
+    (st.rounds || []).forEach((r, i) => {
+      if (r && r.bestQuestion) {
+        bank.push({
+          date: st.dayDate || dailyInfo.date || '',
+          theme: st.theme || dailyInfo.theme || '',
+          title: r.stageTitle || (stages[i] && stages[i].title) || '',
+          emoji: r.stageEmoji || (stages[i] && stages[i].emoji) || '🏛️',
+          question: r.bestQuestion,
+          score: r.bestScore || 0,
+          grade: r.bestGrade || 'B'
+        });
+      }
+    });
+    const seen = new Set();
+    return bank.filter((b) => {
+      const k = (b.date || '') + '|' + b.question;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    }).sort((a, b) => (b.score || 0) - (a.score || 0));
   }
 
   /* ---------- 공용 UI ---------- */
@@ -1665,7 +1914,7 @@ function analyzeQuestion(raw, stage, trackKey) {
     }
     headerShown = { key: trackKey, assets: st.assets };
     $('statTitle').textContent = t.emoji + ' ' + t.name;
-    $('statRound').textContent = st.finished ? '완료 🏆' : (st.round + 1) + ' / ' + stages.length;
+    $('statRound').textContent = st.finished ? (trackKey === 'philosophy' ? '오늘 완주 🏆' : '완료 🏆') : (st.round + 1) + ' / ' + stages.length;
     const combo = computeCombo(st.rounds, st.round);
     const comboEl = $('statCombo');
     comboEl.textContent = combo > 0 ? '🔥 ' + combo : '0';
@@ -1692,7 +1941,7 @@ function analyzeQuestion(raw, stage, trackKey) {
     const played = playedCount(k);
     const t = titleOf(st.assets, k);
     const active = k === uiTrack;
-    const prog = st.finished ? '완주 🏆' : played + '/' + total;
+    const prog = st.finished ? (k === 'philosophy' ? '오늘 완주 🏆' : '완주 🏆') : played + '/' + total;
     return '<button class="track-tab' + (active ? ' active' : '') + '" type="button" data-track="' + k + '" aria-pressed="' + active + '">' +
       '<span class="tt-emoji">' + m.emoji + '</span>' +
       '<span class="tt-main"><span class="tt-name">' + esc(m.name) + '</span>' +
@@ -1713,17 +1962,63 @@ function analyzeQuestion(raw, stage, trackKey) {
     const t = titleOf(st.assets, trackKey);
     const isPhilo = trackKey === 'philosophy';
 
+    /* 📅 오늘의 사유 테마 배지 */
+    const dailyBadgeDate = dailyInfo.date || st.dayDate || '';
+    const dailyBanner = isPhilo
+      ? '<div class="daily-banner">' +
+          '<div class="db-badge">' + (dailyBadgeDate ? '📅 ' + esc(dailyBadgeDate) + ' 오늘의 사유 테마' : '📅 오늘의 사유 테마') + '</div>' +
+          '<div class="db-theme">' + esc(dailyInfo.theme || st.theme || '매일 새로운 철학·학문 질문') + '</div>' +
+          '<div class="db-sub">매일 새 주제 10계단 · 모은 <b>총 누적 사유 자산</b>과 <b>교수 칭호</b>, <b>최고의 질문 기록</b>은 그대로 이어져요</div>' +
+        '</div>'
+      : '';
+
+    /* 🎓 교수 성장 카드 (누적 자산 + 칭호 + 다음 칭호까지 진행률) */
+    let growthHtml = '';
+    if (isPhilo) {
+      const list = meta.titles;
+      let curMin = 0;
+      for (const tt of list) { if (st.assets >= tt.min) curMin = tt.min; }
+      const nextT = nextTitleOf(st.assets, trackKey);
+      const pct = nextT ? clamp(Math.round(((st.assets - curMin) / Math.max(1, nextT.min - curMin)) * 100), 4, 100) : 100;
+      growthHtml = '<div class="growth-card">' +
+        '<div class="gc-top"><span>💰 총 누적 사유 자산</span><b class="gc-assets">' + esc(fmtMan(st.assets)) + '</b></div>' +
+        '<div class="gc-top"><span>🎓 교수 성장 등급</span><b>' + esc(t.emoji + ' ' + t.name) + '</b></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:linear-gradient(90deg,#60A5FA,#FFD166)"></div></div>' +
+        '<div class="gc-sub">' + (nextT
+          ? '다음 칭호 ' + esc(nextT.emoji + ' ' + nextT.name) + '까지 <b>' + esc(fmtMan(nextT.min - st.assets)) + '</b> 남았어요'
+          : '가장 높은 칭호 ✨ 명예 석좌교수에 도달했어요!') + '</div>' +
+      '</div>';
+    }
+
+    /* 🏆 날짜를 넘어 보존되는 최고의 질문 기록 */
+    let bestHtml = '';
+    if (isPhilo) {
+      const top = allBestQuestions('philosophy').slice(0, 3);
+      if (top.length) {
+        bestHtml = '<div class="card best-card">' +
+          '<div class="section-kicker">🏆 내 최고의 질문 기록 · 매일 이어져요</div>' +
+          top.map((b) =>
+            '<div class="bf-item">' +
+              '<span class="pf-grade bf-grade g-' + esc(b.grade) + '">' + esc(b.grade) + ' ' + b.score + '</span>' +
+              '<div><div class="bf-q">“' + esc(b.question) + '”</div>' +
+              '<div class="bf-meta">' + esc((b.emoji || '🏛️') + ' ' + (b.title || '') + (b.date ? ' · ' + b.date : '')) + '</div></div>' +
+            '</div>'
+          ).join('') +
+        '</div>';
+      }
+    }
+
     let saved = '';
     if (hasProgress) {
       saved = '<div class="saved-preview">' +
         '<div><div class="sp-sub">' + esc(meta.resumeLabel) + '</div>' +
-        '<div class="sp-num">' + esc(fmtMan(st.assets)) + ' · ' + esc(t.emoji + ' ' + t.name) + '</div></div>' +
-        '<div class="sp-sub">' + esc(meta.roundWord) + ' ' + (st.round + 1) + ' / ' + total + '</div></div>';
+        '<div class="sp-num">' + esc(t.emoji + ' ' + t.name) + (isPhilo ? '' : ' · ' + esc(fmtMan(st.assets))) + '</div></div>' +
+        '<div class="sp-sub">' + (isPhilo ? '오늘 ' : '') + esc(meta.roundWord) + ' ' + (st.round + 1) + ' / ' + total + '</div></div>';
     } else if (hasAny && st.finished) {
       saved = '<div class="saved-preview">' +
-        '<div><div class="sp-sub">' + esc(meta.lastLabel) + '</div>' +
-        '<div class="sp-num">' + esc(fmtMan(st.assets)) + ' · ' + esc(t.emoji + ' ' + t.name) + '</div></div>' +
-        '<div class="sp-sub">' + total + '개 ' + esc(meta.roundWord) + ' 완주 🏆</div></div>';
+        '<div><div class="sp-sub">' + esc(isPhilo ? '오늘의 탐구 완주 🏆' : meta.lastLabel) + '</div>' +
+        '<div class="sp-num">' + esc(t.emoji + ' ' + t.name) + (isPhilo ? '' : ' · ' + esc(fmtMan(st.assets))) + '</div></div>' +
+        '<div class="sp-sub">' + (isPhilo ? '오늘 ' : '') + total + '개 ' + esc(meta.roundWord) + ' 완주 🏆</div></div>';
     }
 
     const hero = isPhilo
@@ -1731,7 +2026,7 @@ function analyzeQuestion(raw, stage, trackKey) {
           '<div class="hero-orb philo">🏛️<span class="float-coin philo-glyph c1">?</span><span class="float-coin philo-glyph c2">φ</span><span class="float-coin philo-glyph c3">α</span></div>' +
           '<div class="hero-tag">' + esc(meta.heroTag) + '</div>' +
           '<h1>질문의<br><em>힘</em></h1>' +
-          '<p class="hero-sub">당연한 것을 의심하고,<br>더 깊은 <b>질문</b>을 던질수록<br>사유의 힘이 자란다.</p>' +
+          '<p class="hero-sub">매일 새로운 주제로 질문을 넓히고,<br>한 뼘씩 <b>교수</b>처럼 자란다.</p>' +
         '</div>'
       : '<div class="hero">' +
           '<div class="hero-orb">💬<span class="float-coin c1">₩</span><span class="float-coin c2">₩</span><span class="float-coin c3">₩</span></div>' +
@@ -1742,9 +2037,10 @@ function analyzeQuestion(raw, stage, trackKey) {
 
     const rules = isPhilo
       ? '<div class="rules">' +
-          '<div class="rule"><div class="ico">🏛️</div><div><b>철학자·학자의 도발에 질문으로 맞서요</b><p>10개의 철학·학문 스테이지에서 당연한 전제를 의심하고, 반례와 핵심 쟁점을 파고듭니다.</p></div></div>' +
-          '<div class="rule"><div class="ico">🧰</div><div><b>힌트 칩은 사유 도구</b><p>"소크라테스식 전제 묻기", "반례 제시하기", "관점 뒤집기" 칩을 누르면 질문의 뼈대가 잡혀요.</p></div></div>' +
-          '<div class="rule"><div class="ico">💎</div><div><b>S등급은 최대 500만 자산 + 거장의 인사이트</b><p>채점 후 거장의 통찰, 1,000만 원짜리 질문 예시, 꼬리 질문까지 받아요. A등급 이상 연속 콤보는 최대 1.5배!</p></div></div>' +
+          '<div class="rule"><div class="ico">🏛️</div><div><b>매일 새 주제, 10계단 사유</b><p>입문(1~3) → 탐구(4~6) → 심화(7~9) → 교수급(10). 개념 정의부터 반례·학제 융합, 나만의 질문까지 계단을 오릅니다.</p></div></div>' +
+          '<div class="rule"><div class="ico">🌱</div><div><b>과도하게 깎지 않아요</b><p>진심 질문이면 기본 55~65점 · 100만 원부터. 열린 시선이 보이면 A, 전제와 반례까지 짚으면 S등급! ㅋㅋ·단답만 0원.</p></div></div>' +
+          '<div class="rule"><div class="ico">🧰</div><div><b>힌트 칩은 사유 도구</b><p>“전제 의심하기”, “반례 제시하기”, “관점 뒤집기” 칩을 누르면 질문의 뼈대가 잡혀요.</p></div></div>' +
+          '<div class="rule"><div class="ico">🎓</div><div><b>서서히 자라는 교수 칭호</b><p>🌱 호기심 학생 → 📖 학부 연구생 → 🔍 석사 탐구자 → 🎓 박사 수료생 → 👨‍🏫 조교수 → 🏛️ 정교수 → ✨ 명예 석좌교수</p></div></div>' +
         '</div>'
       : '<div class="rules">' +
           '<div class="rule"><div class="ico">🎭</div><div><b>상황 카드가 주어지면 질문을 직접 입력!</b><p>10개의 실전 스테이지에서 상대방의 대사에 맞는 질문을 던져요.</p></div></div>' +
@@ -1752,19 +2048,24 @@ function analyzeQuestion(raw, stage, trackKey) {
           '<div class="rule"><div class="ico">💰</div><div><b>S등급은 최대 500만 원 + 콤보 보너스</b><p>A등급 이상을 연속으로 받으면 보상이 최대 1.5배까지 커져요.</p></div></div>' +
         '</div>';
 
-    const startLabel = isPhilo ? '🏛️ 철학·학문 사유 시작하기' : '게임 시작하기 💰';
+    const startLabel = isPhilo ? '🏛️ 오늘의 사유 시작하기' : '게임 시작하기 💰';
 
     $('screenStart').innerHTML =
       hero +
+      dailyBanner +
+      growthHtml +
       '<div class="section-kicker" style="text-align:center;margin:14px 0 6px">🧭 트랙 선택</div>' +
       '<div class="track-switch" role="tablist" aria-label="트랙 선택">' + trackTabHtml('philosophy') + trackTabHtml('business') + '</div>' +
       saved +
+      bestHtml +
       rules +
       '<div class="btn-row">' +
         (hasProgress
           ? '<button id="continueBtn" class="btn btn-primary" type="button">▶️ 이어서 하기 (' + esc(meta.roundWord) + ' ' + (st.round + 1) + ')</button>' +
-            '<button id="freshBtn" class="btn btn-ghost" type="button">🔄 이 트랙 처음부터 새로 시작</button>'
-          : '<button id="startBtn" class="btn btn-primary" type="button">' + startLabel + '</button>') +
+            '<button id="freshBtn" class="btn btn-ghost" type="button">' + (isPhilo ? '🔄 오늘 처음부터 다시 시작' : '🔄 이 트랙 처음부터 새로 시작') + '</button>'
+          : (isPhilo && st.finished
+            ? '<button id="startBtn" class="btn btn-primary" type="button">🔄 오늘의 사유 다시 도전하기</button>'
+            : '<button id="startBtn" class="btn btn-primary" type="button">' + startLabel + '</button>')) +
       '</div>';
 
     applyChrome(trackKey);
@@ -1787,15 +2088,31 @@ function analyzeQuestion(raw, stage, trackKey) {
     if (start) start.addEventListener('click', () => startGame(true));
     const fresh = $('freshBtn');
     if (fresh) fresh.addEventListener('click', () => {
-      if (confirm('이 트랙을 처음부터 새로 시작할까요? 지금 기록이 사라져요.')) startGame(true);
+      const msg = uiTrack === 'philosophy'
+        ? '오늘 진행을 처음부터 다시 시작할까요? (모은 사유 자산·교수 칭호·최고의 질문 기록은 그대로 남아요)'
+        : '이 트랙을 처음부터 새로 시작할까요? 지금 기록이 사라져요.';
+      if (confirm(msg)) startGame(true);
     });
   }
 
   function startGame(fresh) {
     state.track = uiTrack;
+    const trackKey = state.track;
+    const len = stagesOf(trackKey).length;
     if (fresh) {
-      state.tracks[state.track] = emptyTrack(stagesOf(state.track).length);
-      state.tracks[state.track].started = true;
+      if (trackKey === 'philosophy') {
+        /* 오늘의 10계단만 새로 시작. 누적 자산·칭호·최고의 질문 기록은 보존! */
+        const st = state.tracks.philosophy;
+        archiveDay(st);
+        st.rounds = Array(len).fill(null);
+        st.round = 0;
+        st.finished = false;
+        st.started = true;
+        st.maxCombo = 0;
+      } else {
+        state.tracks[trackKey] = emptyTrack(len);
+        state.tracks[trackKey].started = true;
+      }
     }
     saveState();
     updateHeader(false);
@@ -1839,8 +2156,9 @@ function analyzeQuestion(raw, stage, trackKey) {
     $('screenPlay').innerHTML =
       '<div class="dots">' + dots + '</div>' +
       '<div class="card round-head">' +
-        '<div class="round-tag' + (isPhilo ? ' philo' : '') + '">' + esc(meta.roundWord) + ' ' + (idx + 1) + ' / ' + stages.length + ' · ' + esc(s.tag) + '</div>' +
-        '<h2 class="round-title">' + s.emoji + ' ' + esc(s.title) + '</h2>' +
+        '<div class="round-tag' + (isPhilo ? ' philo' : '') + '">' + esc(meta.roundWord) + ' ' + (idx + 1) + ' / ' + stages.length + ' · ' + esc(s.tag) + (isPhilo && s.level ? ' · ' + esc(s.level) : '') + '</div>' +
+        (isPhilo ? '<div class="day-line">📅 ' + esc(dailyInfo.date || st.dayDate || '오늘') + ' 오늘의 사유 테마 · ' + esc(dailyInfo.theme || st.theme || '') + '</div>' : '') +
+        '<h2 class="round-title">' + s.emoji + ' ' + esc(s.title) + (isPhilo && s.level ? '<span class="level-pill">' + esc(s.level) + '</span>' : '') + '</h2>' +
         '<p class="round-scene">' + esc(s.scene) + '</p>' +
         '<div class="dialogue">' +
           '<div class="avatar" aria-hidden="true">' + s.avatar + '</div>' +
@@ -1921,25 +2239,31 @@ function analyzeQuestion(raw, stage, trackKey) {
       r.bestScore = res.total;
       r.bestGrade = res.grade;
       r.bestQuestion = text;
+      r.stageTitle = stage.title;
+      r.stageEmoji = stage.emoji;
     }
     st.rounds[idx] = r;
 
+    const prevTitle = titleOf(st.assets, trackKey);
     const combo = computeCombo(st.rounds, idx);
     st.maxCombo = Math.max(st.maxCombo || 0, combo);
     const isAplus = res.grade === 'S' || res.grade === 'A';
     const mult = isAplus ? comboMult(combo) : 1;
-    const baseMan = baseRewardMan(res.total);
+    const baseMan = baseRewardMan(res.total, trackKey);
     const potential = Math.round(baseMan * mult);
     const gain = Math.max(0, potential - prevEarned);
     if (gain > 0) {
       r.earned = prevEarned + gain;
       st.assets += gain;
     }
+    const newTitle = titleOf(st.assets, trackKey);
+    const titleUp = trackKey === 'philosophy' && newTitle.name !== prevTitle.name;
     saveState();
 
     lastFeedback = {
       trackKey, idx, stage, res, text, gain, baseMan, potential, mult, combo, isAplus,
-      isNewBest, prevBest, prevEarned, earnedTotal: r.earned || 0, attempts: r.attempts
+      isNewBest, prevBest, prevEarned, earnedTotal: r.earned || 0, attempts: r.attempts,
+      prevTitle, newTitle, titleUp
     };
     renderFeedback(lastFeedback);
     showScreen('feedback');
@@ -1974,7 +2298,9 @@ function analyzeQuestion(raw, stage, trackKey) {
       rewardCls = ' no-gain';
       rewardLabel = meta.rewardLabel;
       if (fb.baseMan === 0) {
-        rewardBreak = '아쉽게도 보상 기준에 못 미쳤어요. 아래 ' + (isPhilo ? '거장' : '모범') + '의 질문을 참고해 다시 도전해 보세요!';
+        rewardBreak = isPhilo
+          ? '진심 질문이면 아래 교수님의 모범 질문처럼 한 문장만 더해도 보상이 쌓여요!'
+          : '아쉽게도 보상 기준에 못 미쳤어요. 아래 모범 질문을 참고해 다시 도전해 보세요!';
       } else if (fb.isNewBest) {
         rewardBreak = '최고 점수가 ' + res.total + '점으로 올랐지만 같은 ' + res.grade + '등급 구간이라 추가 수익은 없어요.';
       } else if (fb.prevBest > 0) {
@@ -2010,10 +2336,23 @@ function analyzeQuestion(raw, stage, trackKey) {
 
     const insightHtml = isPhilo
       ? '<div class="insight-card">' +
-          '<div class="insight-badge">🏛️ 거장의 사유 인사이트</div>' +
+          '<div class="insight-badge">🏛️ 거장의 인사이트</div>' +
           '<div class="insight-thinker">' + esc(stage.insight.thinker) + '</div>' +
           '<div class="insight-text">' + esc(stage.insight.text) + '</div>' +
         '</div>'
+      : '';
+
+    /* 🌱 교수로 자라는 한 뼘 팁 — 내 질문에 꼭 한 가지 더 + 이 주제에서 한 뼘 더 */
+    const growHtml = isPhilo
+      ? '<div class="grow-card">' +
+          '<div class="grow-badge">🌱 교수로 자라는 한 뼘 팁</div>' +
+          '<div class="grow-main">' + esc(res.growTip || '') + '</div>' +
+          (stage.growTip ? '<div class="grow-sub"><b>이 주제에서 한 뼘 더</b> — ' + esc(stage.growTip) + '</div>' : '') +
+        '</div>'
+      : '';
+
+    const titleUpHtml = (isPhilo && fb.titleUp && fb.prevTitle && fb.newTitle)
+      ? '<div class="title-up">🎓 교수 성장! ' + esc(fb.prevTitle.emoji + ' ' + fb.prevTitle.name) + ' → <b>' + esc(fb.newTitle.emoji + ' ' + fb.newTitle.name) + '</b></div>'
       : '';
 
     const modelHtml = '<div class="model-card">' +
@@ -2035,6 +2374,7 @@ function analyzeQuestion(raw, stage, trackKey) {
         '<div class="grade-stamp g-' + res.grade + '">' + res.grade + '</div>' +
         '<div class="grade-name">' + esc(gmeta.name) + '</div>' +
         '<div class="fb-score">질문 점수 <b id="fbScoreNum">0</b> / 100점' + (fb.attempts > 1 ? ' · 도전 ' + fb.attempts + '회차' : '') + '</div>' +
+        titleUpHtml +
       '</div>' +
       '<div class="reward-card' + rewardCls + '" style="margin-top:12px">' +
         comboHtml +
@@ -2049,7 +2389,8 @@ function analyzeQuestion(raw, stage, trackKey) {
         '</div>' +
         '<div class="bars" style="margin-top:14px">' + barsHtml + '</div>' +
         kwHtml +
-        '<div class="overall"><span>💬 한 줄 총평</span>' + esc(res.overall) + '</div>' +
+        '<div class="overall"><span>' + (isPhilo ? '💬 교수님의 한마디' : '💬 한 줄 총평') + '</span>' + esc(res.overall) + '</div>' +
+        growHtml +
         insightHtml +
         modelHtml +
         followHtml +
@@ -2126,7 +2467,7 @@ function analyzeQuestion(raw, stage, trackKey) {
     const played = st.rounds.filter((r) => r && r.bestGrade);
     const sCount = played.filter((r) => r.bestGrade === 'S').length;
     const avg = played.length ? Math.round(played.reduce((a, r) => a + r.bestScore, 0) / played.length) : 0;
-    const portfolio = getPortfolio(trackKey).slice(0, 3);
+    const portfolio = isPhilo ? allBestQuestions('philosophy').slice(0, 3) : getPortfolio(trackKey).slice(0, 3);
     const medals = ['🥇', '🥈', '🥉'];
 
     const pfHtml = portfolio.map((p, i) =>
@@ -2135,31 +2476,46 @@ function analyzeQuestion(raw, stage, trackKey) {
         '<div class="pf-main">' +
           '<div class="pf-q">“' + esc(p.question) + '”</div>' +
           '<div class="pf-meta"><span class="pf-grade g-' + p.grade + '">' + p.grade + '</span>' +
-            '<span>' + esc(p.emoji + ' ' + p.title) + '</span><span>· ' + p.score + '점</span></div>' +
+            '<span>' + esc(p.emoji + ' ' + p.title) + '</span><span>· ' + p.score + '점</span>' +
+            (isPhilo && p.date ? '<span>· ' + esc(p.date) + '</span>' : '') + '</div>' +
         '</div>' +
       '</div>'
     ).join('') || '<div class="muted" style="font-size:13px">아직 기록된 베스트 질문이 없어요.</div>';
+
+    let growthHtml = '';
+    if (isPhilo) {
+      const nextT = nextTitleOf(st.assets, trackKey);
+      growthHtml = '<div class="growth-card" style="margin-top:12px">' +
+        '<div class="gc-top"><span>🎓 교수 성장 등급</span><b>' + esc(t.emoji + ' ' + t.name) + '</b></div>' +
+        '<div class="gc-sub">' + (nextT
+          ? '다음 칭호 ' + esc(nextT.emoji + ' ' + nextT.name) + '까지 <b>' + esc(fmtMan(nextT.min - st.assets)) + '</b> 남았어요'
+          : '가장 높은 칭호 ✨ 명예 석좌교수에 도달했어요!') + '</div>' +
+        '<div class="gc-sub">📅 ' + esc(dailyInfo.date || st.dayDate || '오늘') + ' · ' + esc(dailyInfo.theme || st.theme || '') + '</div>' +
+      '</div>';
+    }
 
     $('screenFinal').innerHTML =
       '<div class="final-hero">' +
         '<div class="trophy">' + (isPhilo ? '🏛️' : '🏆') + '</div>' +
         '<h2>' + esc(meta.finalTitle) + '</h2>' +
-        '<div class="stat-label" style="margin-top:6px">최종 보유 자산</div>' +
+        '<div class="stat-label" style="margin-top:6px">' + (isPhilo ? '총 누적 사유 자산' : '최종 보유 자산') + '</div>' +
         '<div class="final-assets" id="finalAssets">0원</div>' +
         '<div><span class="final-title-chip">' + esc(t.emoji + ' ' + t.name) + '</span></div>' +
         '<div class="final-stats">' +
-          '<div class="fs-box"><b>🔥 ' + (st.maxCombo || 0) + '</b><span>최고 콤보</span></div>' +
-          '<div class="fs-box"><b>' + sCount + '개</b><span>S등급 질문</span></div>' +
-          '<div class="fs-box"><b>' + avg + '점</b><span>평균 질문 점수</span></div>' +
+          '<div class="fs-box"><b>🔥 ' + (st.maxCombo || 0) + '</b><span>' + (isPhilo ? '오늘 최고 콤보' : '최고 콤보') + '</span></div>' +
+          '<div class="fs-box"><b>' + sCount + '개</b><span>' + (isPhilo ? '오늘 S등급' : 'S등급 질문') + '</span></div>' +
+          '<div class="fs-box"><b>' + avg + '점</b><span>' + (isPhilo ? '오늘 평균 점수' : '평균 질문 점수') + '</span></div>' +
         '</div>' +
       '</div>' +
+      growthHtml +
       '<div class="card" style="margin-top:14px">' +
-        '<div class="section-kicker">✨ 나의 베스트 질문 포트폴리오</div>' +
+        '<div class="section-kicker">' + (isPhilo ? '✨ 내 최고의 질문 포트폴리오 · 날짜를 넘어 이어져요' : '✨ 나의 베스트 질문 포트폴리오') + '</div>' +
         '<div class="portfolio" style="margin-top:8px">' + pfHtml + '</div>' +
       '</div>' +
+      (isPhilo ? '<div class="card" style="text-align:center;font-size:13px;color:#CFE2FF;line-height:1.6">🌙 오늘의 10계단을 지나왔어요!<br>내일 새 주제가 올라오면 <b>총 누적 사유 자산 · 교수 칭호 · 최고의 질문</b>은 그대로 이어지고, 오늘의 10계단만 새로 열려요.</div>' : '') +
       '<div class="btn-row">' +
         '<button id="shareFinalBtn" class="btn btn-primary" type="button">📤 결과 자랑하기 (카톡 복사)</button>' +
-        '<button id="restartBtn" class="btn btn-ghost" type="button">🔄 이 트랙 처음부터 다시 도전</button>' +
+        '<button id="restartBtn" class="btn btn-ghost" type="button">' + (isPhilo ? '🔄 오늘의 10계단 다시 도전' : '🔄 이 트랙 처음부터 다시 도전') + '</button>' +
         '<button id="toStartBtn" class="btn btn-ghost" type="button">🧭 트랙 선택으로 돌아가기</button>' +
       '</div>';
 
@@ -2167,7 +2523,10 @@ function analyzeQuestion(raw, stage, trackKey) {
     animateNum(fa, 0, st.assets, 1100, fmtMan);
     $('shareFinalBtn').addEventListener('click', openShareModal);
     $('restartBtn').addEventListener('click', () => {
-      if (confirm('이 트랙을 처음부터 다시 도전할까요? 지금 기록이 사라져요.')) {
+      const msg = state.track === 'philosophy'
+        ? '오늘의 10계단을 처음부터 다시 도전할까요? (모은 사유 자산·교수 칭호·최고의 질문 기록은 그대로 남아요)'
+        : '이 트랙을 처음부터 다시 도전할까요? 지금 기록이 사라져요.';
+      if (confirm(msg)) {
         uiTrack = state.track;
         startGame(true);
       }
@@ -2186,18 +2545,29 @@ function analyzeQuestion(raw, stage, trackKey) {
     const meta = TRACK_META[trackKey];
     const st = state.tracks[trackKey];
     const t = titleOf(st.assets, trackKey);
+    const isPhilo = trackKey === 'philosophy';
     const lines = [];
     lines.push(meta.shareTitle);
-    lines.push('🧭 트랙: ' + meta.name);
-    lines.push('💰 보유 자산: ' + fmtMan(st.assets));
-    lines.push('🏆 ' + meta.shareTitleLabel + ': ' + t.emoji + ' ' + t.name);
-    if ((st.maxCombo || 0) >= 2) lines.push('🔥 최고 콤보: ' + st.maxCombo + '연속');
-    const best = getPortfolio(trackKey)[0];
-    if (best) {
-      lines.push('✨ 최고의 질문: "' + best.question + '" (' + best.grade + ' · ' + best.score + '점)');
+    if (isPhilo) {
+      lines.push('📅 ' + (dailyInfo.date || st.dayDate || '오늘') + ' 오늘의 테마: ' + (dailyInfo.theme || st.theme || ''));
+      lines.push('🧭 트랙: ' + meta.name);
+      lines.push('💰 총 누적 사유 자산: ' + fmtMan(st.assets));
+      lines.push('🎓 ' + meta.shareTitleLabel + ': ' + t.emoji + ' ' + t.name);
+      if ((st.maxCombo || 0) >= 2) lines.push('🔥 오늘 최고 콤보: ' + st.maxCombo + '연속');
+      const best = allBestQuestions('philosophy')[0];
+      if (best) lines.push('✨ 최고의 질문: "' + best.question + '" (' + best.grade + ' · ' + best.score + '점)');
+      const played = playedCount('philosophy');
+      if (played > 0) lines.push('🎮 오늘의 진행: ' + played + ' / ' + stagesOf('philosophy').length + ' 스테이지');
+    } else {
+      lines.push('🧭 트랙: ' + meta.name);
+      lines.push('💰 보유 자산: ' + fmtMan(st.assets));
+      lines.push('🏆 ' + meta.shareTitleLabel + ': ' + t.emoji + ' ' + t.name);
+      if ((st.maxCombo || 0) >= 2) lines.push('🔥 최고 콤보: ' + st.maxCombo + '연속');
+      const best = getPortfolio(trackKey)[0];
+      if (best) lines.push('✨ 최고의 질문: "' + best.question + '" (' + best.grade + ' · ' + best.score + '점)');
+      const played = playedCount(trackKey);
+      if (played > 0) lines.push('🎮 진행: ' + played + ' / ' + stagesOf(trackKey).length + ' ' + meta.roundWord);
     }
-    const played = playedCount(trackKey);
-    if (played > 0) lines.push('🎮 진행: ' + played + ' / ' + stagesOf(trackKey).length + ' ' + meta.roundWord);
     lines.push('');
     lines.push(meta.shareCta);
     lines.push(LIVE_URL);
@@ -2280,10 +2650,41 @@ function analyzeQuestion(raw, stage, trackKey) {
   }
 
   /* ---------- 부팅 ---------- */
-  bindGlobal();
-  renderStart();
-  showScreen('start');
-  updateHeader(false);
+  function fetchDaily() {
+    const url = './daily-stages.json?t=' + Date.now();
+    return fetch(url, { cache: 'no-store' })
+      .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then((json) => {
+        const daily = normalizeDaily(json);
+        if (!daily || !daily.stages.length) throw new Error('invalid daily-stages.json');
+        const before = dailyInfo.date + '|' + dailyInfo.theme + '|' + JSON.stringify(dailyInfo.stages);
+        const after = daily.date + '|' + daily.theme + '|' + JSON.stringify(daily.stages);
+        writeDailyCache(daily);
+        if (before !== after) {
+          setDaily(daily);
+          if (!$('screenStart').classList.contains('hidden')) { renderStart(); updateHeader(false); }
+          else if (!$('screenPlay').classList.contains('hidden')) { renderPlay(); updateHeader(false); }
+        } else {
+          dailyInfo.source = 'remote';
+        }
+      })
+      .catch(() => {
+        /* 오프라인·실패 시 캐시 또는 내장 기본 10단계로 조용히 폴백 */
+        dailyInfo.source = dailyInfo.date ? 'cache' : 'builtin';
+      });
+  }
+
+  function boot() {
+    bindGlobal();
+    const cached = readDailyCache();
+    if (cached && cached.date) setDaily(cached);
+    uiTrack = state.track;
+    renderStart();
+    showScreen('start');
+    updateHeader(false);
+    fetchDaily();
+  }
+  boot();
 })();
 </script>
 </body>
