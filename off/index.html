@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>폰 떼기 저금통 · 폰 내려놓고 용돈 모으기</title>
+<meta name="theme-color" content="#EEFBF5">
+<meta name="description" content="스마트폰을 내려놓은 시간만큼 용돈과 가족 보상이 차곡차곡 쌓이는 폰 떼기 저금통 시제품.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%2319C39A'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E">
+<script>window.__ERRORS=[];window.addEventListener('error',function(e){var t=e&&e.target;window.__ERRORS.push(String((e&&e.message)||(t&&(t.src||t.href))||'resource error'));},true);window.addEventListener('unhandledrejection',function(e){window.__ERRORS.push('rejection: '+String((e&&e.reason)||''));});</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root {
+  --bg: #EEFBF5;
+  --bg-glow: #FFFFFF;
+  --bg-deep: #D8F3E7;
+  --card: #FFFFFF;
+  --card-soft: #F4FCF8;
+  --ink: #123A31;
+  --ink-2: #335C52;
+  --muted: #6A8C83;
+  --line: #D7EEE5;
+  --line-soft: #E8F6F0;
+  --mint: #19C39A;
+  --mint-bright: #35D9B0;
+  --emerald: #0E9F7E;
+  --emerald-deep: #0A7A62;
+  --mint-soft: #E2F8F0;
+  --gold: #F7B733;
+  --gold-bright: #FFD15C;
+  --gold-deep: #C27D05;
+  --gold-soft: #FFF4D6;
+  --gold-line: #F6D98E;
+  --danger: #E85D5D;
+  --danger-soft: #FFECEC;
+  --warn: #E07B1E;
+  --warn-soft: #FFF2E0;
+  --warn-line: #F6C58C;
+  --pos: #0E9F7E;
+  --neg: #D4683F;
+  --shadow: 0 1px 2px rgba(16, 80, 64, 0.05), 0 18px 40px -20px rgba(14, 120, 96, 0.28);
+  --shadow-soft: 0 1px 2px rgba(16, 80, 64, 0.04), 0 8px 20px -12px rgba(14, 120, 96, 0.2);
+  --radius: 24px;
+  --font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --display: 'Jua', 'Pretendard', -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(110% 42% at 50% -6%, #FFFFFF 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(80% 36% at 100% 0%, #FFF6DA 0%, rgba(255,246,218,0) 65%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+  touch-action: manipulation;
+}
+button, input { font-family: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 18px 14px calc(44px + env(safe-area-inset-bottom));
+}
+
+/* ---------- Hero ---------- */
+.hero { display: flex; align-items: center; gap: 12px; padding: 6px 6px 14px; }
+.logo {
+  width: 54px; height: 54px; flex: none;
+  display: grid; place-items: center;
+  font-size: 31px; line-height: 1;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #FFF7DF, #FFE7A6);
+  border: 1.5px solid var(--gold-line);
+  box-shadow: 0 10px 20px -12px rgba(194, 125, 5, 0.55), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.hero h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 25px;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.tagline { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+/* ---------- Cards / sections ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 16px 18px;
+  margin-bottom: 14px;
+}
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.sec-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+.sec-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+/* ---------- Banners ---------- */
+.banner {
+  display: flex; align-items: center; gap: 10px;
+  border-radius: 20px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  animation: popIn .28s cubic-bezier(.2, .9, .3, 1.3);
+}
+.banner strong { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; }
+.banner p { margin: 2px 0 0; font-size: 12.5px; opacity: .85; }
+.banner-emoji { font-size: 26px; line-height: 1; flex: none; }
+.banner.warn {
+  background: linear-gradient(135deg, #FFF6E8, var(--warn-soft));
+  border: 1.5px solid var(--warn-line);
+  color: #7A4100;
+  flex-direction: column; align-items: stretch;
+}
+.banner.warn .banner-main { display: flex; align-items: center; gap: 10px; }
+.banner-btn {
+  width: 100%; margin-top: 10px;
+  border: 0; border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 14.5px; font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #F29A3C, #E07B1E);
+  box-shadow: 0 8px 16px -10px rgba(224, 123, 30, 0.8);
+}
+.banner.goal {
+  background: linear-gradient(135deg, #FFF8DC, #E3FAF1);
+  border: 1.5px solid var(--gold-line);
+  color: #6B4A00;
+}
+.banner.goal .banner-emoji { animation: bounce 1.2s ease-in-out infinite; }
+.banner.info {
+  background: var(--mint-soft);
+  border: 1.5px solid #BDEBDC;
+  color: var(--emerald-deep);
+  font-weight: 700;
+}
+
+/* ---------- Timer card ---------- */
+.timer-card { padding-top: 14px; }
+.timer-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 800; letter-spacing: -0.1px;
+  white-space: nowrap;
+}
+.chip.mint { background: var(--mint-soft); color: var(--emerald-deep); border: 1px solid #B9E9DA; }
+.chip.gold { background: var(--gold-soft); color: var(--gold-deep); border: 1px solid var(--gold-line); }
+.chip.soft { background: var(--card-soft); color: var(--muted); border: 1px solid var(--line); }
+
+.ring-wrap { position: relative; width: min(268px, 76vw); margin: 4px auto 6px; aspect-ratio: 1/1; }
+.ring { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--line-soft); stroke-width: 15; }
+.ring-fg {
+  fill: none; stroke: url(#ringGrad); stroke-width: 15; stroke-linecap: round;
+  stroke-dasharray: 653.45; stroke-dashoffset: 653.45;
+  transition: stroke-dashoffset .35s linear, filter .3s;
+}
+.ring-wrap.running .ring-fg { filter: drop-shadow(0 0 7px rgba(25, 195, 154, 0.45)); }
+.ring-wrap.running .ring-label { color: var(--emerald); }
+.ring-wrap.paused .ring-fg { filter: saturate(.55) opacity(.8); }
+.ring-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 0 30px;
+}
+.ring-label { font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: -0.1px; margin-bottom: 4px; }
+.ring-time {
+  font-size: clamp(34px, 10.4vw, 44px);
+  font-weight: 800; letter-spacing: -1.6px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink); line-height: 1.08;
+}
+.ring-amount {
+  margin-top: 6px;
+  font-size: 20px; font-weight: 800; letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-deep);
+  padding: 2px 12px; border-radius: 999px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+}
+.ring-wrap.running .ring-amount { animation: coinPulse 1.6s ease-in-out infinite; }
+
+.progress-note {
+  text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted);
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.timer-actions { display: grid; grid-template-columns: 1fr; gap: 9px; }
+.timer-actions.two { grid-template-columns: 1fr 1.35fr; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 0; border-radius: 17px;
+  padding: 15px 14px;
+  font-size: 16px; font-weight: 800; letter-spacing: -0.3px;
+  line-height: 1.2;
+  transition: transform .08s ease, filter .15s ease, box-shadow .15s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(.975); }
+.btn:disabled { cursor: not-allowed; filter: grayscale(.55) opacity(.55); box-shadow: none; }
+.btn.full { width: 100%; }
+.btn.primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--mint-bright), var(--emerald));
+  box-shadow: 0 12px 22px -12px rgba(14, 159, 126, 0.85), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn.gold {
+  color: #5C3B00;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  box-shadow: 0 12px 22px -12px rgba(247, 183, 51, 0.9), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn.secondary {
+  color: var(--emerald-deep);
+  background: var(--mint-soft);
+  border: 1.5px solid #B9E9DA;
+}
+.btn.ghost {
+  color: var(--emerald-deep);
+  background: var(--card-soft);
+  border: 1.5px dashed #B9E9DA;
+}
+.btn.ghost.danger { color: #C24B45; background: var(--danger-soft); border-color: #F3BFBF; }
+.btn.small { padding: 9px 12px; font-size: 13px; border-radius: 13px; min-width: 64px; }
+.btn.locked-btn { background: #EDF4F1; color: #93A9A2; }
+
+.detect-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 13px; padding-top: 11px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px; font-weight: 700; color: var(--muted);
+}
+
+/* ---------- Switch ---------- */
+.switch { position: relative; display: inline-block; width: 48px; height: 28px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.slider {
+  position: absolute; inset: 0; cursor: pointer;
+  background: #CFE3DC; border-radius: 999px;
+  transition: background .2s;
+}
+.slider::before {
+  content: ""; position: absolute;
+  width: 22px; height: 22px; left: 3px; top: 3px;
+  background: #fff; border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2);
+  transition: transform .2s cubic-bezier(.2,.9,.3,1.3);
+}
+.switch input:checked + .slider { background: linear-gradient(135deg, var(--mint-bright), var(--emerald)); }
+.switch input:checked + .slider::before { transform: translateX(20px); }
+.switch.gold input:checked + .slider { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 11px 8px 12px;
+  box-shadow: var(--shadow-soft);
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  min-width: 0;
+}
+.stat-emoji { font-size: 17px; line-height: 1.2; }
+.stat-label { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.stat strong {
+  font-size: 15px; font-weight: 800; letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.stat.gold {
+  background: linear-gradient(160deg, #FFF9E6, #FFEFC4);
+  border-color: var(--gold-line);
+}
+.stat.gold strong { color: var(--gold-deep); }
+
+/* ---------- Share ---------- */
+.share-preview {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  background: var(--card-soft);
+  border: 1px dashed #BFE7DA;
+  border-radius: 16px;
+  font-family: var(--font);
+  font-size: 12.5px; line-height: 1.65; font-weight: 600;
+  color: var(--ink-2);
+  white-space: pre-wrap; word-break: break-word;
+  -webkit-user-select: text; user-select: text;
+}
+
+/* ---------- Rewards ---------- */
+.balance-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--gold-soft); border: 1px solid var(--gold-line);
+  color: var(--gold-deep); font-size: 13px; font-weight: 800;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.cash-box {
+  background: linear-gradient(135deg, #F2FCF8, var(--mint-soft));
+  border: 1px solid #C4ECDF;
+  border-radius: 18px;
+  padding: 12px 13px;
+  margin-bottom: 11px;
+}
+.cash-info { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.cash-emoji {
+  width: 40px; height: 40px; flex: none;
+  display: grid; place-items: center; font-size: 21px;
+  background: #fff; border-radius: 13px; border: 1px solid #CDEFE3;
+}
+.cash-info strong { display: block; font-size: 14.5px; font-weight: 800; }
+.cash-info p { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.35; }
+.cash-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-btn {
+  flex: 1 1 0; min-width: 78px;
+  padding: 9px 6px; border-radius: 12px;
+  border: 1.5px solid #9FDCC9; background: #fff;
+  color: var(--emerald-deep); font-size: 13px; font-weight: 800;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.pill-btn.gold { border-color: var(--gold-line); color: var(--gold-deep); background: #FFFBF0; }
+.pill-btn:disabled { opacity: .42; }
+
+.rewards { display: flex; flex-direction: column; gap: 8px; }
+.reward {
+  position: relative;
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+.reward.locked { background: var(--card-soft); }
+.reward-emoji {
+  width: 44px; height: 44px; flex: none;
+  display: grid; place-items: center;
+  font-size: 23px; line-height: 1;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+}
+.reward-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.reward-info strong { font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.3; }
+.reward-cost { font-size: 12px; font-weight: 800; color: var(--gold-deep); font-variant-numeric: tabular-nums; }
+.reward-del {
+  position: absolute; top: -6px; right: -5px;
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid #F3BFBF; background: #fff; color: #C24B45;
+  font-size: 11px; font-weight: 800; line-height: 1;
+  display: grid; place-items: center;
+}
+.add-reward { margin-top: 11px; }
+.add-form { margin-top: 9px; display: flex; flex-direction: column; gap: 7px; }
+.add-row { display: flex; gap: 7px; }
+.input {
+  flex: 1; min-width: 0;
+  padding: 11px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  font-size: 16px; font-weight: 600; color: var(--ink);
+  background: #fff; outline: none;
+}
+.input::placeholder { color: #A3BDB5; font-weight: 500; }
+.input:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(25, 195, 154, 0.14); }
+.input.emoji-input { flex: none; width: 58px; text-align: center; padding-left: 4px; padding-right: 4px; }
+
+/* ---------- Records ---------- */
+.records { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.records li.rec {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.records li.rec:last-child { border-bottom: 0; padding-bottom: 2px; }
+.rec-icon {
+  width: 38px; height: 38px; flex: none;
+  display: grid; place-items: center; font-size: 18px;
+  border-radius: 13px;
+  background: var(--mint-soft); border: 1px solid #C4ECDF;
+}
+.rec-icon.exchange { background: var(--gold-soft); border-color: var(--gold-line); }
+.rec-icon.cash { background: #EAF3FF; border-color: #C7DCF8; }
+.rec-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.rec-info strong { font-size: 14px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-info span { font-size: 11.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rec-amt { font-size: 14.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rec-amt.pos { color: var(--pos); }
+.rec-amt.neg { color: var(--neg); }
+.records li.empty { padding: 18px 6px 12px; text-align: center; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* ---------- Settings ---------- */
+.settings { padding: 0; overflow: hidden; }
+.settings-head {
+  width: 100%; border: 0; background: transparent;
+  padding: 16px;
+  display: flex; align-items: center; gap: 8px; text-align: left;
+}
+.settings-title { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; color: var(--ink); white-space: nowrap; }
+.settings-sum { flex: 1; text-align: right; font-size: 11.5px; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chev { font-size: 14px; color: var(--muted); transition: transform .2s; }
+.settings.open .chev { transform: rotate(180deg); }
+.settings-body { padding: 2px 16px 18px; border-top: 1px dashed var(--line); }
+.set-block { padding: 14px 0 2px; }
+.set-label { font-size: 13.5px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.set-hint { font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.5; margin: 7px 0 0; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice-chip {
+  padding: 9px 13px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: #fff;
+  font-size: 13.5px; font-weight: 800; color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.choice-chip.on {
+  border-color: var(--mint); background: var(--mint-soft); color: var(--emerald-deep);
+  box-shadow: inset 0 0 0 1px var(--mint);
+}
+.cap-row { display: flex; gap: 7px; align-items: center; }
+.cap-field {
+  flex: 1; display: flex; align-items: center; gap: 4px;
+  border: 1.5px solid var(--line); border-radius: 13px;
+  padding: 0 12px; background: #fff;
+}
+.cap-field:focus-within { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(25, 195, 154, 0.14); }
+.cap-field input {
+  flex: 1; min-width: 0; border: 0; outline: none; padding: 11px 0;
+  font-size: 16px; font-weight: 800; color: var(--ink);
+  font-variant-numeric: tabular-nums; background: transparent;
+}
+.cap-field span { font-size: 13px; font-weight: 700; color: var(--muted); }
+.set-toggle-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 0; border-top: 1px dashed var(--line-soft);
+}
+.set-toggle-row strong { display: block; font-size: 14px; font-weight: 800; }
+.set-toggle-row p { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.4; }
+.set-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.note-box {
+  margin-top: 6px; padding: 11px 12px; border-radius: 14px;
+  background: var(--warn-soft); border: 1px solid var(--warn-line);
+  font-size: 11.5px; line-height: 1.55; color: #7A4100; font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+.footer { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; padding: 6px 0 0; opacity: .9; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 24px);
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px; border-radius: 16px;
+  background: #123A31; color: #fff;
+  font-size: 13.5px; font-weight: 700; text-align: center;
+  box-shadow: 0 14px 30px -12px rgba(0,0,0,.45);
+  opacity: 0; pointer-events: none;
+  transition: opacity .22s, transform .22s;
+  z-index: 60;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 70;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(12, 44, 37, 0.46);
+  animation: fadeIn .18s;
+}
+.modal-card {
+  width: 100%; max-width: 340px;
+  background: #fff; border-radius: 26px;
+  padding: 24px 20px 18px;
+  text-align: center;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.45);
+  animation: popIn .24s cubic-bezier(.2,.9,.3,1.25);
+}
+.modal-emoji { font-size: 40px; line-height: 1; margin-bottom: 8px; }
+.modal-card h3 { margin: 0 0 6px; font-size: 17.5px; font-weight: 800; letter-spacing: -0.4px; }
+.modal-desc { margin: 0; font-size: 13px; color: var(--ink-2); font-weight: 600; line-height: 1.55; white-space: pre-line; }
+.modal-btns { display: flex; gap: 8px; margin-top: 18px; }
+.modal-btns .btn { flex: 1; padding: 13px 10px; font-size: 15px; }
+.modal-copy {
+  width: 100%; margin-top: 12px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 12px;
+  font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+  background: var(--card-soft); resize: none;
+}
+
+@keyframes popIn { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes coinPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+
+@media (max-width: 360px) {
+  .hero h1 { font-size: 22px; }
+  .btn { font-size: 15px; padding: 14px 10px; }
+  .stat strong { font-size: 13.5px; }
+  .stat-label { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="logo" aria-hidden="true">🐷</div>
+    <div>
+      <h1>폰 떼기 저금통</h1>
+      <p class="tagline">폰을 내려놓은 만큼 용돈이 쏙쏙 쌓여요!</p>
+    </div>
+  </header>
+
+  <!-- 경고 배너: 딴짓 감지 -->
+  <div id="warnBanner" class="banner warn hidden" role="alert">
+    <div class="banner-main">
+      <span class="banner-emoji">😳</span>
+      <div>
+        <strong>딴짓 감지! 다른 화면으로 이동해 적립이 멈췄어요</strong>
+        <p>다시 폰을 내려놓고 <b>이어서 시작</b>을 눌러 주세요.</p>
+      </div>
+    </div>
+    <button id="bannerResume" class="banner-btn" type="button">▶ 이어서 시작</button>
+  </div>
+
+  <!-- 목표 달성 배너 -->
+  <div id="goalBanner" class="banner goal hidden" role="status">
+    <span class="banner-emoji">🎉</span>
+    <div>
+      <strong>오늘 목표 달성! 상한선 도달 🎉</strong>
+      <p>오늘은 여기까지! 내일 다시 폰을 내려놓고 모아 보자.</p>
+    </div>
+  </div>
+
+  <!-- 새로고침 안내 배너 -->
+  <div id="infoBanner" class="banner info hidden" role="status">
+    <span class="banner-emoji">💾</span>
+    <div>새로고침 전 타이머가 <b>일시정지</b>된 채로 이어져 있어요. <b>이어서 시작</b>을 눌러 계속 모아요!</div>
+  </div>
+
+  <!-- 타이머 카드 -->
+  <section class="card timer-card" aria-label="폰 떼기 타이머">
+    <div class="timer-badges">
+      <span class="chip mint" id="rateBadge">분당 20원</span>
+      <span class="chip gold hidden" id="familyBadge">👨‍👩‍👦 가족 타임 ×1.5</span>
+      <span class="chip soft" id="capBadge">하루 최대 2,000원</span>
+    </div>
+    <div class="ring-wrap" id="ringWrap">
+      <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#19C39A"/>
+            <stop offset="100%" stop-color="#F7B733"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="120" cy="120" r="104"/>
+        <circle class="ring-fg" id="ringFg" cx="120" cy="120" r="104"/>
+      </svg>
+      <div class="ring-center">
+        <span class="ring-label" id="ringLabel">폰 내려놓을 준비 완료</span>
+        <span class="ring-time" id="timerTime">00:00:00</span>
+        <span class="ring-amount" id="timerAmount">+0원</span>
+      </div>
+    </div>
+    <div class="progress-note" id="capNote">오늘 남은 상한선 2,000원</div>
+    <div id="timerActions" class="timer-actions"></div>
+    <div class="detect-row">
+      <span>🧪 시제품 테스트 · 딴짓(화면 이탈) 감지</span>
+      <label class="switch"><input type="checkbox" id="detectToggle" aria-label="딴짓 감지 켜기/끄기"><span class="slider"></span></label>
+    </div>
+  </section>
+
+  <!-- 오늘의 통계 -->
+  <section class="stats" aria-label="오늘의 기록">
+    <div class="stat">
+      <span class="stat-emoji" aria-hidden="true">⏱</span>
+      <span class="stat-label">오늘 모은 시간</span>
+      <strong id="todayTime">0분</strong>
+    </div>
+    <div class="stat">
+      <span class="stat-emoji" aria-hidden="true">🪙</span>
+      <span class="stat-label">오늘 적립</span>
+      <strong id="todayEarned">0원</strong>
+    </div>
+    <div class="stat gold">
+      <span class="stat-emoji" aria-hidden="true">🐷</span>
+      <span class="stat-label">저금통 잔액</span>
+      <strong id="balance">0원</strong>
+    </div>
+  </section>
+
+  <!-- 카톡 공유 -->
+  <section class="card" aria-label="카톡 공유">
+    <div class="sec-head">
+      <h2>💬 카톡으로 자랑하기</h2>
+      <span class="sec-sub">붙여넣기 한 번이면 끝!</span>
+    </div>
+    <button id="shareBtn" class="btn secondary full" type="button">📋 오늘 성적 복사하기</button>
+    <div id="sharePreview" class="share-preview"></div>
+  </section>
+
+  <!-- 보상 상점 -->
+  <section class="card" id="shop" aria-label="보상 상점">
+    <div class="sec-head">
+      <h2>🎁 보상 상점</h2>
+      <span class="balance-chip">🐷 <span id="shopBalance">0원</span></span>
+    </div>
+
+    <div class="cash-box">
+      <div class="cash-info">
+        <span class="cash-emoji" aria-hidden="true">💵</span>
+        <div>
+          <strong>현금 용돈으로 정산</strong>
+          <p>부모님께 이 화면을 보여주고 현금으로 받아요</p>
+        </div>
+      </div>
+      <div class="cash-btns" id="cashBtns"></div>
+    </div>
+
+    <div class="rewards" id="rewards"></div>
+
+    <div class="add-reward">
+      <button id="addToggle" class="btn ghost full" type="button">＋ 새 보상 추가</button>
+      <form id="addForm" class="add-form hidden" autocomplete="off">
+        <div class="add-row">
+          <input id="newEmoji" class="input emoji-input" type="text" maxlength="4" placeholder="🎁" aria-label="보상 이모지">
+          <input id="newName" class="input" type="text" maxlength="24" placeholder="보상 이름 (예: 아이스크림 고르기)" aria-label="보상 이름" required>
+        </div>
+        <div class="add-row">
+          <input id="newCost" class="input" type="number" min="50" step="50" inputmode="numeric" placeholder="필요 포인트 (원)" aria-label="필요 포인트" required>
+          <button type="submit" class="btn primary" style="flex:none;padding:11px 18px">추가</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 최근 기록 -->
+  <section class="card" aria-label="최근 기록">
+    <div class="sec-head">
+      <h2>📜 최근 기록</h2>
+      <span class="sec-sub" id="recCount"></span>
+    </div>
+    <ul id="records" class="records"></ul>
+  </section>
+
+  <!-- 부모 안전장치 설정 -->
+  <section class="card settings" id="settings" aria-label="부모 안전장치 설정">
+    <button id="settingsToggle" class="settings-head" type="button" aria-expanded="false">
+      <span class="settings-title">🛡️ 부모 안전장치 설정</span>
+      <span class="settings-sum" id="settingsSum">분당 20원 · 하루 2,000원</span>
+      <span class="chev" id="settingsChev" aria-hidden="true">▾</span>
+    </button>
+    <div id="settingsBody" class="settings-body hidden">
+
+      <div class="set-block">
+        <div class="set-label">⏱ 분당 적립 금액</div>
+        <div class="chips-row" id="rateChips">
+          <button type="button" class="choice-chip" data-rate="10">10원/분</button>
+          <button type="button" class="choice-chip" data-rate="20">20원/분</button>
+          <button type="button" class="choice-chip" data-rate="30">30원/분</button>
+          <button type="button" class="choice-chip" data-rate="50">50원/분</button>
+        </div>
+      </div>
+
+      <div class="set-block">
+        <div class="set-label">🚧 하루 적립 상한선 <span class="sec-sub">예산 폭발 방지!</span></div>
+        <div class="cap-row">
+          <label class="cap-field">
+            <input id="capInput" type="number" min="100" step="100" inputmode="numeric" aria-label="하루 적립 상한선">
+            <span>원</span>
+          </label>
+        </div>
+        <div class="chips-row" id="capChips" style="margin-top:7px">
+          <button type="button" class="choice-chip" data-cap="1000">1,000원</button>
+          <button type="button" class="choice-chip" data-cap="2000">2,000원</button>
+          <button type="button" class="choice-chip" data-cap="3000">3,000원</button>
+        </div>
+        <p class="set-hint">상한선에 도달하면 추가 적립이 자동으로 멈춰요.</p>
+      </div>
+
+      <div class="set-toggle-row">
+        <div>
+          <strong>👨‍👩‍👦 가족 타임 집중 모드</strong>
+          <p>가족이 함께 있는 시간엔 적립이 <b>×1.5배</b> 보너스!</p>
+        </div>
+        <label class="switch gold"><input type="checkbox" id="familyToggle" aria-label="가족 타임 집중 모드"><span class="slider"></span></label>
+      </div>
+
+      <div class="set-actions">
+        <button id="testDetectBtn" class="btn ghost" type="button">🧪 딴짓 감지 테스트 실행</button>
+        <button id="resetBtn" class="btn ghost danger" type="button">🧹 시제품 초기화 (기록·설정 모두 삭제)</button>
+      </div>
+
+      <div class="note-box">
+        💡 실제로 쓸 때 폰 화면을 끄면 '다른 화면으로 이동'으로 감지돼 멈출 수 있어요.
+        화면을 꺼 두고 쓸 땐 위쪽 <b>딴짓 감지</b> 스위치를 OFF로 두세요.
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">폰 떼기 저금통 시제품 v0.1 · 폰을 내려놓는 습관을 응원해요 💚</div>
+</div>
+
+<!-- 토스트 -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 모달 -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-emoji" id="modalEmoji">🎁</div>
+    <h3 id="modalTitle"></h3>
+    <p class="modal-desc" id="modalDesc"></p>
+    <textarea id="modalCopy" class="modal-copy hidden" rows="6" readonly aria-label="복사할 문구"></textarea>
+    <div class="modal-btns">
+      <button id="modalCancel" class="btn ghost" type="button">취소</button>
+      <button id="modalOk" class="btn primary" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'phoneOffBank.v1';
+  var C = 2 * Math.PI * 104; // ring circumference
+  var $ = function (sel) { return document.querySelector(sel); };
+
+  var DEFAULT_REWARDS = [
+    { id: 'r-snack', emoji: '🍗', name: '주말 야식 메뉴 선택권', cost: 1500, custom: false },
+    { id: 'r-movie', emoji: '🎬', name: '가족 영화 고르기', cost: 1000, custom: false },
+    { id: 'r-chore', emoji: '🧹', name: '설거지·심부름 1회 면제권', cost: 2000, custom: false }
+  ];
+  var RATE_OPTIONS = [10, 20, 30, 50];
+  var WEEK = '일월화수목금토';
+
+  var state = null;
+  var active = null; // { startedAt, baseMs, baseAmount, running, distracted }
+  var loopId = null;
+  var toastTimer = null;
+  var modalCb = null;
+  var restoredNotice = false;
+
+  /* ---------------- helpers ---------------- */
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function won(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR') + '원'; }
+  function num(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  function todayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function fmtLabel(key) {
+    var p = key.split('-').map(Number);
+    var dt = new Date(p[0], p[1] - 1, p[2]);
+    return p[1] + '.' + p[2] + ' (' + WEEK[dt.getDay()] + ')';
+  }
+  function fmtHMS(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+  }
+  function fmtDurationFull(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    var parts = [];
+    if (h) parts.push(h + '시간');
+    if (m) parts.push(m + '분');
+    if (s || !parts.length) parts.push(s + '초');
+    return parts.join(' ');
+  }
+  function fmtDurationShort(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    if (sec === 0) return '0분';
+    if (sec < 60) return sec + '초';
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    if (h) return h + '시간 ' + m + '분';
+    return s ? m + '분 ' + s + '초' : m + '분';
+  }
+
+  /* ---------------- state ---------------- */
+  function defaultState() {
+    return {
+      version: 1,
+      settings: { ratePerMin: 20, dailyCap: 2000, familyMode: false, detectDistraction: true },
+      balance: 0,
+      totalEarned: 0,
+      days: {},
+      ledger: [],
+      rewards: DEFAULT_REWARDS.map(function (r) { return Object.assign({}, r); }),
+      active: null
+    };
+  }
+
+  function load() {
+    var base = defaultState();
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) {}
+    if (!raw) return base;
+    try {
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== 'object') return base;
+      var ps = p.settings || {};
+      var s = base.settings;
+      var rate = Number(ps.ratePerMin);
+      s.ratePerMin = (isFinite(rate) && rate >= 1 && rate <= 500) ? rate : 20;
+      var cap = Number(ps.dailyCap);
+      s.dailyCap = (isFinite(cap) && cap >= 100 && cap <= 1000000) ? Math.round(cap) : 2000;
+      s.familyMode = !!ps.familyMode;
+      s.detectDistraction = ps.detectDistraction !== false;
+
+      base.balance = Math.max(0, num(p.balance, 0));
+      base.totalEarned = Math.max(0, num(p.totalEarned, 0));
+
+      if (p.days && typeof p.days === 'object') {
+        Object.keys(p.days).forEach(function (k) {
+          var d = p.days[k];
+          if (d && typeof d === 'object') {
+            base.days[k] = { earned: Math.max(0, num(d.earned, 0)), seconds: Math.max(0, num(d.seconds, 0)) };
+          }
+        });
+      }
+      if (Array.isArray(p.ledger)) {
+        base.ledger = p.ledger.filter(function (e) { return e && typeof e === 'object'; }).slice(0, 200);
+      }
+      if (Array.isArray(p.rewards) && p.rewards.length) {
+        base.rewards = p.rewards.filter(function (r) { return r && r.name && isFinite(Number(r.cost)); })
+          .map(function (r) {
+            return { id: String(r.id || uid()), emoji: String(r.emoji || '🎁').slice(0, 4), name: String(r.name).slice(0, 24), cost: Math.max(0, Math.round(Number(r.cost))), custom: !!r.custom };
+          });
+      }
+      if (p.active && typeof p.active === 'object' && num(p.active.baseMs, 0) >= 0) {
+        base.active = {
+          startedAt: Date.now(),
+          baseMs: Math.max(0, num(p.active.baseMs, 0)),
+          baseAmount: Math.max(0, num(p.active.baseAmount, 0)),
+          running: false,
+          distracted: false
+        };
+        base._restored = true;
+      }
+      return base;
+    } catch (e) {
+      return base;
+    }
+  }
+
+  function save() {
+    state.active = active ? { baseMs: active.baseMs, baseAmount: active.baseAmount, running: active.running } : null;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ---------------- timer core ---------------- */
+  function todayRec(key) {
+    key = key || todayKey();
+    if (!state.days[key]) state.days[key] = { earned: 0, seconds: 0 };
+    return state.days[key];
+  }
+  function mult() { return state.settings.familyMode ? 1.5 : 1; }
+  function remainingCap() { return Math.max(0, state.settings.dailyCap - todayRec().earned); }
+  function elapsedMs() {
+    if (!active) return 0;
+    return active.baseMs + (active.running ? Date.now() - active.startedAt : 0);
+  }
+  function rawAmount() {
+    if (!active) return 0;
+    var run = active.running ? (Date.now() - active.startedAt) : 0;
+    return active.baseAmount + run / 60000 * state.settings.ratePerMin * mult();
+  }
+  function pendingAmount() {
+    if (!active) return 0;
+    return Math.min(rawAmount(), remainingCap());
+  }
+  function foldActive() {
+    if (!active || !active.running) return;
+    var dt = Date.now() - active.startedAt;
+    active.baseMs += dt;
+    active.baseAmount += dt / 60000 * state.settings.ratePerMin * mult();
+    active.startedAt = Date.now();
+    state.active = active;
+  }
+
+  function startLoop() { if (!loopId) loopId = setInterval(tick, 200); }
+  function stopLoop() { if (loopId) { clearInterval(loopId); loopId = null; } }
+
+  function tick() {
+    if (!active) { stopLoop(); return; }
+    if (!active.running) return;
+    var raw = rawAmount();
+    var rem = remainingCap();
+    if (raw >= rem) { finishSession(true); return; }
+    updateLive();
+  }
+
+  function start() {
+    if (todayRec().earned >= state.settings.dailyCap) {
+      toast('오늘은 이미 상한선을 다 채웠어요 🎉 내일 다시 도전!');
+      renderAll();
+      return;
+    }
+    restoredNotice = false;
+    active = { startedAt: Date.now(), baseMs: 0, baseAmount: 0, running: true, distracted: false };
+    state.active = active;
+    hideWarn();
+    save();
+    startLoop();
+    renderAll();
+    toast('📵 폰을 내려놓았어요! 적립 시작!');
+  }
+
+  function pause(distracted) {
+    if (!active || !active.running) return;
+    foldActive();
+    active.running = false;
+    active.distracted = !!distracted;
+    state.active = active;
+    stopLoop();
+    save();
+    renderAll();
+  }
+
+  function resume() {
+    if (!active) return;
+    if (todayRec().earned >= state.settings.dailyCap) {
+      toast('오늘 목표를 이미 달성했어요 🎉');
+      renderAll();
+      return;
+    }
+    restoredNotice = false;
+    active.startedAt = Date.now();
+    active.running = true;
+    active.distracted = false;
+    state.active = active;
+    hideWarn();
+    save();
+    startLoop();
+    renderAll();
+  }
+
+  function finishSession(autoCapped) {
+    if (!active) return;
+    var nowRaw = rawAmount();
+    var rem = remainingCap();
+    var capped = nowRaw >= rem;
+    var amount = Math.floor(Math.min(nowRaw, rem) + 1e-9);
+    var secs = Math.floor(elapsedMs() / 1000);
+    var dk = todayKey();
+    var rec = todayRec(dk);
+
+    rec.earned += amount;
+    rec.seconds += secs;
+    state.balance += amount;
+    state.totalEarned += amount;
+    state.ledger.unshift({
+      id: uid(), type: 'earn', ts: Date.now(), date: dk,
+      title: amount > 0 ? '폰 떼기 적립' : '폰 떼기 도전',
+      emoji: '📵', seconds: secs, amount: amount
+    });
+    if (state.ledger.length > 200) state.ledger.length = 200;
+
+    var hitCap = rec.earned >= state.settings.dailyCap;
+    active = null;
+    state.active = null;
+    stopLoop();
+    save();
+    hideWarn();
+    if (hitCap) hideInfo();
+    renderAll();
+    if (hitCap) {
+      toast('🎉 오늘 목표 달성! 상한선 도달 🎉');
+    } else if (amount > 0) {
+      toast('🐷 ' + won(amount) + ' 저금통에 쏙! 오늘 모은 시간 ' + fmtDurationShort(secs));
+    } else {
+      toast('기록했어요! 다음엔 조금 더 길게 도전해 봐요 💪');
+    }
+  }
+
+  function handleDistraction() {
+    if (!state.settings.detectDistraction) return;
+    if (!active || !active.running) return;
+    pause(true);
+  }
+
+  /* ---------------- settings ---------------- */
+  function setSetting(patch) {
+    if (active && active.running) foldActive();
+    Object.assign(state.settings, patch);
+    if (!state.settings.detectDistraction && active) active.distracted = false;
+    save();
+    renderAll();
+  }
+
+  /* ---------------- rendering ---------------- */
+  function renderAll() {
+    renderTimer();
+    renderBanners();
+    renderSettings();
+    renderRewards();
+    renderRecords();
+    updateLive();
+  }
+
+  function renderTimer() {
+    var s = state.settings;
+    $('#rateBadge').textContent = '분당 ' + s.ratePerMin.toLocaleString('ko-KR') + '원';
+    $('#familyBadge').classList.toggle('hidden', !s.familyMode);
+    $('#capBadge').textContent = '하루 최대 ' + won(s.dailyCap);
+    $('#detectToggle').checked = !!s.detectDistraction;
+
+    var actions = $('#timerActions');
+    var running = !!(active && active.running);
+    var paused = !!(active && !active.running);
+    if (!active) {
+      var done = todayRec().earned >= s.dailyCap;
+      actions.className = 'timer-actions';
+      actions.innerHTML = '<button type="button" class="btn primary full" id="btnStart"' + (done ? ' disabled' : '') + '>' +
+        (done ? '🎉 오늘 목표 달성!' : '📵 폰 내려놓기 시작') + '</button>';
+    } else if (running) {
+      actions.className = 'timer-actions two';
+      actions.innerHTML =
+        '<button type="button" class="btn secondary" id="btnPause">⏸ 잠깐 멈추기</button>' +
+        '<button type="button" class="btn gold" id="btnStop">💰 그만하고 저금하기</button>';
+    } else {
+      actions.className = 'timer-actions two';
+      actions.innerHTML =
+        '<button type="button" class="btn secondary" id="btnResume">▶ 이어서 시작</button>' +
+        '<button type="button" class="btn gold" id="btnStop">💰 그만하고 저금하기</button>';
+    }
+    void paused;
+  }
+
+  function renderBanners() {
+    var s = state.settings;
+    var warn = !!(active && active.distracted && s.detectDistraction);
+    $('#warnBanner').classList.toggle('hidden', !warn);
+    var hitCap = s.dailyCap > 0 && todayRec().earned >= s.dailyCap;
+    $('#goalBanner').classList.toggle('hidden', !hitCap);
+    $('#infoBanner').classList.toggle('hidden', !(restoredNotice && active && !active.running && !warn));
+  }
+  function hideWarn() {
+    if (active) active.distracted = false;
+    $('#warnBanner').classList.add('hidden');
+  }
+  function hideInfo() {
+    restoredNotice = false;
+    $('#infoBanner').classList.add('hidden');
+  }
+
+  function updateLive() {
+    var s = state.settings;
+    var rec = todayRec();
+    var el = elapsedMs();
+    var pending = active ? pendingAmount() : 0;
+    var pendingFloor = Math.floor(pending + 1e-9);
+    var todayTotal = rec.earned + pending;
+    var p = s.dailyCap > 0 ? Math.min(1, todayTotal / s.dailyCap) : 0;
+
+    var ringFg = $('#ringFg');
+    ringFg.style.strokeDasharray = C.toFixed(2);
+    ringFg.style.strokeDashoffset = (C * (1 - p)).toFixed(2);
+
+    var wrap = $('#ringWrap');
+    wrap.classList.toggle('running', !!(active && active.running));
+    wrap.classList.toggle('paused', !!(active && !active.running));
+
+    $('#timerTime').textContent = fmtHMS(Math.floor(el / 1000));
+    $('#timerAmount').textContent = '+' + pendingFloor.toLocaleString('ko-KR') + '원';
+
+    var label;
+    if (active) label = active.running ? (s.familyMode ? '가족 타임 적립 중 ✨' : '폰 내려놓는 중...') : '일시정지됨';
+    else label = rec.earned >= s.dailyCap ? '오늘 목표 달성! 🎉' : '폰 내려놓을 준비 완료';
+    $('#ringLabel').textContent = label;
+
+    var rem = Math.max(0, s.dailyCap - rec.earned);
+    $('#capNote').textContent = rem > 0
+      ? '오늘 남은 상한선 ' + won(rem) + ' · 오늘 적립 ' + won(todayTotal)
+      : '오늘 적립 ' + won(todayTotal) + ' · 상한선 도달 🎉';
+
+    var totalSecs = rec.seconds + (active ? Math.floor(el / 1000) : 0);
+    $('#todayTime').textContent = fmtDurationShort(totalSecs);
+    $('#todayEarned').textContent = won(rec.earned + pendingFloor);
+    $('#balance').textContent = won(state.balance);
+    $('#shopBalance').textContent = won(state.balance);
+    $('#sharePreview').textContent = shareText();
+
+    // update live labels on buttons when paused by distraction
+    var bRes = $('#btnResume');
+    if (bRes && active && active.distracted) bRes.textContent = '▶ 계속 적립하기';
+  }
+
+  function renderSettings() {
+    var s = state.settings;
+    $('#settingsSum').textContent = '분당 ' + s.ratePerMin + '원 · 하루 ' + won(s.dailyCap) + (s.familyMode ? ' · ×1.5' : '');
+    Array.prototype.forEach.call(document.querySelectorAll('#rateChips .choice-chip'), function (b) {
+      b.classList.toggle('on', Number(b.dataset.rate) === Number(s.ratePerMin));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#capChips .choice-chip'), function (b) {
+      b.classList.toggle('on', Number(b.dataset.cap) === Number(s.dailyCap));
+    });
+    var capInput = $('#capInput');
+    if (document.activeElement !== capInput) capInput.value = s.dailyCap;
+    $('#familyToggle').checked = !!s.familyMode;
+  }
+
+  function renderRewards() {
+    var bal = state.balance;
+    $('#shopBalance').textContent = won(bal);
+
+    var cash = $('#cashBtns');
+    cash.innerHTML =
+      '<button type="button" class="pill-btn" data-cash="1000"' + (bal < 1000 ? ' disabled' : '') + '>1,000원</button>' +
+      '<button type="button" class="pill-btn" data-cash="2000"' + (bal < 2000 ? ' disabled' : '') + '>2,000원</button>' +
+      '<button type="button" class="pill-btn gold" data-cash="all"' + (bal <= 0 ? ' disabled' : '') + '>전액 (' + won(bal) + ')</button>';
+
+    var wrap = $('#rewards');
+    wrap.innerHTML = state.rewards.map(function (r) {
+      var can = bal >= r.cost;
+      return '<div class="reward' + (can ? '' : ' locked') + '">' +
+        '<div class="reward-emoji" aria-hidden="true">' + esc(r.emoji || '🎁') + '</div>' +
+        '<div class="reward-info"><strong>' + esc(r.name) + '</strong><span class="reward-cost">🪙 ' + won(r.cost) + '</span></div>' +
+        '<button type="button" class="btn small ' + (can ? 'primary' : 'locked-btn') + '" data-redeem="' + esc(r.id) + '"' + (can ? '' : ' disabled') + '>' + (can ? '교환' : '잔액 부족') + '</button>' +
+        (r.custom ? '<button type="button" class="reward-del" data-del="' + esc(r.id) + '" aria-label="보상 삭제">✕</button>' : '') +
+        '</div>';
+    }).join('');
+  }
+
+  function renderRecords() {
+    var ul = $('#records');
+    $('#recCount').textContent = state.ledger.length ? '최근 ' + Math.min(30, state.ledger.length) + '건' : '';
+    if (!state.ledger.length) {
+      ul.innerHTML = '<li class="empty">아직 기록이 없어요. 첫 폰 떼기를 시작해 볼까요? 🌱</li>';
+      return;
+    }
+    ul.innerHTML = state.ledger.slice(0, 30).map(function (e) {
+      var dt = new Date(e.ts || Date.now());
+      var sub = fmtLabel(e.date || todayKey(dt)) + ' ' + pad2(dt.getHours()) + ':' + pad2(dt.getMinutes());
+      if (e.type === 'earn') sub += ' · ⏱ ' + fmtDurationFull(e.seconds || 0) + ' 유지';
+      var amt = Number(e.amount) || 0;
+      var amtTxt = (amt >= 0 ? '+' : '-') + Math.abs(amt).toLocaleString('ko-KR') + '원';
+      var iconCls = e.type === 'exchange' ? 'exchange' : (e.type === 'cash' ? 'cash' : 'earn');
+      return '<li class="rec">' +
+        '<span class="rec-icon ' + iconCls + '" aria-hidden="true">' + esc(e.emoji || '•') + '</span>' +
+        '<div class="rec-info"><strong>' + esc(e.title || '기록') + '</strong><span>' + esc(sub) + '</span></div>' +
+        '<span class="rec-amt ' + (amt >= 0 ? 'pos' : 'neg') + '">' + amtTxt + '</span>' +
+        '</li>';
+    }).join('');
+  }
+
+  function shareText() {
+    var dk = todayKey();
+    var rec = todayRec(dk);
+    var pending = active ? Math.floor(pendingAmount() + 1e-9) : 0;
+    var todayEarned = rec.earned + pending;
+    var todaySecs = rec.seconds + (active ? Math.floor(elapsedMs() / 1000) : 0);
+    var rem = Math.max(0, state.settings.dailyCap - todayEarned);
+    var lines = [];
+    lines.push('📵 폰 떼기 저금통 성적표');
+    lines.push('📅 ' + fmtLabel(dk));
+    lines.push('⏱ 폰 내려놓은 시간: ' + fmtDurationFull(todaySecs));
+    lines.push('🪙 오늘 적립: ' + todayEarned.toLocaleString('ko-KR') + '원');
+    lines.push('🐷 저금통 잔액: ' + state.balance.toLocaleString('ko-KR') + '원');
+    if (rem > 0) lines.push('🎯 오늘 남은 상한선: ' + rem.toLocaleString('ko-KR') + '원');
+    else lines.push('🎉 오늘 상한선 달성!');
+    var exCount = state.ledger.filter(function (e) { return e.type === 'exchange' && e.date === dk; }).length;
+    if (exCount) lines.push('🎁 오늘 보상 교환: ' + exCount + '개');
+    lines.push('');
+    lines.push('폰을 내려놓은 만큼 용돈이 쌓여요! 💚');
+    return lines.join('\n');
+  }
+
+  /* ---------------- toast / modal ---------------- */
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function openModal(opts) {
+    $('#modalEmoji').textContent = opts.emoji || '🎁';
+    $('#modalTitle').textContent = opts.title || '';
+    $('#modalDesc').textContent = opts.desc || '';
+    var copyBox = $('#modalCopy');
+    if (opts.copyText != null) {
+      copyBox.value = opts.copyText;
+      copyBox.classList.remove('hidden');
+    } else {
+      copyBox.classList.add('hidden');
+    }
+    var cancel = $('#modalCancel');
+    cancel.classList.toggle('hidden', !!opts.hideCancel);
+    cancel.textContent = opts.cancelText || '취소';
+    var ok = $('#modalOk');
+    ok.textContent = opts.okText || '확인';
+    ok.className = 'btn ' + (opts.danger ? 'gold' : 'primary');
+    modalCb = opts.onOk || null;
+    $('#modal').classList.remove('hidden');
+  }
+  function closeModal() {
+    $('#modal').classList.add('hidden');
+    modalCb = null;
+  }
+
+  /* ---------------- actions ---------------- */
+  function doRedemption(id) {
+    var r = null;
+    for (var i = 0; i < state.rewards.length; i++) if (state.rewards[i].id === id) r = state.rewards[i];
+    if (!r) return;
+    if (state.balance < r.cost) { toast('잔액이 부족해요 🐷'); return; }
+    openModal({
+      emoji: r.emoji || '🎁',
+      title: '「' + r.name + '」 교환할까요?',
+      desc: won(r.cost) + '이 저금통에서 차감돼요.\n교환한 쿠폰은 부모님께 이 화면을 보여주면 돼요!',
+      okText: '교환하기',
+      onOk: function () {
+        state.balance -= r.cost;
+        state.ledger.unshift({ id: uid(), type: 'exchange', ts: Date.now(), date: todayKey(), title: r.name + ' 교환', emoji: r.emoji || '🎁', amount: -r.cost });
+        save();
+        renderAll();
+        toast('🎉 쿠폰 교환 완료! 부모님께 보여주세요 ' + (r.emoji || '🎁'));
+      }
+    });
+  }
+
+  function doCash(which) {
+    var amt = which === 'all' ? Math.floor(state.balance) : Number(which);
+    if (!isFinite(amt) || amt <= 0) { toast('정산할 잔액이 없어요'); return; }
+    if (amt > state.balance) { toast('잔액이 부족해요'); return; }
+    openModal({
+      emoji: '💵',
+      title: '현금 용돈 ' + won(amt) + ' 정산할까요?',
+      desc: '저금통에서 ' + won(amt) + '을 꺼내 현금으로 받아요.\n부모님께 이 화면을 보여주세요!',
+      okText: '정산하기',
+      onOk: function () {
+        state.balance -= amt;
+        state.ledger.unshift({ id: uid(), type: 'cash', ts: Date.now(), date: todayKey(), title: '현금 용돈 정산', emoji: '💵', amount: -amt });
+        save();
+        renderAll();
+        toast('💵 ' + won(amt) + ' 현금 정산 완료!');
+      }
+    });
+  }
+
+  function doDeleteReward(id) {
+    var r = null;
+    for (var i = 0; i < state.rewards.length; i++) if (state.rewards[i].id === id) r = state.rewards[i];
+    if (!r) return;
+    openModal({
+      emoji: '🗑️',
+      title: '「' + r.name + '」 보상을 지울까요?',
+      desc: '보상 목록에서만 사라지고, 지금까지의 기록은 그대로 남아요.',
+      okText: '지우기',
+      danger: true,
+      onOk: function () {
+        state.rewards = state.rewards.filter(function (x) { return x.id !== id; });
+        save();
+        renderAll();
+        toast('보상을 지웠어요');
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function share() {
+    var text = shareText();
+    copyText(text).then(function (ok) {
+      if (ok) toast('📋 복사 완료! 카톡에 붙여넣어 자랑해 보세요 💚');
+      else openModal({ emoji: '📋', title: '직접 복사해 주세요', desc: '아래 문구를 길게 눌러 전체 선택한 뒤 복사해 카톡에 붙여넣어 주세요.', copyText: text, hideCancel: true, okText: '닫기' });
+    });
+  }
+
+  function resetAll() {
+    openModal({
+      emoji: '🧹',
+      title: '시제품을 처음 상태로 되돌릴까요?',
+      desc: '잔액, 오늘 기록, 보상 목록, 설정이 모두 지워져요.\n되돌릴 수 없어요!',
+      okText: '초기화',
+      danger: true,
+      onOk: function () {
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        state = defaultState();
+        active = null;
+        restoredNotice = false;
+        stopLoop();
+        save();
+        renderAll();
+        toast('🧹 처음 상태로 돌아갔어요');
+      }
+    });
+  }
+
+  /* ---------------- events ---------------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('button') : null;
+    if (!t) return;
+    var id = t.id;
+
+    if (id === 'btnStart') { start(); return; }
+    if (id === 'btnPause') { pause(false); return; }
+    if (id === 'btnResume' || id === 'bannerResume') { resume(); return; }
+    if (id === 'btnStop') { finishSession(false); return; }
+    if (id === 'shareBtn') { share(); return; }
+    if (id === 'addToggle') {
+      var f = $('#addForm');
+      var show = f.classList.contains('hidden');
+      f.classList.toggle('hidden', !show);
+      $('#addToggle').textContent = show ? '✕ 닫기' : '＋ 새 보상 추가';
+      if (show) setTimeout(function () { $('#newName').focus(); }, 60);
+      return;
+    }
+    if (id === 'settingsToggle') {
+      var open = $('#settings').classList.toggle('open');
+      $('#settingsBody').classList.toggle('hidden', !open);
+      $('#settingsToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    if (id === 'testDetectBtn') {
+      if (!state.settings.detectDistraction) { toast('딴짓 감지가 OFF예요. 스위치를 먼저 켜 주세요.'); return; }
+      if (!active || !active.running) { toast('📵 폰 내려놓기 시작을 누른 뒤 테스트해 보세요.'); return; }
+      handleDistraction();
+      toast('😳 딴짓 감지 테스트! 타이머가 멈췄어요');
+      try { $('#warnBanner').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
+      return;
+    }
+    if (id === 'resetBtn') { resetAll(); return; }
+    if (id === 'modalCancel') { closeModal(); return; }
+    if (id === 'modalOk') { var cb = modalCb; closeModal(); if (cb) cb(); return; }
+
+    if (t.dataset && t.dataset.rate !== undefined) {
+      var rate = Number(t.dataset.rate);
+      if (RATE_OPTIONS.indexOf(rate) >= 0) { setSetting({ ratePerMin: rate }); toast('분당 ' + rate + '원으로 바꿨어요'); }
+      return;
+    }
+    if (t.dataset && t.dataset.cap !== undefined) {
+      setSetting({ dailyCap: Number(t.dataset.cap) });
+      toast('하루 상한선을 ' + won(Number(t.dataset.cap)) + '으로 바꿨어요');
+      return;
+    }
+    if (t.dataset && t.dataset.cash !== undefined) { doCash(t.dataset.cash); return; }
+    if (t.dataset && t.dataset.redeem !== undefined) { doRedemption(t.dataset.redeem); return; }
+    if (t.dataset && t.dataset.del !== undefined) { doDeleteReward(t.dataset.del); return; }
+  });
+
+  $('#modal').addEventListener('click', function (e) { if (e.target === $('#modal')) closeModal(); });
+
+  $('#detectToggle').addEventListener('change', function () {
+    setSetting({ detectDistraction: this.checked });
+    toast(this.checked ? '딴짓 감지 ON — 화면을 벗어나면 자동으로 멈춰요' : '딴짓 감지 OFF — 시제품 테스트용');
+  });
+
+  $('#familyToggle').addEventListener('change', function () {
+    setSetting({ familyMode: this.checked });
+    toast(this.checked ? '👨‍👩‍👦 가족 타임 ON — 적립 ×1.5 보너스!' : '가족 타임 OFF');
+  });
+
+  $('#capInput').addEventListener('change', function () {
+    var v = Math.round(Number(this.value));
+    if (!isFinite(v) || v < 100) { toast('상한선은 100원 이상으로 정해 주세요'); this.value = state.settings.dailyCap; return; }
+    if (v > 1000000) v = 1000000;
+    this.value = v;
+    setSetting({ dailyCap: v });
+    toast('하루 상한선을 ' + won(v) + '으로 바꿨어요');
+  });
+
+  $('#addForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var emoji = $('#newEmoji').value.trim() || '🎁';
+    var name = $('#newName').value.trim();
+    var cost = Math.round(Number($('#newCost').value));
+    if (!name) { toast('보상 이름을 적어 주세요'); return; }
+    if (!isFinite(cost) || cost < 50) { toast('필요 포인트는 50원 이상으로 적어 주세요'); return; }
+    if (cost > 1000000) { toast('포인트가 너무 커요 (최대 1,000,000원)'); return; }
+    state.rewards.push({ id: uid(), emoji: emoji.slice(0, 4), name: name.slice(0, 24), cost: cost, custom: true });
+    save();
+    this.reset();
+    $('#addForm').classList.add('hidden');
+    $('#addToggle').textContent = '＋ 새 보상 추가';
+    renderAll();
+    toast('🎁 새 보상이 추가됐어요!');
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) handleDistraction();
+  });
+  window.addEventListener('blur', function () { handleDistraction(); });
+  window.addEventListener('pagehide', function () {
+    if (active && active.running) { foldActive(); active.running = false; save(); }
+  });
+
+  /* ---------------- init ---------------- */
+  function init() {
+    state = load();
+    restoredNotice = !!state._restored;
+    delete state._restored;
+    active = state.active || null;
+    if (active) {
+      active.running = false;
+      active.distracted = false;
+      active.startedAt = Date.now();
+      if (active.baseMs > 0 || active.baseAmount > 0) {
+        restoredNotice = true;
+      } else {
+        // 빈 세션은 복구하지 않음
+        active = null;
+        state.active = null;
+        restoredNotice = false;
+        save();
+      }
+    }
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  // 테스트/디버그용 읽기 전용 노출 (앱 동작에는 쓰이지 않음)
+  window.PhoneOffBank = {
+    getState: function () { return JSON.parse(JSON.stringify({ settings: state.settings, balance: state.balance, totalEarned: state.totalEarned, days: state.days, ledger: state.ledger, rewards: state.rewards, active: active ? { running: active.running, distracted: active.distracted } : null })); },
+    shareText: shareText
+  };
+})();
+</script>
+</body>
+</html>
