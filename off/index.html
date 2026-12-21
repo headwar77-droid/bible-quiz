@@ -1084,8 +1084,8 @@ button { cursor: pointer; }
     var el = elapsedMs();
     var pending = active ? pendingAmount() : 0;
     var pendingFloor = Math.floor(pending + 1e-9);
-    var todayTotal = rec.earned + pending;
-    var p = s.dailyCap > 0 ? Math.min(1, todayTotal / s.dailyCap) : 0;
+    var todayTotal = rec.earned + pendingFloor;
+    var p = s.dailyCap > 0 ? Math.min(1, (rec.earned + pending) / s.dailyCap) : 0;
 
     var ringFg = $('#ringFg');
     ringFg.style.strokeDasharray = C.toFixed(2);
@@ -1103,7 +1103,7 @@ button { cursor: pointer; }
     else label = rec.earned >= s.dailyCap ? '오늘 목표 달성! 🎉' : '폰 내려놓을 준비 완료';
     $('#ringLabel').textContent = label;
 
-    var rem = Math.max(0, s.dailyCap - rec.earned);
+    var rem = Math.max(0, s.dailyCap - todayTotal);
     $('#capNote').textContent = rem > 0
       ? '오늘 남은 상한선 ' + won(rem) + ' · 오늘 적립 ' + won(todayTotal)
       : '오늘 적립 ' + won(todayTotal) + ' · 상한선 도달 🎉';
