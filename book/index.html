@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>모닝 북 브리핑 · 매일 아침 책 요약</title>
-<meta name="theme-color" content="#F6EFE1">
-<meta name="description" content="매일 아침 책 한 권의 짧은 핵심 요약, 오늘의 명언, 오늘의 성경 구절을 2분 만에 읽는 모닝 북 브리핑.">
+<meta name="theme-color" content="#F3EAD8">
+<meta name="description" content="매일 아침 책 한 권의 깊이 있는 핵심 요약, 오늘의 명언, 오늘의 성경 구절을 5분 만에 읽고 느낌과 다짐을 남기는 모닝 북 브리핑.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%23A35E24'/%3E%3Ctext x='32' y='46' font-size='34' font-weight='bold' font-family='Georgia, serif' text-anchor='middle' fill='%23FFFDF7'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%239C5A22'/%3E%3Ctext x='32' y='46' font-size='34' font-weight='bold' font-family='Georgia, serif' text-anchor='middle' fill='%23FFFDF7'%3EB%3C/text%3E%3C/svg%3E">
 <script>window.__ERRORS=[];window.addEventListener('error',function(e){var t=e&&e.target;window.__ERRORS.push(String((e&&e.message)||(t&&(t.src||t.href))||'resource error'));},true);window.addEventListener('unhandledrejection',function(e){window.__ERRORS.push('rejection: '+String((e&&e.reason)||''));});</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,53 +17,73 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
 <style>
 :root {
-  --bg: #F6EFE1;
-  --bg-glow: #FBEBD2;
-  --paper: #FFFDF7;
-  --paper-2: #FAF3E6;
-  --ink: #2A2318;
-  --ink-2: #4B4031;
-  --muted: #75674F;
-  --line: #E6D9C2;
-  --accent: #9A5720;
-  --accent-deep: #7E4517;
-  --accent-soft: #F7E8D0;
-  --btn-a: #B46A2C;
-  --btn-b: #97541F;
+  --bg: #F3EAD8;
+  --bg-glow: #FDF2DC;
+  --bg-deep: #EADDC5;
+  --paper: #FFFCF6;
+  --paper-2: #F8F1E2;
+  --ink: #241C12;
+  --ink-2: #4A3E2E;
+  --muted: #7C6C54;
+  --line: #E5D7BE;
+  --line-soft: #EEE4D0;
+  --gold: #B98E43;
+  --gold-bright: #DEB97A;
+  --gold-line: rgba(185, 138, 60, 0.42);
+  --gold-soft: rgba(194, 150, 74, 0.16);
+  --accent: #9C5A22;
+  --accent-deep: #7A4214;
+  --accent-soft: #F7E7CF;
+  --btn-a: #BB722E;
+  --btn-b: #8C4D1B;
   --green: #3C5A44;
   --green-deep: #2E4635;
-  --green-soft: #E9F0E5;
-  --shadow: 0 10px 28px rgba(96, 66, 24, 0.10);
-  --radius: 22px;
+  --green-soft: #EAF1E6;
+  --green-line: rgba(60, 90, 68, 0.28);
+  --sheen: rgba(255, 255, 255, 0.55);
+  --hl: rgba(255, 255, 255, 0.75);
+  --shadow: 0 1px 2px rgba(78, 54, 22, 0.05), 0 16px 38px -16px rgba(96, 66, 24, 0.26);
+  --shadow-soft: 0 1px 2px rgba(78, 54, 22, 0.04), 0 8px 22px -12px rgba(96, 66, 24, 0.2);
+  --radius: 24px;
   --font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
   --serif: 'Hahmlet', 'Nanum Myeongjo', 'Apple SD Gothic Neo', Georgia, serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #17130E;
-    --bg-glow: #241B10;
-    --paper: #221D16;
-    --paper-2: #2A2319;
-    --ink: #F4EBDD;
-    --ink-2: #D9CCB8;
+    --bg: #14110C;
+    --bg-glow: #241B0F;
+    --bg-deep: #0E0B07;
+    --paper: #1F1A13;
+    --paper-2: #252017;
+    --ink: #F5ECDE;
+    --ink-2: #DACDBA;
     --muted: #B3A48D;
-    --line: #3B3226;
+    --line: #3A3124;
+    --line-soft: #2E271C;
+    --gold: #D3A75C;
+    --gold-bright: #EBC98D;
+    --gold-line: rgba(211, 167, 92, 0.4);
+    --gold-soft: rgba(211, 167, 92, 0.14);
     --accent: #E3A663;
     --accent-deep: #F0BE88;
-    --accent-soft: #34281A;
+    --accent-soft: #33271A;
     --btn-a: #C07A3A;
-    --btn-b: #9C5B23;
+    --btn-b: #9A5A22;
     --green: #9CC7A6;
     --green-deep: #B7D9BF;
-    --green-soft: #1E2A21;
-    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    --green-soft: #1C2A21;
+    --green-line: rgba(156, 199, 166, 0.28);
+    --sheen: rgba(255, 255, 255, 0.035);
+    --hl: rgba(255, 255, 255, 0.06);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 42px -16px rgba(0, 0, 0, 0.62);
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 22px -12px rgba(0, 0, 0, 0.5);
   }
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
 html, body { margin: 0; padding: 0; }
 
@@ -75,20 +95,43 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   background:
-    radial-gradient(120% 55% at 50% -8%, var(--bg-glow) 0%, rgba(251, 235, 210, 0) 62%),
-    var(--bg);
+    radial-gradient(120% 46% at 50% -8%, var(--bg-glow) 0%, rgba(253, 242, 220, 0) 62%),
+    radial-gradient(70% 40% at 100% 12%, var(--gold-soft) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
   background-attachment: fixed;
 }
 
-button { font-family: var(--font); }
+button, textarea { font-family: var(--font); }
 
 .hidden { display: none !important; }
 
+/* ---------- 읽기 진행 바 ---------- */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 85;
+  background: transparent;
+  pointer-events: none;
+}
+
+.read-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--gold-bright), var(--accent));
+  box-shadow: 0 0 10px rgba(194, 150, 74, 0.55);
+  transition: transform 0.12s linear;
+}
+
 .app {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   margin: 0 auto;
-  padding: 22px 16px calc(38px + env(safe-area-inset-bottom));
+  padding: 24px 16px calc(46px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -96,7 +139,7 @@ button { font-family: var(--font); }
 
 /* ---------- 머리말 ---------- */
 .masthead {
-  padding: 6px 4px 4px;
+  padding: 8px 6px 2px;
 }
 
 .masthead-top {
@@ -109,24 +152,25 @@ button { font-family: var(--font); }
 
 .today-date {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--muted);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 12px;
+  padding: 5px 13px;
   border-radius: 999px;
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid var(--gold-line);
   color: var(--accent-deep);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   white-space: nowrap;
+  box-shadow: var(--shadow-soft);
   transition: transform 0.2s ease;
 }
 
@@ -143,29 +187,223 @@ button { font-family: var(--font); }
   100% { transform: scale(1); }
 }
 
+.masthead-kicker {
+  margin: 20px 0 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
 .masthead-title {
-  margin: 12px 0 4px;
+  margin: 0 0 6px;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(1.85rem, 7vw, 2.25rem);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.05rem, 8.4vw, 2.6rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
 .masthead-sub {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.97rem;
   color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.masthead-ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--gold);
+}
+
+.masthead-ornament span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line));
+}
+
+.masthead-ornament span:last-child {
+  background: linear-gradient(90deg, var(--gold-line), transparent);
+}
+
+.masthead-ornament i {
+  font-style: normal;
+  font-size: 0.66rem;
+  line-height: 1;
+}
+
+/* ---------- BGM 플레이어 ---------- */
+.bgm-bar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, var(--sheen), transparent 60%),
+    linear-gradient(135deg, var(--paper) 0%, var(--paper-2) 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.bgm-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--gold-bright), var(--accent));
+}
+
+.bgm-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.bgm-disc {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--gold-bright) 0 4.5px, #2B2013 4.5px 6px, #1C140B 6px 100%);
+  border: 1px solid var(--gold-line);
+  box-shadow: 0 5px 12px -4px rgba(30, 20, 8, 0.4), inset 0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+
+.bgm-disc::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(222, 185, 122, 0.35);
+}
+
+.bgm-bar.playing .bgm-disc { animation: discSpin 7s linear infinite; }
+
+@keyframes discSpin {
+  to { transform: rotate(360deg); }
+}
+
+.bgm-info { flex: 1; min-width: 0; }
+
+.bgm-kicker {
+  margin: 0 0 2px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.bgm-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 0.99rem;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.bgm-eq {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+  padding: 0 2px;
+}
+
+.bgm-eq span {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--gold-bright), var(--accent));
+  transform-origin: 50% 100%;
+  transform: scaleY(0.22);
+  opacity: 0.4;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.bgm-bar.playing .bgm-eq span {
+  opacity: 1;
+  animation: eqBounce 1s ease-in-out infinite;
+}
+
+.bgm-bar.playing .bgm-eq span:nth-child(1) { animation-duration: 0.9s; animation-delay: -0.6s; }
+.bgm-bar.playing .bgm-eq span:nth-child(2) { animation-duration: 1.15s; animation-delay: -0.3s; }
+.bgm-bar.playing .bgm-eq span:nth-child(3) { animation-duration: 0.8s; animation-delay: -0.8s; }
+.bgm-bar.playing .bgm-eq span:nth-child(4) { animation-duration: 1.05s; animation-delay: -0.15s; }
+.bgm-bar.playing .bgm-eq span:nth-child(5) { animation-duration: 0.95s; animation-delay: -0.5s; }
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.22); }
+  50% { transform: scaleY(1); }
+}
+
+.bgm-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--gold-line);
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
+  color: var(--accent-deep);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 12px -6px rgba(96, 66, 24, 0.3);
+  transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bgm-btn:hover { border-color: var(--gold); }
+.bgm-btn:active { transform: scale(0.98); }
+.bgm-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.bgm-bar.playing .bgm-btn {
+  background: linear-gradient(180deg, var(--btn-a), var(--btn-b));
+  color: #FFFDF7;
+  border-color: transparent;
+  box-shadow: 0 8px 18px -6px rgba(150, 84, 31, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 /* ---------- 카드 공통 ---------- */
 .card {
-  background: var(--paper);
+  position: relative;
+  background:
+    radial-gradient(140% 90% at 0% 0%, var(--sheen), transparent 55%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 22px 20px;
-  box-shadow: var(--shadow);
+  padding: 24px 20px 22px;
+  box-shadow: var(--shadow), inset 0 1px 0 var(--hl);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 26px;
+  right: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+  pointer-events: none;
 }
 
 .card-label {
@@ -173,39 +411,90 @@ button { font-family: var(--font); }
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.16em;
   color: var(--accent-deep);
 }
 
 .card-label::before {
   content: '';
   flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
+  width: 16px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-bright), var(--accent));
 }
 
 .label-note {
   margin-left: auto;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
   background: var(--accent-soft);
+  border: 1px solid var(--gold-line);
   color: var(--accent-deep);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 /* ---------- 오늘의 책 ---------- */
-.book-title {
-  margin: 12px 0 6px;
+.book-card { padding-top: 20px; }
+
+.book-arch {
+  position: relative;
+  width: 94px;
+  height: 114px;
+  margin: 2px auto 18px;
+  border-radius: 999px 999px 16px 16px;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--accent-soft) 100%);
+  border: 1px solid var(--gold-line);
+  box-shadow:
+    0 12px 24px -12px rgba(96, 66, 24, 0.38),
+    inset 0 0 0 4px var(--paper),
+    inset 0 0 0 5px var(--gold-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  text-align: center;
+}
+
+.arch-month {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+
+.arch-day {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(1.55rem, 6vw, 1.95rem);
-  line-height: 1.32;
+  font-size: 1.95rem;
+  line-height: 1.12;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.arch-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent-deep);
+}
+
+.book-card .card-label { justify-content: center; }
+.book-card .label-note { margin-left: 8px; }
+
+.book-title {
+  margin: 14px 0 7px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.68rem, 6.6vw, 2.05rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-align: center;
   color: var(--ink);
   word-break: keep-all;
 }
@@ -215,66 +504,74 @@ button { font-family: var(--font); }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   color: var(--muted);
 }
 
 .book-meta .meta-author { font-weight: 600; color: var(--ink-2); }
 
-.book-meta .meta-sep { color: var(--line); }
+.book-meta .meta-sep { color: var(--gold); }
 
 .book-oneline {
-  margin: 14px 0 0;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--accent-soft);
+  margin: 16px 0 0;
+  padding: 15px 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--accent-soft), transparent 170%);
+  border: 1px solid var(--gold-line);
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 1.06rem;
-  line-height: 1.65;
+  font-size: 1.07rem;
+  line-height: 1.7;
+  text-align: center;
   color: var(--ink);
   word-break: keep-all;
 }
 
 .points {
   list-style: none;
-  margin: 18px 0 0;
-  padding: 0;
+  margin: 22px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px dashed var(--line);
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 17px;
 }
 
 .point {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 13px;
 }
 
 .point-num {
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   margin-top: 1px;
   border-radius: 50%;
-  background: var(--paper-2);
-  border: 1px solid var(--line);
+  background: var(--paper);
+  border: 1px solid var(--gold-line);
   color: var(--accent-deep);
-  font-size: 0.76rem;
+  font-family: var(--serif);
+  font-size: 0.78rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   font-variant-numeric: tabular-nums;
+  box-shadow: 0 3px 8px -4px rgba(96, 66, 24, 0.3);
 }
 
 .point-body { min-width: 0; }
 
 .point-title {
-  margin: 0 0 3px;
-  font-size: 0.98rem;
+  margin: 1px 0 4px;
+  font-family: var(--serif);
+  font-size: 1.02rem;
   font-weight: 700;
+  line-height: 1.45;
   color: var(--ink);
   word-break: keep-all;
 }
@@ -282,35 +579,38 @@ button { font-family: var(--font); }
 .point-text {
   margin: 0;
   font-size: 0.94rem;
-  line-height: 1.68;
+  line-height: 1.78;
   color: var(--ink-2);
   word-break: keep-all;
 }
 
 .practice {
-  margin-top: 18px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--paper-2);
-  border: 1px dashed var(--line);
+  margin-top: 22px;
+  padding: 15px 17px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--paper-2) 90%);
+  border: 1px solid var(--gold-line);
 }
 
 .practice-label {
-  margin: 0 0 4px;
-  font-size: 0.84rem;
+  margin: 0 0 5px;
+  font-size: 0.82rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--accent-deep);
 }
 
 .practice-text {
   margin: 0;
   font-size: 0.94rem;
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--ink-2);
   word-break: keep-all;
 }
 
 /* ---------- 명언 ---------- */
+.quote-card { padding-bottom: 24px; }
+
 .quote {
   margin: 0;
   padding: 0;
@@ -320,27 +620,29 @@ button { font-family: var(--font); }
   content: '\201C';
   display: block;
   height: 26px;
-  margin-top: 10px;
+  margin-top: 12px;
   font-family: Georgia, var(--serif);
-  font-size: 2.9rem;
+  font-size: 3.1rem;
   line-height: 0.9;
-  color: var(--accent);
+  color: var(--gold);
 }
 
 .quote-text {
-  margin: 6px 0 12px;
+  margin: 6px 0 14px;
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 1.17rem;
-  line-height: 1.72;
+  font-size: 1.19rem;
+  line-height: 1.74;
   color: var(--ink);
   word-break: keep-all;
 }
 
 .quote-by {
   margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
   text-align: right;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   font-weight: 600;
   color: var(--muted);
 }
@@ -348,42 +650,54 @@ button { font-family: var(--font); }
 .quote-note {
   display: block;
   margin-top: 2px;
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   font-weight: 400;
   color: var(--muted);
 }
 
 /* ---------- 오늘의 말씀 ---------- */
+.verse-card {
+  background:
+    radial-gradient(140% 90% at 0% 0%, var(--sheen), transparent 55%),
+    linear-gradient(180deg, var(--paper) 0%, var(--green-soft) 145%);
+}
+
+.verse-card::before {
+  background: linear-gradient(90deg, transparent, var(--green-line), transparent);
+}
+
 .verse-card .card-label { color: var(--green-deep); }
-.verse-card .card-label::before { background: var(--green); }
+.verse-card .card-label::before { background: linear-gradient(90deg, var(--green), var(--green-deep)); }
 
 .verse-ref {
   display: inline-block;
-  margin: 14px 0 10px;
+  margin: 15px 0 11px;
   padding: 5px 14px;
   border-radius: 999px;
   background: var(--green-soft);
+  border: 1px solid var(--green-line);
   color: var(--green-deep);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
 .verse-text {
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: 1.07rem;
-  line-height: 1.82;
+  font-size: 1.08rem;
+  line-height: 1.86;
   color: var(--ink);
   word-break: keep-all;
 }
 
 .meditation {
-  margin: 14px 0 0;
-  padding-top: 12px;
+  margin: 15px 0 0;
+  padding-top: 13px;
   border-top: 1px solid var(--line);
   font-size: 0.93rem;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--ink-2);
   word-break: keep-all;
 }
@@ -392,6 +706,96 @@ button { font-family: var(--font); }
   content: '묵상 · ';
   font-weight: 700;
   color: var(--green-deep);
+}
+
+/* ---------- 오늘의 느낌 & 다짐 ---------- */
+.note-card { padding-bottom: 18px; }
+
+.note-hint {
+  margin: 9px 0 12px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.note-paper {
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 3px rgba(78, 54, 22, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-paper:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px var(--gold-soft), inset 0 1px 3px rgba(78, 54, 22, 0.05);
+}
+
+.note-paper textarea {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  padding: 14px 15px;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.97rem;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.note-paper textarea::placeholder { color: var(--muted); opacity: 0.82; }
+.note-paper textarea:focus { outline: none; }
+
+.note-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.note-status {
+  min-width: 0;
+  font-size: 0.79rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.note-status.is-saved {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.note-save {
+  flex: none;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
+  color: var(--accent-deep);
+  font-size: 0.89rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 12px -6px rgba(96, 66, 24, 0.3);
+  transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-save:hover { border-color: var(--gold); }
+.note-save:active { transform: scale(0.96); }
+.note-save:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.note-save.saved {
+  background: linear-gradient(180deg, var(--btn-a), var(--btn-b));
+  color: #FFFDF7;
+  border-color: transparent;
+  box-shadow: 0 6px 14px -6px rgba(150, 84, 31, 0.45);
 }
 
 /* ---------- 버튼 ---------- */
@@ -407,33 +811,37 @@ button { font-family: var(--font); }
   justify-content: center;
   gap: 9px;
   width: 100%;
-  min-height: 54px;
-  padding: 13px 18px;
-  border-radius: 16px;
+  min-height: 56px;
+  padding: 14px 18px;
+  border-radius: 18px;
   font-size: 1.02rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
   line-height: 1.3;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .btn:active { transform: scale(0.975); }
 
 .btn-icon { font-size: 1.05rem; line-height: 1; }
 
 .btn-primary {
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   background: linear-gradient(180deg, var(--btn-a), var(--btn-b));
   color: #FFFDF7;
-  box-shadow: 0 8px 18px rgba(150, 84, 31, 0.28);
+  box-shadow: 0 12px 24px -10px rgba(150, 84, 31, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
+.btn-primary:hover { filter: brightness(1.04); }
+
 .btn-primary.is-done {
-  background: var(--accent-soft);
+  background: linear-gradient(180deg, var(--accent-soft), var(--paper-2));
   color: var(--accent-deep);
-  border: 1.5px solid var(--accent);
-  box-shadow: none;
+  border: 1.5px solid var(--gold);
+  box-shadow: var(--shadow-soft);
 }
 
 .btn-primary.pulse { animation: donePulse 0.42s ease; }
@@ -445,14 +853,16 @@ button { font-family: var(--font); }
 }
 
 .btn-secondary {
-  background: var(--paper);
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
   border: 1px solid var(--line);
   color: var(--ink-2);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-soft);
 }
 
+.btn-secondary:hover { border-color: var(--gold-line); color: var(--accent-deep); }
+
 /* ---------- 최근 완독한 책 ---------- */
-.recent-card { padding-bottom: 16px; }
+.recent-card { padding-bottom: 14px; }
 
 .recent-list {
   list-style: none;
@@ -462,17 +872,19 @@ button { font-family: var(--font); }
 
 .recent-item {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .recent-item:last-child { border-bottom: none; }
 
 .recent-date {
   flex: none;
-  font-size: 0.86rem;
+  min-width: 62px;
+  padding-top: 2px;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--accent-deep);
   font-variant-numeric: tabular-nums;
@@ -482,19 +894,30 @@ button { font-family: var(--font); }
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
 .recent-title {
-  font-size: 0.93rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--ink);
   word-break: keep-all;
 }
 
 .recent-author {
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   color: var(--muted);
+}
+
+.recent-note {
+  margin-top: 4px;
+  padding-left: 8px;
+  border-left: 2px solid var(--gold-line);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
 }
 
 .recent-empty {
@@ -505,10 +928,18 @@ button { font-family: var(--font); }
 }
 
 .foot {
-  margin: 4px 0 0;
+  margin: 8px 0 0;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.77rem;
+  letter-spacing: 0.06em;
   color: var(--muted);
+}
+
+.foot .foot-mark {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gold);
+  letter-spacing: 0.3em;
 }
 
 /* ---------- 토스트 ---------- */
@@ -520,7 +951,8 @@ button { font-family: var(--font); }
   max-width: min(88vw, 420px);
   padding: 12px 20px;
   border-radius: 999px;
-  background: rgba(42, 35, 24, 0.94);
+  background: rgba(34, 27, 17, 0.95);
+  border: 1px solid rgba(222, 185, 122, 0.35);
   color: #FFFDF7;
   font-size: 0.93rem;
   font-weight: 600;
@@ -529,6 +961,7 @@ button { font-family: var(--font); }
   pointer-events: none;
   transition: opacity 0.22s ease, transform 0.22s ease;
   z-index: 60;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
 }
 
 .toast.show {
@@ -541,6 +974,8 @@ button { font-family: var(--font); }
   position: fixed;
   inset: 0;
   background: rgba(24, 17, 8, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -549,10 +984,11 @@ button { font-family: var(--font); }
 
 .sheet {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   background: var(--paper);
-  border-radius: 22px 22px 0 0;
+  border-radius: 24px 24px 0 0;
   padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -18px 40px -20px rgba(0, 0, 0, 0.45);
 }
 
 .sheet-title {
@@ -571,13 +1007,12 @@ button { font-family: var(--font); }
   border: 1px solid var(--line);
   background: var(--paper-2);
   color: var(--ink);
-  font-family: var(--font);
   font-size: 0.9rem;
   line-height: 1.62;
   resize: none;
 }
 
-.sheet textarea:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet textarea:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 .sheet-actions {
   display: flex;
@@ -585,27 +1020,57 @@ button { font-family: var(--font); }
   margin-top: 12px;
 }
 
-.sheet-actions .btn { min-height: 48px; font-size: 0.96rem; }
+.sheet-actions .btn { min-height: 48px; font-size: 0.96rem; border-radius: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bgm-bar.playing .bgm-disc,
+  .bgm-bar.playing .bgm-eq span { animation: none; }
+  .bgm-bar.playing .bgm-eq span { transform: scaleY(0.7); }
+}
 
 @media (min-width: 560px) {
-  .app { padding-top: 30px; }
-  .card { padding: 26px 24px; }
+  .app { padding-top: 32px; }
+  .card { padding: 28px 26px 24px; }
 }
 </style>
 </head>
 <body>
+<div class="read-progress" aria-hidden="true"><div class="read-progress-fill" id="readProgressFill"></div></div>
 <main class="app">
   <header class="masthead">
     <div class="masthead-top">
       <p class="today-date" id="todayDate">2026년 12월 21일 월요일</p>
       <div class="badge" id="badge" aria-label="누적 완독 일수">📚 완독 <strong id="badgeCount">0</strong>일</div>
     </div>
+    <p class="masthead-kicker">Morning Book Briefing</p>
     <h1 class="masthead-title">모닝 북 브리핑</h1>
-    <p class="masthead-sub">아침 2분, 오늘을 여는 한 권의 책</p>
+    <p class="masthead-sub">아침 5분, 오늘을 여는 한 권의 책</p>
+    <div class="masthead-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
   </header>
 
-  <section class="card book-card" aria-labelledby="bookTitle">
-    <p class="card-label">오늘의 책 <span class="label-note">2분 요약</span></p>
+  <section class="bgm-bar" id="bgmBar" aria-label="아침 피아노 BGM 플레이어">
+    <div class="bgm-row">
+      <div class="bgm-disc" aria-hidden="true"></div>
+      <div class="bgm-info">
+        <p class="bgm-kicker">BGM · 아침 피아노</p>
+        <p class="bgm-title">워십 그랜드 피아노 연주</p>
+      </div>
+      <div class="bgm-eq" id="bgmEq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <button id="bgmBtn" class="bgm-btn" type="button" aria-pressed="false">
+      <span id="bgmBtnLabel">🎵 아침 피아노 BGM 켜기</span>
+    </button>
+  </section>
+  <audio id="bgmAudio" src="./bgm.mp3" loop preload="metadata"></audio>
+
+  <article class="card book-card" aria-labelledby="bookTitle">
+    <div class="book-arch" aria-hidden="true">
+      <span class="arch-month" id="archMonth">12월</span>
+      <span class="arch-day" id="archDay">21</span>
+      <span class="arch-label">오늘의 책</span>
+    </div>
+    <p class="card-label">오늘의 책 <span class="label-note">5분 요약</span></p>
     <h2 class="book-title" id="bookTitle">죽음의 수용소에서</h2>
     <p class="book-meta">
       <span class="meta-author" id="bookAuthor">빅터 E. 프랭클</span>
@@ -618,7 +1083,7 @@ button { font-family: var(--font); }
       <p class="practice-label">✍️ 오늘의 작은 실천</p>
       <p class="practice-text" id="practiceText"></p>
     </div>
-  </section>
+  </article>
 
   <section class="card quote-card" aria-label="오늘의 명언">
     <p class="card-label">오늘의 명언</p>
@@ -638,6 +1103,18 @@ button { font-family: var(--font); }
     <p class="meditation" id="meditation"></p>
   </section>
 
+  <section class="card note-card" aria-labelledby="noteLabel">
+    <p class="card-label"><span id="noteLabel">✍️ 오늘의 느낌 &amp; 다짐</span></p>
+    <p class="note-hint">오늘 책과 말씀을 읽고 떠오른 생각이나 작은 다짐을 남겨 보세요. 적으면 이 기기에 자동으로 저장돼요.</p>
+    <div class="note-paper">
+      <textarea id="noteInput" rows="5" placeholder="오늘 책과 말씀을 읽고 떠오른 생각이나 작은 다짐을 적어 보세요..." aria-labelledby="noteLabel"></textarea>
+    </div>
+    <div class="note-foot">
+      <span class="note-status" id="noteStatus" role="status" aria-live="polite">아직 적지 않았어요 · 적으면 자동 저장돼요</span>
+      <button type="button" class="note-save" id="noteSaveBtn">다짐 저장</button>
+    </div>
+  </section>
+
   <div class="actions">
     <button id="completeBtn" class="btn btn-primary" type="button" aria-pressed="false">
       <span class="btn-icon" aria-hidden="true">✓</span>
@@ -655,7 +1132,7 @@ button { font-family: var(--font); }
     <p class="recent-empty" id="recentEmpty">아직 완독 기록이 없어요. 오늘의 책을 다 읽고 ‘완독’을 눌러 보세요.</p>
   </section>
 
-  <footer class="foot">매일 아침, 새 책과 명언·말씀으로 찾아옵니다</footer>
+  <footer class="foot"><span class="foot-mark" aria-hidden="true">✦ ✦ ✦</span>매일 아침, 새 책과 명언·말씀으로 찾아옵니다</footer>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -672,7 +1149,7 @@ button { font-family: var(--font); }
 </div>
 
 <noscript>
-  <p style="max-width:520px;margin:0 auto;padding:16px;text-align:center;color:#75674F;">이 페이지는 자바스크립트를 켜야 오늘의 책 내용이 보여요.</p>
+  <p style="max-width:540px;margin:0 auto;padding:16px;text-align:center;color:#7C6C54;">이 페이지는 자바스크립트를 켜야 오늘의 책 내용이 보여요.</p>
 </noscript>
 
 <script>
@@ -684,48 +1161,58 @@ button { font-family: var(--font); }
 
   /* 네트워크 실패 시에도 화면이 비지 않도록 오늘자 데이터를 내장한다. */
   var FALLBACK_DATA = {
-    date: '2026-12-21',
-    book: {
-      title: '죽음의 수용소에서',
-      author: '빅터 E. 프랭클',
-      category: '실존 심리학 · 의미치료',
-      oneLine: '삶의 의미를 묻기 전에, 삶이 나에게 무엇을 묻고 있는지 들어라.',
-      points: [
-        {
-          title: '빼앗길 수 없는 마지막 자유',
-          text: '프랭클은 아우슈비츠와 다하우 등 수용소에서 겪은 극한의 나날을 통해, 인간은 모든 것을 빼앗겨도 ‘주어진 상황에 어떤 태도를 취할지 선택하는 자유’만은 잃지 않는다는 것을 보았다.'
-        },
-        {
-          title: '인간을 움직이는 힘은 ‘의미’',
-          text: '쾌락이나 권력이 아니라 ‘삶의 의미를 찾으려는 의지’가 사람을 가장 깊이 움직인다고 보았다. 그가 정신과 의사로서 세운 상담 방식이 바로 의미치료(로고테라피)다.'
-        },
-        {
-          title: '의미를 만나는 세 가지 길',
-          text: '일과 창조로 무언가를 이루기, 누군가를 사랑하고 경험하기, 그리고 피할 수 없는 고통 앞에서 태도를 선택하기. 고통이 사라지지 않아도 그 안에서 취하는 태도가 삶을 바꾼다.'
-        },
-        {
-          title: '삶의 질문은 나에게로 향한다',
-          text: '삶의 의미를 추상적으로 묻기보다, 오늘 내 앞에 놓인 사람과 상황이 나에게 무엇을 요구하는지 귀 기울일 때 의미는 비로소 구체적인 모습으로 다가온다.'
-        }
-      ],
-      practice: '오늘 피할 수 없는 번거로운 일 하나를 골라, ‘이 일이 지금 나에게 무엇을 요구하는가?’를 한 문장으로 적어 보세요.'
-    },
-    quote: {
-      text: '왜 살아야 하는지 아는 사람은 거의 모든 ‘어떻게’를 견딘다.',
-      by: '프리드리히 니체',
-      note: '《죽음의 수용소에서》에서 프랭클이 인용한 말'
-    },
-    verse: {
-      ref: '시편 23:4',
-      text: '내가 사망의 음침한 골짜기로 다닐지라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시나이다',
-      meditation: '어두운 골짜기 한가운데서도 나와 함께하시는 주님을 바라보며, 오늘 하루를 평안히 시작해요.'
-    }
-  };
+  "date": "2026-12-21",
+  "book": {
+    "title": "죽음의 수용소에서",
+    "author": "빅터 E. 프랭클",
+    "category": "실존 심리학 · 의미치료",
+    "oneLine": "삶의 의미를 묻기 전에, 삶이 나에게 무엇을 묻고 있는지 들어라.",
+    "points": [
+      {
+        "title": "모든 것을 빼앗긴 자리",
+        "text": "프랭클은 1942년 가족과 함께 수용소로 끌려가 테레지엔슈타트, 아우슈비츠, 다하우의 하위 수용소를 전전하며 3년 가까이 갇혀 지냈다. 그는 부모와 형제, 아내를 모두 잃었고, 수용소에서는 이름 대신 번호로 불리며 소지품은 물론 머리카락과 옷, 사람이라는 이름표까지 빼앗겼다. 매일의 배급과 추위, 가혹한 노동과 폭력 앞에서 무너지는 사람과 버티는 사람의 차이는 무엇인지, 그는 정신과 의사로서 가까이에서 관찰했다. 《죽음의 수용소에서》는 그 날들을 기록한 책으로, 1부에 수용소 체험을, 2부에 그 경험에서 싹튼 의미치료의 핵심을 담았다."
+      },
+      {
+        "title": "빼앗길 수 없는 마지막 자유",
+        "text": "수용소에서 수감자들은 외부의 상황을 바꿀 수 없었지만, 그 상황 앞에서 어떤 태도를 취할지는 스스로 선택할 수 있었다. 프랭클은 굶주림과 모욕 속에서도 다른 수감자를 위로하고 품위를 지키는 사람들을 보았고, 반대로 먼저 스스로를 포기했다고 여기는 사람들이 한순간에 무너지는 것도 지켜보았다. 그는 이 선택의 자유를 가리켜 ‘인간에게 마지막까지 남아 있는 자유’라고 불렀다. 모든 것을 빼앗겨도 자기 태도를 고를 수 있다는 사실이, 인간을 환경의 희생물에서 책임 있는 존재로 되돌려 놓는다."
+      },
+      {
+        "title": "삶이 던지는 질문에 답하기",
+        "text": "프랭클은 삶의 의미를 추상적으로 묻지 않고, 삶이 매 순간 나에게 던지는 질문으로 받아들였다. 그는 수용소에서 ‘왜 살아야 하는지’를 붙잡은 사람이 버텨냈다고 썼고, 니체의 말을 빌려 ‘왜 사는지 아는 사람은 거의 모든 어떻게를 견딘다’고 했다. 그래서 의미는 저 멀리 정답처럼 있는 것이 아니라, 지금 내 앞에 놓인 사람과 상황, 그리고 그 상황에 내가 어떤 답을 하는가에 있다. 무슨 일을 겪고 있느냐보다 그 일을 어떻게 받아들이느냐가 삶을 바꿔 놓는다."
+      },
+      {
+        "title": "의미를 만나는 세 가지 길 — 일과 사랑",
+        "text": "사람은 자기 일을 통해 무언가를 이루고 세상에 남길 때, 그리고 누군가를 사랑하고 체험할 때 의미를 만난다. 프랭클은 수용소에서 얼어붙은 땅을 파는 가혹한 노동 속에서도 자신을 기다리는 아내를 떠올리며 버틸 힘을 얻었고, 사랑이야말로 삶을 붙들어 주는 마지막 닻이라고 고백한다. 죽음을 앞둔 한 젊은 여성은 창밖의 밤나무에 핀 두 송이 꽃을 바라보며, 이 삶이 자신을 영적으로 성장시켰다고 감사했다고 한다. 사랑과 일은 목적을 넘어, 버틸 이유가 되어 준다."
+      },
+      {
+        "title": "고통 앞에서 태도를 선택하기",
+        "text": "피할 수 없는 고통 앞에서 그것을 견디는 태도 역시 삶의 의미가 된다. 프랭클은 아내를 먼저 잃고 깊은 슬픔에 잠긴 한 노의사를 만나, 만약 그가 먼저 죽었다면 아내가 그 고통을 대신 견뎠을 것이라고 말하며, 지금 그가 슬픔을 견디는 일이 먼저 떠난 아내를 지켜 주는 사랑이라고 설명해 주었다. 그 말을 듣고 의사는 무너지지 않고 자신의 슬픔을 받아들일 수 있었다. 고통을 없앨 수 없을 때에도 그 고통에 어떤 의미를 부여하는 순간, 사람은 무너지는 대신 한 걸음을 더 내딛는다."
+      },
+      {
+        "title": "의미치료, 그리고 오늘의 질문",
+        "text": "이 경험을 바탕으로 프랭클이 세운 상담 방식이 의미치료(로고테라피)다. 인간을 가장 깊이 움직이는 힘은 쾌락이나 권력이 아니라 ‘삶의 의미를 찾으려는 의지’이며, 의미는 일과 사랑, 그리고 고통 앞의 태도에서 발견된다는 것이다. 오늘 아침, 삶이 나에게 건네는 질문은 무엇인지 조용히 귀 기울이고 작은 다짐을 하나 적어 보자."
+      }
+    ],
+    "practice": "오늘 피할 수 없는 번거로운 일 하나를 골라, ‘이 일이 지금 나에게 무엇을 요구하는가?’를 한 문장으로 적어 보세요."
+  },
+  "quote": {
+    "text": "왜 살아야 하는지 아는 사람은 거의 모든 ‘어떻게’를 견딘다.",
+    "by": "프리드리히 니체",
+    "note": "《죽음의 수용소에서》에서 프랭클이 인용한 말"
+  },
+  "verse": {
+    "ref": "시편 23:4",
+    "text": "내가 사망의 음침한 골짜기로 다닐지라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시나이다",
+    "meditation": "어두운 골짜기 한가운데서도 나와 함께하시는 주님을 바라보며, 오늘 하루를 평안히 시작해요."
+  }
+};
 
   var state = {
     data: null,
-    store: { completed: {} },
-    toastTimer: null
+    store: { completed: {}, notes: {} },
+    noteDate: null,
+    toastTimer: null,
+    noteRenderTimer: null
   };
 
   function $(id) { return document.getElementById(id); }
@@ -818,7 +1305,7 @@ button { font-family: var(--font); }
 
   /* ---------- 저장소 ---------- */
   function loadStore() {
-    var out = { completed: {} };
+    var out = { completed: {}, notes: {} };
     try {
       var raw = localStorage.getItem(STORE_KEY);
       if (!raw) return out;
@@ -836,6 +1323,14 @@ button { font-family: var(--font); }
           }
         });
       }
+      if (parsed && typeof parsed === 'object' && parsed.notes && typeof parsed.notes === 'object') {
+        Object.keys(parsed.notes).forEach(function (k) {
+          var v = parsed.notes[k];
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k) && typeof v === 'string' && v.trim()) {
+            out.notes[k] = v;
+          }
+        });
+      }
     } catch (e) { /* 저장소를 쓸 수 없어도 화면은 동작한다 */ }
     return out;
   }
@@ -848,7 +1343,18 @@ button { font-family: var(--font); }
     return (state.data && state.data.date) ? state.data.date : seoulTodayStr();
   }
 
+  function currentNote(date) {
+    return state.store.notes[date || activeDate()] || '';
+  }
+
   /* ---------- 렌더링 ---------- */
+  function updateArchDate() {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(activeDate());
+    if (!m) return;
+    if ($('archMonth')) $('archMonth').textContent = (+m[2]) + '월';
+    if ($('archDay')) $('archDay').textContent = String(+m[3]);
+  }
+
   function renderData() {
     var d = state.data;
     if (!d) return;
@@ -904,7 +1410,10 @@ button { font-family: var(--font); }
     $('meditation').textContent = d.verse.meditation;
     $('meditation').classList.toggle('hidden', !d.verse.meditation);
 
+    updateArchDate();
+    renderNoteField(false);
     renderProgress();
+    updateReadProgress();
   }
 
   function renderProgress() {
@@ -965,10 +1474,38 @@ button { font-family: var(--font); }
         body.appendChild(author);
       }
 
+      var saved = currentNote(e.date).replace(/\s+/g, ' ').trim();
+      if (saved) {
+        var notePreview = document.createElement('span');
+        notePreview.className = 'recent-note';
+        notePreview.textContent = '✍️ ' + (saved.length > 58 ? saved.slice(0, 58) + '…' : saved);
+        body.appendChild(notePreview);
+      }
+
       li.appendChild(dt);
       li.appendChild(body);
       list.appendChild(li);
     });
+  }
+
+  function renderNoteField(force) {
+    var el = $('noteInput');
+    if (!el) return;
+    var date = activeDate();
+    if (force || state.noteDate !== date) {
+      el.value = currentNote(date);
+      state.noteDate = date;
+    }
+    updateNoteStatus();
+  }
+
+  function updateNoteStatus() {
+    var status = $('noteStatus');
+    var input = $('noteInput');
+    if (!status || !input) return;
+    var hasText = !!(input.value || '').trim();
+    status.textContent = hasText ? '✓ 오늘의 다짐이 저장되어 있어요' : '아직 적지 않았어요 · 적으면 자동 저장돼요';
+    status.classList.toggle('is-saved', hasText);
   }
 
   /* ---------- 완독 체크 ---------- */
@@ -1006,6 +1543,31 @@ button { font-family: var(--font); }
     }
   }
 
+  /* ---------- 느낌 & 다짐 ---------- */
+  function saveNote(showToast) {
+    var date = activeDate();
+    var input = $('noteInput');
+    if (!input) return;
+    var val = input.value || '';
+    if (val.trim()) state.store.notes[date] = val;
+    else delete state.store.notes[date];
+    saveStore();
+    updateNoteStatus();
+    if (showToast) {
+      toast(val.trim() ? '오늘의 느낌과 다짐을 저장했어요 ✍️' : '적은 내용이 없어 비워 두었어요');
+    } else {
+      scheduleRecentRefresh();
+    }
+  }
+
+  function scheduleRecentRefresh() {
+    if (state.noteRenderTimer) clearTimeout(state.noteRenderTimer);
+    state.noteRenderTimer = setTimeout(function () {
+      state.noteRenderTimer = null;
+      renderRecent();
+    }, 250);
+  }
+
   /* ---------- 복사 ---------- */
   function buildShareText() {
     var d = state.data;
@@ -1021,6 +1583,12 @@ button { font-family: var(--font); }
     lines.push('');
     lines.push('✝️ 오늘의 말씀 · ' + d.verse.ref);
     lines.push('“' + d.verse.text + '”');
+    var note = currentNote(d.date).trim();
+    if (note) {
+      lines.push('');
+      lines.push('✍️ 오늘의 느낌 & 다짐');
+      lines.push(note);
+    }
     lines.push('');
     lines.push('👉 매일 아침 책·명언·말씀: ' + LIVE_URL);
     return lines.join('\n');
@@ -1087,6 +1655,51 @@ button { font-family: var(--font); }
     });
   }
 
+  /* ---------- BGM ---------- */
+  function setBgmState(playing) {
+    var bar = $('bgmBar');
+    var btn = $('bgmBtn');
+    var label = $('bgmBtnLabel');
+    if (!bar || !btn || !label) return;
+    bar.classList.toggle('playing', !!playing);
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    label.textContent = playing ? '⏸ BGM 일시정지' : '🎵 아침 피아노 BGM 켜기';
+  }
+
+  function initBgm() {
+    var audio = $('bgmAudio');
+    var btn = $('bgmBtn');
+    if (!audio || !btn) return;
+    audio.loop = true;
+    audio.volume = 0.55;
+
+    btn.addEventListener('click', function () {
+      if (!audio.paused) {
+        audio.pause();
+        return;
+      }
+      var p;
+      try { p = audio.play(); } catch (e) {
+        setBgmState(false);
+        toast('BGM을 재생할 수 없어요. 잠시 후 다시 눌러 주세요');
+        return;
+      }
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          setBgmState(false);
+          toast('BGM을 불러오지 못했어요. 잠시 후 다시 눌러 주세요');
+        });
+      }
+    });
+
+    audio.addEventListener('play', function () { setBgmState(true); });
+    audio.addEventListener('pause', function () { setBgmState(false); });
+    audio.addEventListener('ended', function () { setBgmState(false); });
+    audio.addEventListener('error', function () { setBgmState(false); });
+
+    setBgmState(!audio.paused);
+  }
+
   /* ---------- 토스트 ---------- */
   function toast(msg) {
     var el = $('toast');
@@ -1094,6 +1707,18 @@ button { font-family: var(--font); }
     el.classList.add('show');
     if (state.toastTimer) clearTimeout(state.toastTimer);
     state.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- 읽기 진행 바 ---------- */
+  function updateReadProgress() {
+    var fill = $('readProgressFill');
+    if (!fill) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var y = window.pageYOffset || doc.scrollTop || 0;
+    var p = max > 0 ? y / max : 0;
+    p = Math.max(0, Math.min(1, p));
+    fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
   }
 
   /* ---------- 불러오기 ---------- */
@@ -1121,6 +1746,18 @@ button { font-family: var(--font); }
     $('completeBtn').addEventListener('click', toggleComplete);
     $('copyBtn').addEventListener('click', onCopyClick);
 
+    $('noteInput').addEventListener('input', function () { saveNote(false); });
+    $('noteSaveBtn').addEventListener('click', function () {
+      saveNote(true);
+      var b = $('noteSaveBtn');
+      b.classList.add('saved');
+      b.textContent = '저장됨 ✓';
+      setTimeout(function () {
+        b.classList.remove('saved');
+        b.textContent = '다짐 저장';
+      }, 1400);
+    });
+
     $('sheetCloseBtn').addEventListener('click', closeCopySheet);
     $('copySheet').addEventListener('click', function (e) {
       if (e.target === $('copySheet')) closeCopySheet();
@@ -1131,6 +1768,9 @@ button { font-family: var(--font); }
       var ok = copyWithTextarea(ta.value);
       if (ok) toast('복사 완료! 카톡에 붙여넣어 주세요 😊');
     });
+
+    window.addEventListener('scroll', updateReadProgress, { passive: true });
+    window.addEventListener('resize', updateReadProgress);
 
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) $('todayDate').textContent = formatTodayKorean();
@@ -1143,6 +1783,8 @@ button { font-family: var(--font); }
     $('todayDate').textContent = formatTodayKorean();
     renderData();
     bindEvents();
+    initBgm();
+    updateReadProgress();
     fetchDaily();
   }
 
