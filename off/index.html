@@ -763,6 +763,7 @@ button { cursor: pointer; }
   var state = null;
   var active = null; // { startedAt, baseMs, baseAmount, running, distracted }
   var loopId = null;
+  var lastPersist = 0;
   var toastTimer = null;
   var modalCb = null;
   var restoredNotice = false;
@@ -921,6 +922,7 @@ button { cursor: pointer; }
     var raw = rawAmount();
     var rem = remainingCap();
     if (raw >= rem) { finishSession(true); return; }
+    if (Date.now() - lastPersist > 1000) { foldActive(); lastPersist = Date.now(); save(); }
     updateLive();
   }
 
