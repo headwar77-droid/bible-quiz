@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>질문의 힘 🗣️ | 오늘의 가족 토론</title>
 <meta name="theme-color" content="#0B1024">
-<meta name="description" content="매일 아침 하나씩 열리는 토론 주제로 가족이 함께 말로, 글로 생각을 나누는 앱. 내 입장 고르기 → 내 주장 → 반대 의견 보기 → 반박 → 오늘의 결론.">
+<meta name="description" content="매일 아침 하나씩 열리는 토론 주제로 가족이 함께 말로 토론하는 앱. 주제·양쪽 논거·쟁점·상대 반박거리를 한 화면에서 보고 소리로 들으며 말로 토론한 뒤, 오늘의 토론 점수를 매겨요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%23FFD166'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='bold' text-anchor='middle' fill='%232A1B00'%3E%3F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
@@ -319,6 +319,63 @@ button{font-family:var(--font);}
 .ps-mini{font-size:11.5px; color:var(--muted); font-weight:700;}
 .ps-none{font-size:11.5px; color:#7C86AE; font-weight:700;}
 
+/* ---------- 말로 토론 화면 ---------- */
+.deb-hero{position:relative; overflow:hidden; border-radius:24px; padding:18px 16px 16px; margin-bottom:12px; background:linear-gradient(150deg, rgba(96,165,250,.24), rgba(23,30,63,.92) 58%); border:1px solid rgba(147,197,253,.42); box-shadow:0 14px 36px rgba(0,0,0,.28);}
+.deb-hero::after{content:"🗣️"; position:absolute; right:-12px; top:-14px; font-size:98px; opacity:.08; transform:rotate(12deg); pointer-events:none;}
+.deb-hero .date-tag{position:relative; z-index:1;}
+.speak-btn{margin-top:13px; display:inline-flex; align-items:center; gap:6px; padding:10px 15px; border-radius:99px; font-size:13.5px; font-weight:800; border:1px solid rgba(255,209,102,.5); background:rgba(255,209,102,.16); color:#FFE7A8; cursor:pointer; white-space:nowrap; transition:transform .12s, background .15s; position:relative; z-index:1;}
+.speak-btn:active{transform:scale(.96);}
+.speak-btn.speaking{background:var(--gold); color:#2A1B00; border-color:transparent;}
+.speak-note{font-size:11.5px; color:var(--muted); margin-top:6px; position:relative; z-index:1; line-height:1.45;}
+.deb-sec{margin-bottom:13px;}
+.deb-sec .sec-title{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; font-family:var(--display); font-weight:400; font-size:17.5px; margin:15px 2px 8px; color:#F8FAFF;}
+.deb-sec .sec-title small{font-family:var(--font); font-weight:700; font-size:11.5px; color:var(--muted);}
+.pick-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.pick-side{display:block; width:100%; text-align:left; border-radius:18px; padding:11px 11px 11px; border:1.5px solid var(--border); background:rgba(255,255,255,.05); color:var(--ink); cursor:pointer; transition:border-color .15s, background .15s, transform .12s;}
+.pick-side:active{transform:scale(.98);}
+.pick-side.a{border-color:rgba(96,165,250,.4); background:rgba(96,165,250,.1);}
+.pick-side.b{border-color:rgba(244,114,182,.4); background:rgba(244,114,182,.09);}
+.pick-side.sel.a{border-color:#60A5FA; background:rgba(96,165,250,.2); box-shadow:0 0 0 3px rgba(96,165,250,.18);}
+.pick-side.sel.b{border-color:#F472B6; background:rgba(244,114,182,.2); box-shadow:0 0 0 3px rgba(244,114,182,.18);}
+.pick-side .ps-top{display:flex; align-items:center; gap:5px; margin-bottom:6px; flex-wrap:wrap;}
+.pick-side .sc-letter{width:24px; height:24px; font-size:14px;}
+.pick-side.a .sc-letter{background:linear-gradient(135deg,#93C5FD,#3B82F6); color:#0B1E4A;}
+.pick-side.b .sc-letter{background:linear-gradient(135deg,#FBCFE8,#EC4899); color:#3B0021;}
+.pick-side .ps-name{font-weight:800; font-size:13px;}
+.pick-side .ps-check{margin-left:auto; font-size:10.5px; font-weight:800; padding:3px 7px; border-radius:99px; background:rgba(255,255,255,.07); color:var(--muted); border:1px solid var(--border); white-space:nowrap;}
+.pick-side.sel .ps-check{background:var(--gold); color:#2A1B00; border-color:transparent;}
+.pick-side .ps-label{font-size:11.5px; font-weight:700; color:#C7D2F0; line-height:1.45; word-break:keep-all;}
+.arg-card{border-radius:19px; padding:13px 14px; margin-bottom:10px; border:1.5px solid var(--border); background:rgba(255,255,255,.05);}
+.arg-card.a{border-color:rgba(96,165,250,.42); background:rgba(96,165,250,.08);}
+.arg-card.b{border-color:rgba(244,114,182,.42); background:rgba(244,114,182,.07);}
+.arg-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;}
+.arg-role{font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:99px; background:rgba(255,255,255,.08); color:var(--muted); border:1px solid var(--border); white-space:nowrap;}
+.arg-role.mine{background:var(--gold); color:#2A1B00; border-color:transparent;}
+.arg-headline{font-size:14px; font-weight:800; line-height:1.5; margin:0 0 9px; word-break:keep-all;}
+.arg-points{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px;}
+.arg-points li{display:flex; gap:8px; font-size:13px; line-height:1.62; color:#E3E9FF; word-break:keep-all;}
+.arg-points .pt-num{flex:0 0 auto; width:19px; height:19px; border-radius:99px; display:grid; place-items:center; font-size:10.5px; font-weight:800; margin-top:2px; background:rgba(255,255,255,.1); color:#FFE7A8;}
+.counter-box{border-radius:18px; padding:13px 14px; background:rgba(244,114,182,.08); border:1px solid rgba(244,114,182,.34); margin-bottom:10px;}
+.counter-box .cb-title{font-size:12.5px; font-weight:800; color:#FFD3EC; margin-bottom:8px;}
+.counter-box ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+.counter-box li{font-size:13.5px; line-height:1.6; color:#FFEAF5; word-break:keep-all; padding-left:21px; position:relative;}
+.counter-box li::before{content:"💬"; position:absolute; left:0; top:1px; font-size:12px;}
+.counter-hint{font-size:12.5px; color:var(--muted); line-height:1.55; margin:0 2px 9px;}
+.finish-bar{position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; justify-content:center; padding:10px 14px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(11,16,36,0), rgba(11,16,36,.95) 46%); pointer-events:none;}
+.finish-bar .fb-inner{width:100%; max-width:492px; display:flex; gap:8px; pointer-events:auto;}
+.finish-bar .btn-home{flex:0 0 54px; padding:15px 0; font-size:18px;}
+.finish-bar .btn-finish{flex:1; padding:15px 12px; font-size:15.5px;}
+body[data-view="debate"] .app{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+.memo-details{border-radius:18px; border:1px solid var(--border); background:rgba(255,255,255,.04); margin-top:13px; padding:0 14px;}
+.memo-details summary{cursor:pointer; list-style:none; padding:12px 0; font-size:13px; font-weight:800; color:#E7EBFF; display:flex; align-items:center; gap:6px;}
+.memo-details summary::-webkit-details-marker{display:none;}
+.memo-details summary .md-chev{margin-left:auto; font-size:11px; color:var(--muted); font-weight:700;}
+.memo-details[open] summary{padding-bottom:7px;}
+.memo-details .md-body{padding-bottom:13px;}
+.memo-details textarea{width:100%; font-family:var(--font); font-size:15px; color:var(--ink); background:var(--card-2); border:1px solid var(--border); border-radius:14px; padding:11px 12px; line-height:1.6; resize:vertical; -webkit-appearance:none;}
+.memo-details textarea::placeholder{color:#6F79A3;}
+.memo-details textarea:focus{outline:none; border-color:rgba(255,209,102,.65); box-shadow:0 0 0 3px rgba(255,209,102,.13);}
+
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}}
 </style>
 </head>
@@ -336,7 +393,7 @@ button{font-family:var(--font);}
     <div class="loading">불러오는 중…</div>
   </main>
 
-  <div class="foot">기록은 이 기기에만 저장돼요 · 말로 해도, 글로 해도 좋아요</div>
+  <div class="foot">기록은 이 기기에만 저장돼요 · 말로 토론하고 점수로 남겨요</div>
 </div>
 
 <div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="카톡에 붙여넣을 문장">
@@ -364,14 +421,13 @@ button{font-family:var(--font);}
   var KEYS = { session:'ask-debate-v1:session', records:'ask-debate-v1:records', daily:'ask-debate-v1:daily' };
   var DAYS = ['일','월','화','수','목','금','토'];
   var CHANGED = { same:'그대로예요', bit:'조금 바뀌었어요', big:'많이 바뀌었어요' };
-  var STEP_NAMES = ['입장','내 주장','반대','반박','결론'];
   var SCORE_ITEMS = [
     { key:'logic', tag:'논리', emoji:'🧠', q:'근거가 논리적인가', hint:'내 주장에 이유와 근거가 있었나요? ‘왜냐하면’이 붙었나요?', tip:'다음엔 ‘왜냐하면’으로 이유를 한 가지 더 붙여 보세요.' },
     { key:'rebut', tag:'반박', emoji:'↩️', q:'상대 주장을 받아쳤는가', hint:'반대 의견에 ‘그래도 나는…’으로 답해 봤나요?', tip:'다음엔 상대 의견에 ‘그래도…’로 한 번 더 답해 보세요.' },
     { key:'persuade', tag:'설득', emoji:'💬', q:'상대를 설득할 만했는가', hint:'듣는 사람이 고개를 끄덕일 만한 말이었나요?', tip:'다음엔 결론을 한 문장으로 정리해 보세요.' },
     { key:'question', tag:'질문', emoji:'❓', q:'상대를 이해하는 질문이 있었는가', hint:'되묻는 질문으로 상대의 생각을 물어봤나요?', tip:'다음엔 상대에게 되묻는 질문을 하나 더 던져 보세요.' }
   ];
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var SPEECH = (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined');
 
   /* 오프라인·로딩 실패 때도 열리도록 넣어 둔 기본 주제 (daily-stages.json 과 같은 형식) */
   var FALLBACK_DAILY = {
@@ -456,13 +512,12 @@ button{font-family:var(--font);}
   function loadSession(){
     var s = store.get(KEYS.session, null);
     if(!s || typeof s !== 'object' || s.date !== daily.date) return null;
-    if(!s.side || (s.side !== 'A' && s.side !== 'B')) s.side = null;
-    s.step = Math.min(5, Math.max(1, Number(s.step) || 1));
-    return s;
+    if(s.side !== 'A' && s.side !== 'B') s.side = null;
+    return s; /* 예전 5단계 세션이 남아 있어도 열리게: side 만 쓰고 나머지는 그대로 둔다 */
   }
   function persistSession(){ if(session) store.set(KEYS.session, session); }
   function newSession(){
-    return { date: daily.date, side: null, stance: '', pickedIdx: -1, ownCounter: '', rebuttal: '', question: '', changed: '', conclusion: '', step: 1, updatedAt: Date.now() };
+    return { date: daily.date, side: null, updatedAt: Date.now() };
   }
 
   /* ---------- 파생 값 ---------- */
@@ -715,61 +770,85 @@ button{font-family:var(--font);}
     document.body.style.overflow = '';
   }
 
-  /* ---------- 말로 하기 (음성 입력) ---------- */
-  var recog = null, listening = false, activeMicBtn = null;
-
-  function micBtn(fieldName){
-    if(!SR) return '';
-    return '<button type="button" class="mic-btn" data-act="mic" data-target="f-' + fieldName + '">🎙️ 말로 하기</button>';
-  }
-  function stopMic(){
-    if(recog){ try{ recog.stop(); }catch(e){} }
-  }
-  function toggleMic(btn){
-    if(!SR){ toast('이 브라우저에서는 말로 입력이 안 돼요. 직접 적어 주세요'); return; }
-    if(listening){ stopMic(); return; }
-    var field = $(btn.getAttribute('data-target'));
-    if(!field) return;
-    var base = field.value ? field.value.replace(/\s+$/, '') + ' ' : '';
-    var finalText = '';
+  /* ---------- 말로 듣기 (읽어 주기) ---------- */
+  var speaking = false, speakSeq = 0;
+  function koVoice(){
+    if(!SPEECH) return null;
     try{
-      recog = new SR();
-      recog.lang = 'ko-KR';
-      recog.continuous = true;
-      recog.interimResults = true;
-      recog.maxAlternatives = 1;
-      recog.onresult = function(ev){
-        var interim = '';
-        for(var i = ev.resultIndex; i < ev.results.length; i++){
-          var t = ev.results[i][0].transcript;
-          if(ev.results[i].isFinal) finalText += t; else interim += t;
-        }
-        field.value = (base + finalText + interim).replace(/[ \t]+/g, ' ').replace(/^\s+/, '');
-        field.dispatchEvent(new Event('input', { bubbles:true }));
-      };
-      recog.onerror = function(ev){
-        var err = ev && ev.error;
-        if(err === 'not-allowed' || err === 'service-not-allowed') toast('마이크 권한을 허용해 주세요 🎤');
-        else if(err === 'no-speech') toast('잘 안 들렸어요. 다시 한 번 말해 보세요');
-        else if(err === 'audio-capture') toast('마이크를 찾을 수 없어요');
-        else if(err !== 'aborted') toast('말로 듣기가 잠시 멈췄어요. 다시 눌러 주세요');
-      };
-      recog.onend = function(){ setListening(false); };
-      recog.start();
-      setListening(true);
-      toast('듣고 있어요. 말해 보세요 🎤 (다시 누르면 멈춰요)');
-    }catch(e){
-      setListening(false);
-      toast('마이크를 켜지 못했어요. 직접 적어 주세요');
+      var vs = window.speechSynthesis.getVoices() || [];
+      var i;
+      for(i = 0; i < vs.length; i++){ if(/^ko[-_]KR/i.test(vs[i].lang || '')) return vs[i]; }
+      for(i = 0; i < vs.length; i++){ if(/^ko/i.test(vs[i].lang || '')) return vs[i]; }
+    }catch(e){}
+    return null;
+  }
+  function setSpeakBtn(on){
+    speaking = !!on;
+    var btn = document.querySelector('[data-act="speak"]');
+    if(btn){
+      btn.classList.toggle('speaking', !!on);
+      btn.textContent = on ? '⏹️ 읽기 멈추기' : '🔊 오늘 토론 소리로 듣기';
     }
   }
-  function setListening(on){
-    listening = on;
-    if(activeMicBtn){
-      activeMicBtn.classList.toggle('listening', on);
-      activeMicBtn.textContent = on ? '⏹️ 듣는 중…' : '🎙️ 말로 하기';
+  function stopSpeak(){
+    if(!SPEECH) return;
+    speakSeq++;
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    setSpeakBtn(false);
+  }
+  function speechParts(d, side){
+    var parts = [];
+    parts.push('오늘의 가족 토론 주제입니다. ' + d.topic);
+    if(d.background) parts.push(d.background);
+    function sideSpeech(k, role){
+      var sd = d.sides[k];
+      var pts = (sd.points || []).map(function(p, i){ return '근거 ' + (i + 1) + '. ' + p; }).join(' ');
+      return role + ' ' + k + ', ' + sd.name + (sd.label ? ', ' + sd.label : '') + '. ' + (sd.headline || '') + ' ' + pts;
     }
-    if(!on){ activeMicBtn = null; recog = null; }
+    if(side){
+      parts.push('내가 고른 입장은 ' + side + ' ' + d.sides[side].name + ' 쪽입니다.');
+      parts.push(sideSpeech(side, '내 입장.'));
+      parts.push(sideSpeech(side === 'A' ? 'B' : 'A', '상대 입장.'));
+    } else {
+      parts.push(sideSpeech('A', '찬성 입장.'));
+      parts.push(sideSpeech('B', '반대 입장.'));
+    }
+    if(d.issues && d.issues.length){
+      parts.push('오늘 같이 생각해 볼 쟁점입니다. ' + d.issues.map(function(it){ return it.title + '. ' + it.question; }).join(' '));
+    }
+    var cps = (d.counterpoints && d.counterpoints[side || 'A']) || [];
+    if(cps.length){
+      parts.push((side ? '상대가 던질 법한 말입니다. ' : '상대 쪽에서 던질 법한 말입니다. ') + cps.join(' '));
+    }
+    if(d.closing) parts.push('마무리 질문. ' + d.closing);
+    if(d.quote && d.quote.text) parts.push('오늘의 한마디. ' + (d.quote.thinker || '') + '. ' + d.quote.text);
+    return parts;
+  }
+  function toggleSpeak(){
+    if(!SPEECH) return;
+    if(speaking){ stopSpeak(); return; }
+    var parts = speechParts(daily, session ? session.side : null);
+    var voice = koVoice();
+    var seq = ++speakSeq;
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    setSpeakBtn(true);
+    try{
+      parts.forEach(function(text, idx){
+        var u = new window.SpeechSynthesisUtterance(text);
+        u.lang = 'ko-KR';
+        if(voice) u.voice = voice;
+        u.rate = 0.98;
+        u.pitch = 1;
+        if(idx === parts.length - 1){
+          u.onend = function(){ if(seq === speakSeq) setSpeakBtn(false); };
+          u.onerror = function(){ if(seq === speakSeq) setSpeakBtn(false); };
+        }
+        window.speechSynthesis.speak(u);
+      });
+      toast('오늘 토론을 소리로 읽어 드려요 🔊 다시 누르면 멈춰요');
+    }catch(e){
+      setSpeakBtn(false);
+    }
   }
 
   /* ---------- 렌더: 홈 ---------- */
@@ -803,10 +882,11 @@ button{font-family:var(--font);}
         var recBand = scoreBand(recTotal);
         recScoreHtml = '<div class="past-score" style="margin:0 0 8px"><span class="ps-total">💯 ' + recTotal + '점</span><span class="ps-mini">' + recBand.emoji + ' ' + esc(recBand.label) + '</span></div>';
       }
+      var recLine = rec.conclusion || rec.stance || (rec.score && rec.score.memo) || (rec.sideName ? '내 입장: ' + rec.side + ' · ' + rec.sideName + (rec.sideLabel ? ' — ' + rec.sideLabel : '') + ' 쪽으로 말로 토론했어요.' : '오늘의 토론을 마쳤어요.');
       html += '<div class="done-card">'
         + '<div class="dc-badge">✅ ' + esc(fmtDateLong(rec.date)) + ' 토론 완료</div>'
         + recScoreHtml
-        + '<p class="dc-text">' + (rec.conclusion ? esc(rec.conclusion) : esc(rec.stance)) + '</p>'
+        + '<p class="dc-text">' + esc(recLine) + '</p>'
         + '<div class="dc-btns">'
         +   '<button class="btn btn-sm btn-primary" type="button" data-act="open-record" data-date="' + esc(rec.date) + '">📖 오늘 기록 보기</button>'
         +   '<button class="btn btn-sm btn-ghost" type="button" data-act="copy-record" data-date="' + esc(rec.date) + '">📋 문장 복사</button>'
@@ -817,7 +897,7 @@ button{font-family:var(--font);}
         + '</div>';
     } else if(inProg && inProg.side){
       html += '<div class="cta-row">'
-        + '<button class="btn btn-primary" type="button" data-act="resume">▶ 이어서 하기 (' + inProg.step + '/5 · ' + esc(STEP_NAMES[inProg.step - 1]) + ')</button>'
+        + '<button class="btn btn-primary" type="button" data-act="resume">▶ 이어서 하기 (내 입장: ' + inProg.side + ' · ' + esc(d.sides[inProg.side].name) + ')</button>'
         + '<button class="text-link" type="button" data-act="restart">처음부터 다시 하기</button>'
         + '</div>';
     } else {
@@ -835,15 +915,14 @@ button{font-family:var(--font);}
     }
 
     html += '<div class="card how">'
-      + '<div class="section-kicker">이렇게 진행돼요 · 5단계</div>'
+      + '<div class="section-kicker">이렇게 진행돼요 · 말로 토론 → 점수</div>'
       + '<ol class="how-list">'
-      +   '<li><b>① 입장 고르기</b><span>A·B 중 끌리는 쪽</span></li>'
-      +   '<li><b>② 내 주장</b><span>한 줄이면 충분해요</span></li>'
-      +   '<li><b>③ 반대 의견</b><span>상대 입장에서 나올 말 보기</span></li>'
-      +   '<li><b>④ 반박하기</b><span>‘그래도 나는…’으로 답해 보기</span></li>'
-      +   '<li><b>⑤ 오늘의 결론</b><span>한 줄로 남기고 기록 저장</span></li>'
+      +   '<li><b>① 한 화면에 다</b><span>주제·양쪽 논거·쟁점·상대 반박거리·마무리 질문</span></li>'
+      +   '<li><b>② 입장 고르기</b><span>고르면 내 쪽·상대 쪽 순서로 정리돼요</span></li>'
+      +   '<li><b>③ 말로 토론</b><span>가족이나 쁘니짱과 주고받아요' + (SPEECH ? ' · 🔊 소리로 듣기' : '') + '</span></li>'
+      +   '<li><b>④ 점수 매기기</b><span>별 1~5개 · 메모는 선택</span></li>'
       + '</ol>'
-      + '<div class="how-note">' + (SR ? '💡 말로 해도 좋아요. 입력칸 옆 <b>🎙️ 말로 하기</b>를 누르고 그냥 말하면 글로 적혀요.' : '💡 짧게 한 줄이면 충분해요. 정답은 없어요.') + '<br>💯 ⑤ 결론을 마치면 <b>오늘의 토론 점수</b>(4가지 항목 · 별 1~5개)를 스스로 매겨요. 지난 토론에서 평균·약점·추세가 보여요.</div>'
+      + '<div class="how-note">💡 입력칸을 하나씩 넘기지 않아요. 화면을 보며 말로 토론하고, 다 되면 버튼 한 번으로 💯 <b>오늘의 토론 점수</b>(논리·반박·설득·질문 4가지 항목 · 별 1~5개)를 스스로 매겨요. 지난 토론에서 평균·약점·추세가 보여요.</div>'
       + '</div>';
 
     html += '<div class="card invite">'
@@ -855,133 +934,101 @@ button{font-family:var(--font);}
     return html;
   }
 
-  /* ---------- 렌더: 진행 화면 ---------- */
-  function renderPlay(){
+  /* ---------- 렌더: 말로 토론 화면 (한 화면에 다 펼침) ---------- */
+  function sideArgHtml(d, k, role, mine){
+    var sd = d.sides[k];
+    var pts = (sd.points || []).map(function(p, i){
+      return '<li><span class="pt-num">' + (i + 1) + '</span><span>' + esc(p) + '</span></li>';
+    }).join('');
+    return '<div class="arg-card ' + k.toLowerCase() + '">'
+      + '<div class="arg-top">'
+      +   '<span class="side-pill ' + k.toLowerCase() + '">' + k + ' · ' + esc(sd.name) + (sd.label ? ' — ' + esc(sd.label) : '') + '</span>'
+      +   (role ? '<span class="arg-role' + (mine ? ' mine' : '') + '">' + esc(role) + '</span>' : '')
+      + '</div>'
+      + '<p class="arg-headline">' + esc(sd.headline || '') + '</p>'
+      + '<ul class="arg-points">' + pts + '</ul>'
+      + '</div>';
+  }
+
+  function renderDebate(){
     var s = session, d = daily;
-    var prog = STEP_NAMES.map(function(name, i){
-      var n = i + 1;
-      var cls = n < s.step ? 'done' : (n === s.step ? 'on' : '');
-      return '<div class="prog-seg ' + cls + '"><div class="bar"></div>' + n + '. ' + name + '</div>';
-    }).join('');
-    var body = '';
-    if(s.step === 1) body = step1Html(d, s);
-    else if(s.step === 2) body = step2Html(d, s);
-    else if(s.step === 3) body = step3Html(d, s);
-    else if(s.step === 4) body = step4Html(d, s);
-    else body = step5Html(d, s);
+    var side = s.side;
+    var opp = side ? (side === 'A' ? 'B' : 'A') : null;
+    var html = '';
 
-    var back = s.step > 1 ? '<button class="btn btn-ghost btn-back" type="button" data-act="prev">← 이전</button>' : '';
-    var next = s.step === 5
-      ? '<button class="btn btn-primary" type="button" data-act="finish">✅ 토론 마치고 기록하기</button>'
-      : '<button class="btn btn-primary" type="button" data-act="next">다음 →</button>';
-
-    return '<div class="progress-wrap">' + prog + '</div>'
-      + '<button class="text-link exit-link" type="button" data-act="home">← 나가기 (여기까지 적은 건 저장돼요)</button>'
-      + body
-      + '<div class="nav-row">' + back + next + '</div>';
-  }
-
-  function step1Html(d, s){
-    function card(k){
-      var side = d.sides[k], sel = s.side === k;
-      var pts = (side.points || []).map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
-      return '<button class="side-card ' + k.toLowerCase() + (sel ? ' sel' : '') + '" type="button" data-act="pick-side" data-side="' + k + '" aria-pressed="' + sel + '">'
-        + '<div class="sc-top"><span class="sc-letter">' + k + '</span><span class="sc-name">' + esc(side.name) + '</span><span class="sc-label">' + esc(side.label || '') + '</span><span class="sc-check">' + (sel ? '✓ 선택' : '고르기') + '</span></div>'
-        + '<p class="sc-headline">' + esc(side.headline || '') + '</p>'
-        + '<ul class="sc-points">' + pts + '</ul>'
-        + '</button>';
-    }
-    return '<section class="step">'
-      + '<div class="step-head"><h2>① 어느 쪽에 더 끌리세요?</h2><p>정답은 없어요. 지금 마음이 가는 쪽을 고르면 돼요. 나중에 바꿔도 괜찮아요.</p></div>'
-      + '<div class="topic-strip">「' + esc(d.topic) + '」</div>'
-      + card('A') + card('B')
+    html += '<section class="deb-hero">'
+      + '<span class="date-tag">📅 ' + esc(fmtDateLong(d.date)) + '</span>'
+      + '<div class="theme-line">' + esc(d.theme || '') + '</div>'
+      + '<h1 class="topic">' + esc(d.topic) + '</h1>'
+      + '<p class="bg">' + esc(d.background || '') + '</p>'
+      + (SPEECH ? '<button type="button" class="speak-btn" data-act="speak">🔊 오늘 토론 소리로 듣기</button><div class="speak-note">주제·양쪽 논거·쟁점·상대 반박거리·마무리 질문을 차례대로 읽어 드려요.</div>' : '')
       + '</section>';
-  }
 
-  function step2Html(d, s){
-    var side = d.sides[s.side];
-    var pts = (side.points || []).map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
-    return '<section class="step">'
-      + '<div class="step-head"><h2>② 내 주장을 한 줄로 말해 보세요</h2><p>길게 안 써도 돼요. 말하듯이 적어 주세요.' + (SR ? ' 마이크를 눌러 그냥 말해도 돼요.' : '') + '</p></div>'
-      + '<div class="my-side ' + s.side.toLowerCase() + '">'
-      +   '<span class="side-pill ' + s.side.toLowerCase() + '">' + esc(currentSideLabel(d, s.side)) + '</span>'
-      +   '<div class="ms-headline">' + esc(side.headline || '') + '</div>'
-      +   '<details class="ms-points"><summary>이쪽 근거 다시 보기</summary><ul>' + pts + '</ul></details>'
-      + '</div>'
-      + '<div class="field">'
-      +   '<div class="field-top"><label for="f-stance">내 주장</label>' + micBtn('stance') + '</div>'
-      +   '<textarea id="f-stance" data-field="stance" rows="4" maxlength="600" placeholder="예: 질문을 받으면 상대가 자기 이야기를 꺼내니까 마음이 열린다고 생각해요.">' + esc(s.stance) + '</textarea>'
-      + '</div>'
-      + '<div class="hint-line">💡 ‘왜냐하면’으로 이유를 한 번만 붙여 보세요.</div>'
-      + '</section>';
-  }
+    html += '<button class="text-link exit-link" type="button" data-act="home">← 나가기 (고른 입장은 저장돼요)</button>';
 
-  function step3Html(d, s){
-    var cps = (d.counterpoints && d.counterpoints[s.side]) || [];
-    var cards = cps.map(function(c, i){
-      var sel = s.pickedIdx === i;
-      return '<button class="pick-card' + (sel ? ' sel' : '') + '" type="button" data-act="pick-counter" data-idx="' + i + '">'
-        + esc(c)
-        + '<div class="pc-foot"><span class="pc-mark">' + (sel ? '✓ 이 말이 제일 걸려요' : '이 말이 걸려요') + '</span></div>'
-        + '</button>';
-    }).join('');
-    var issues = (d.issues || []).map(function(it){
-      return '<li><b>' + esc(it.title) + '</b><p>' + esc(it.question) + '</p></li>';
-    }).join('');
-    return '<section class="step">'
-      + '<div class="step-head"><h2>③ 상대 입장에서는 이렇게 말할 거예요</h2><p>내가 고른 입장에 상대가 던질 법한 말이에요. 듣고 나니 어떤 게 제일 걸리나요?</p></div>'
-      + cards
-      + '<div class="field" style="margin-top:12px">'
-      +   '<div class="field-top"><label for="f-ownCounter">직접 하나 더 적어 보기 (선택)</label>' + micBtn('ownCounter') + '</div>'
-      +   '<input id="f-ownCounter" data-field="ownCounter" maxlength="200" value="' + esc(s.ownCounter) + '" placeholder="상대가 이렇게 말할 수도 있겠다…">'
+    html += '<div class="deb-sec" id="secPick">'
+      + '<div class="sec-title">🎯 어느 쪽에 끌리세요? <small>한쪽을 고르면 내 쪽을 먼저 보여드려요</small></div>'
+      + '<div class="pick-grid">'
+      + ['A','B'].map(function(k){
+          var sd = d.sides[k], sel = side === k;
+          return '<button type="button" class="pick-side ' + k.toLowerCase() + (sel ? ' sel' : '') + '" data-act="pick-side" data-side="' + k + '" aria-pressed="' + sel + '">'
+            + '<div class="ps-top"><span class="sc-letter">' + k + '</span><span class="ps-name">' + esc(sd.name) + '</span><span class="ps-check">' + (sel ? '✓ 내 입장' : '고르기') + '</span></div>'
+            + '<div class="ps-label">' + esc(sd.label || '') + '</div>'
+            + '</button>';
+        }).join('')
       + '</div>'
-      + '<div class="issues-box"><div class="ib-title">🧩 오늘 같이 생각해 볼 쟁점</div><ul>' + issues + '</ul></div>'
-      + '</section>';
-  }
+      + '</div>';
 
-  function step4Html(d, s){
-    var cps = (d.counterpoints && d.counterpoints[s.side]) || [];
-    var picked = (s.pickedIdx >= 0 && cps[s.pickedIdx]) ? cps[s.pickedIdx] : '';
-    var quote = '';
-    if(picked){
-      quote = '<div class="quote-box"><div class="qb-kicker">🙃 내가 고른 반대 의견</div><div class="qb-text">' + esc(picked) + '</div></div>';
+    html += '<div class="deb-sec">'
+      + '<div class="sec-title">📌 양쪽 핵심 논거</div>';
+    if(side){
+      html += sideArgHtml(d, side, '내 입장', true);
+      html += sideArgHtml(d, opp, '상대 입장', false);
     } else {
-      quote = '<div class="quote-box"><div class="qb-kicker">🙃 상대 입장에서는 이렇게 말할 수 있어요</div>' + cps.map(function(c){ return '<div class="qb-text">' + esc(c) + '</div>'; }).join('') + '</div>';
+      html += '<div class="counter-hint">한쪽을 고르면 내 편을 위에, 상대 편을 아래에 놓아 드려요.</div>';
+      html += sideArgHtml(d, 'A', '', false);
+      html += sideArgHtml(d, 'B', '', false);
     }
-    var issues = (d.issues || []).map(function(it){
-      return '<li><b>' + esc(it.title) + '</b><p>' + esc(it.question) + '</p></li>';
-    }).join('');
-    return '<section class="step">'
-      + '<div class="step-head"><h2>④ 그 반대 의견에 어떻게 답하시겠어요?</h2><p>이기려고가 아니라 ‘그래도 나는 이렇게 생각해요’를 말해 보세요.</p></div>'
-      + quote
-      + '<div class="field">'
-      +   '<div class="field-top"><label for="f-rebuttal">나의 답</label>' + micBtn('rebuttal') + '</div>'
-      +   '<textarea id="f-rebuttal" data-field="rebuttal" rows="4" maxlength="600" placeholder="예: 맞아요. 다만 질문이 없으면 말솜씨도 나를 보여 주는 데서 멈추더라고요.">' + esc(s.rebuttal) + '</textarea>'
-      + '</div>'
-      + '<div class="field">'
-      +   '<div class="field-top"><label for="f-question">상대에게 되묻고 싶은 질문 한 줄</label>' + micBtn('question') + '</div>'
-      +   '<input id="f-question" data-field="question" maxlength="200" value="' + esc(s.question) + '" placeholder="예: 최근에 누구에게 마음을 연 질문을 해 보셨어요?">'
-      + '</div>'
-      + '<div class="issues-box"><div class="ib-title">🧩 막히면 이런 질문도 던져 보세요</div><ul>' + issues + '</ul></div>'
-      + '</section>';
-  }
+    html += '</div>';
 
-  function step5Html(d, s){
-    var changedBtns = ['same','bit','big'].map(function(k){
-      return '<button type="button" class="changed-btn' + (s.changed === k ? ' sel' : '') + '" data-act="changed" data-val="' + k + '">' + esc(CHANGED[k]) + '</button>';
-    }).join('');
+    html += '<div class="deb-sec">'
+      + '<div class="sec-title">🙃 상대가 던질 법한 말</div>';
+    if(side){
+      var cps = (d.counterpoints && d.counterpoints[side]) || [];
+      html += '<div class="counter-box"><div class="cb-title">' + esc(d.sides[opp].name) + ' 쪽에서 이렇게 말할 수 있어요</div><ul>'
+        + cps.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('')
+        + '</ul></div>';
+    } else {
+      html += '<div class="counter-hint">입장을 고르면 내 입장에 반대하는 말만 추려 보여드려요.</div>';
+      ['A','B'].forEach(function(k){
+        var cps = (d.counterpoints && d.counterpoints[k]) || [];
+        if(cps.length){
+          html += '<div class="counter-box"><div class="cb-title">' + k + ' · ' + esc(d.sides[k].name) + ' 쪽에 반대하는 말</div><ul>'
+            + cps.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('')
+            + '</ul></div>';
+        }
+      });
+    }
+    html += '</div>';
+
+    if(d.issues && d.issues.length){
+      html += '<div class="issues-box"><div class="ib-title">🧩 갈리는 쟁점 · 같이 생각해 볼 질문</div><ul>'
+        + d.issues.map(function(it){ return '<li><b>' + esc(it.title) + '</b><p>' + esc(it.question) + '</p></li>'; }).join('')
+        + '</ul></div>';
+    }
+
+    html += '<div class="closing-card"><div class="section-kicker">🧭 마무리 질문</div><p>' + esc(d.closing || '') + '</p></div>';
     var q = d.quote || {};
-    return '<section class="step">'
-      + '<div class="step-head"><h2>⑤ 오늘의 결론</h2><p>입장이 그대로여도, 조금 바뀌어도 좋아요. 오늘 나온 생각을 한 줄로 남겨 보세요.</p></div>'
-      + '<div class="closing-card"><div class="section-kicker">🧭 오늘의 마무리 질문</div><p>' + esc(d.closing || '') + '</p></div>'
-      + '<div class="field">'
-      +   '<div class="field-top"><label for="f-conclusion">오늘의 결론</label>' + micBtn('conclusion') + '</div>'
-      +   '<textarea id="f-conclusion" data-field="conclusion" rows="4" maxlength="600" placeholder="예: 질문이 먼저 문을 열고, 말솜씨가 그 문 안으로 나를 데려가는 것 같아요.">' + esc(s.conclusion) + '</textarea>'
-      + '</div>'
-      + '<div class="section-kicker" style="margin-bottom:6px">처음 입장과 비교하면?</div>'
-      + '<div class="changed-row">' + changedBtns + '</div>'
-      + (q.text ? '<div class="insight-card"><div class="ic-badge">📚 오늘의 한마디</div><div class="ic-thinker">' + esc(q.thinker || '') + '</div><div class="ic-text">' + esc(q.text) + '</div></div>' : '')
-      + '</section>';
+    if(q.text){
+      html += '<div class="insight-card" style="margin-bottom:12px"><div class="ic-badge">📚 오늘의 한마디</div><div class="ic-thinker">' + esc(q.thinker || '') + '</div><div class="ic-text">' + esc(q.text) + '</div></div>';
+    }
+
+    html += '<div class="finish-bar"><div class="fb-inner">'
+      + '<button class="btn btn-ghost btn-home" type="button" data-act="home" aria-label="처음으로">🏠</button>'
+      + '<button class="btn btn-primary btn-finish" type="button" data-act="finish">💯 토론 마치고 점수 매기기</button>'
+      + '</div></div>';
+
+    return html;
   }
 
   /* ---------- 렌더: 기록 보기 ---------- */
@@ -996,12 +1043,15 @@ button{font-family:var(--font);}
       + '<span class="side-pill ' + (rec.side === 'B' ? 'b' : 'a') + '">내 입장 · ' + rec.side + ' ' + esc(rec.sideName) + (rec.sideLabel ? ' — ' + esc(rec.sideLabel) : '') + '</span>'
       + '</section>';
 
-    html += tlItem('💬', '내 주장', rec.stance, '');
-    if(rec.counterText) html += tlItem('🙃', '상대 입장에서 나온 반대 의견', rec.counterText, '');
-    if(rec.ownCounter) html += tlItem('🙃', '내가 생각해 본 반대 의견', rec.ownCounter, '');
-    html += tlItem('↩️', '나의 답', rec.rebuttal, '', '한 줄이어도 좋아요.');
-    if(rec.question) html += tlItem('❓', '상대에게 묻고 싶은 질문', rec.question, '');
-    html += tlItem('🧭', '오늘의 결론', rec.conclusion, (rec.changedLabel ? '<span class="tl-mini' + (rec.changed === 'same' ? ' muted' : '') + '">🔄 ' + esc(rec.changedLabel) + '</span>' : ''), '아직 정리하지 않았어요.');
+    var tl = '';
+    if(rec.stance) tl += tlItem('💬', '내 주장', rec.stance, '');
+    if(rec.counterText) tl += tlItem('🙃', '상대 입장에서 나온 반대 의견', rec.counterText, '');
+    if(rec.ownCounter) tl += tlItem('🙃', '내가 생각해 본 반대 의견', rec.ownCounter, '');
+    if(rec.rebuttal) tl += tlItem('↩️', '나의 답', rec.rebuttal, '');
+    if(rec.question) tl += tlItem('❓', '상대에게 묻고 싶은 질문', rec.question, '');
+    if(rec.conclusion) tl += tlItem('🧭', '오늘의 결론', rec.conclusion, (rec.changedLabel ? '<span class="tl-mini' + (rec.changed === 'same' ? ' muted' : '') + '">🔄 ' + esc(rec.changedLabel) + '</span>' : ''));
+    if(!tl) tl = '<div class="quote-box"><div class="qb-kicker">🗣️ 말로 토론한 기록</div><div class="qb-text">오늘은 글로 적지 않고 말로 토론했어요. 입장과 점수만 남겨 두었어요.</div></div>';
+    html += tl;
 
     if(rec.score && rec.score.items){
       html += scoreCardHtml(rec);
@@ -1049,13 +1099,14 @@ button{font-family:var(--font);}
       } else {
         scRow = '<div class="past-score"><span class="ps-none">💯 아직 점수 없음</span></div>';
       }
+      var preview = r.conclusion || r.stance || (r.score && r.score.memo) || '';
       html += '<button class="past-item" type="button" data-act="open-record" data-date="' + esc(r.date) + '">'
         + '<div class="past-top">'
         +   '<span class="past-date">📅 ' + esc(fmtDateShort(r.date)) + '</span>'
         +   '<span class="side-pill ' + (r.side === 'B' ? 'b' : 'a') + '">' + r.side + ' · ' + esc(r.sideName) + '</span>'
         + '</div>'
         + '<div class="past-topic">' + esc(r.topic) + '</div>'
-        + '<div class="past-preview">' + esc(r.conclusion || r.stance || '') + '</div>'
+        + (preview ? '<div class="past-preview">' + esc(preview) + '</div>' : '')
         + scRow
         + '</button>';
     });
@@ -1081,14 +1132,15 @@ button{font-family:var(--font);}
         + '</div>';
     }).join('');
     return '<section class="step">'
-      + '<div class="step-head"><h2>💯 오늘의 토론 점수</h2><p>스스로에게 점수를 매겨 보세요. 잘한 점과 다음에 고칠 점이 한눈에 보여요. 건너뛰어도 괜찮아요.</p></div>'
-      + '<div class="score-head-card"><div class="shc-topic">「' + esc(rec.topic) + '」</div></div>'
+      + '<div class="step-head"><h2>💯 오늘의 토론 점수</h2><p>방금 말로 나눈 토론을 떠올리며 스스로에게 점수를 매겨 보세요. 잘한 점과 다음에 고칠 점이 한눈에 보여요. 건너뛰어도 괜찮아요.</p></div>'
+      + '<div class="score-head-card"><div class="shc-topic">「' + esc(rec.topic) + '」</div>'
+      +   '<div style="margin-top:7px"><span class="side-pill ' + (rec.side === 'B' ? 'b' : 'a') + '">내 입장 · ' + rec.side + ' ' + esc(rec.sideName) + (rec.sideLabel ? ' — ' + esc(rec.sideLabel) : '') + '</span></div></div>'
       + itemsHtml
       + '<div class="score-summary" id="scoreSummary">' + scoreSummaryHtml(scoreDraft) + '</div>'
-      + '<div class="field" style="margin-top:13px">'
-      +   '<div class="field-top"><label for="f-scoreMemo">한 줄 메모 — 잘한 점 · 다음에 고칠 점 (선택)</label></div>'
-      +   '<textarea id="f-scoreMemo" data-score-memo="1" rows="2" maxlength="240" placeholder="예: 상대 의견을 정면으로 다뤄서 좋았어요. 다음엔 근거를 하나 더 들어 볼래요.">' + esc(scoreDraft.memo || '') + '</textarea>'
-      + '</div>'
+      + '<details class="memo-details"' + (String(scoreDraft.memo || '').trim() ? ' open' : '') + '>'
+      +   '<summary>📝 한 줄 메모 남기기 (선택 · 잘한 점 · 다음에 고칠 점)<span class="md-chev">▾</span></summary>'
+      +   '<div class="md-body"><textarea id="f-scoreMemo" data-score-memo="1" rows="2" maxlength="240" placeholder="예: 상대 의견을 정면으로 다뤄서 좋았어요. 다음엔 근거를 하나 더 들어 볼래요.">' + esc(scoreDraft.memo || '') + '</textarea></div>'
+      + '</details>'
       + '<div class="nav-row">'
       +   '<button class="btn btn-ghost" type="button" data-act="skip-score">건너뛰기</button>'
       +   '<button class="btn btn-primary" type="button" data-act="save-score">💯 점수 저장</button>'
@@ -1098,46 +1150,43 @@ button{font-family:var(--font);}
   }
 
   /* ---------- 렌더 dispatcher ---------- */
-  function render(){
+  function render(keepScroll){
     var main = $('main');
     if(!main || !daily) return;
-    if(view === 'play' && session) main.innerHTML = renderPlay();
+    if(view !== 'debate' && SPEECH && speaking) stopSpeak();
+    if(view === 'debate' && session) main.innerHTML = renderDebate();
     else if(view === 'score') main.innerHTML = renderScoreView();
     else if(view === 'record') main.innerHTML = renderRecordView();
     else if(view === 'past') main.innerHTML = renderPast();
     else main.innerHTML = renderHome();
     document.body.dataset.view = view;
-    try{ window.scrollTo(0, 0); }catch(e){}
+    if(!keepScroll){ try{ window.scrollTo(0, 0); }catch(e){} }
   }
 
   /* ---------- 동작 ---------- */
-  function validateStep(step){
-    var s = session;
-    if(step === 1 && !s.side){ toast('A·B 중 한쪽을 먼저 골라 주세요 🙂'); return false; }
-    if(step === 2 && !String(s.stance || '').trim()){ toast('내 주장을 한 줄만 적어 주세요. 말로 해도 좋아요!'); return false; }
-    return true;
-  }
-
   function finishSession(){
-    if(!validateStep(1) || !validateStep(2)){ session.step = !session.side ? 1 : 2; persistSession(); render(); return; }
     var d = daily, s = session;
+    if(!s || !s.side){
+      toast('어느 쪽 입장인지 먼저 골라 주세요 🙂');
+      var pick = $('secPick');
+      if(pick && pick.scrollIntoView){ try{ pick.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }
+      return;
+    }
+    stopSpeak();
     var sideObj = d.sides[s.side];
-    var cps = (d.counterpoints && d.counterpoints[s.side]) || [];
-    var counterText = (s.pickedIdx >= 0 && cps[s.pickedIdx]) ? cps[s.pickedIdx] : '';
-    var ch = s.changed || 'same';
     var rec = {
       date: d.date, emoji: d.emoji || '🗣️', theme: d.theme, topic: d.topic,
       side: s.side, sideName: sideObj.name, sideLabel: sideObj.label || '',
-      stance: String(s.stance || '').trim(),
-      counterText: counterText,
-      ownCounter: String(s.ownCounter || '').trim(),
-      rebuttal: String(s.rebuttal || '').trim(),
-      question: String(s.question || '').trim(),
-      changed: ch,
-      changedLabel: CHANGED[ch] || CHANGED.same,
-      conclusion: String(s.conclusion || '').trim(),
+      mode: 'voice',
       finishedAt: Date.now()
     };
+    /* 개편 전 5단계 세션에 적어 둔 글이 남아 있으면 버리지 않고 함께 기록한다 */
+    if(String(s.stance || '').trim()) rec.stance = String(s.stance).trim();
+    if(String(s.ownCounter || '').trim()) rec.ownCounter = String(s.ownCounter).trim();
+    if(String(s.rebuttal || '').trim()) rec.rebuttal = String(s.rebuttal).trim();
+    if(String(s.question || '').trim()) rec.question = String(s.question).trim();
+    if(String(s.conclusion || '').trim()) rec.conclusion = String(s.conclusion).trim();
+    if(rec.conclusion){ var ch = s.changed || 'same'; rec.changed = ch; rec.changedLabel = CHANGED[ch] || CHANGED.same; }
     records = records.filter(function(r){ return r.date !== rec.date; });
     records.push(rec);
     records.sort(function(a, b){ return String(b.date).localeCompare(String(a.date)); });
@@ -1150,13 +1199,13 @@ button{font-family:var(--font);}
     scoreDraft = emptyScoreDraft(null);
     view = 'score';
     render();
-    toast('오늘의 토론을 기록했어요 ✅ 이제 점수를 매겨 볼까요?');
+    toast('오늘의 말로 토론을 마쳤어요 ✅ 이제 점수를 매겨 볼까요?');
   }
 
   function startNew(){
     session = newSession();
     persistSession();
-    view = 'play';
+    view = 'debate';
     render();
   }
 
@@ -1168,11 +1217,10 @@ button{font-family:var(--font);}
       }
       startNew(); return;
     }
-    if(act === 'resume'){ if(session){ view = 'play'; render(); } return; }
+    if(act === 'resume'){ if(session){ view = 'debate'; render(); } return; }
     if(act === 'home'){ view = 'home'; render(); return; }
     if(act === 'past'){ view = 'past'; render(); return; }
-    if(act === 'prev'){ if(session && session.step > 1){ session.step--; persistSession(); render(); } return; }
-    if(act === 'next'){ if(session && session.step < 5 && validateStep(session.step)){ session.step++; session.updatedAt = Date.now(); persistSession(); render(); } return; }
+    if(act === 'speak'){ toggleSpeak(); return; }
     if(act === 'finish'){ finishSession(); return; }
     if(act === 'rate'){
       if(scoreDraft){
@@ -1187,22 +1235,12 @@ button{font-family:var(--font);}
     if(act === 'pick-side'){
       if(session){
         var nextSide = el.getAttribute('data-side');
-        if(session.side !== nextSide){ session.side = nextSide; session.pickedIdx = -1; }
+        if(session.side !== nextSide){ if(SPEECH && speaking) stopSpeak(); session.side = nextSide; }
         session.updatedAt = Date.now();
-        persistSession(); render();
+        persistSession(); render(true);
       }
       return;
     }
-    if(act === 'pick-counter'){
-      if(session){
-        var idx = Number(el.getAttribute('data-idx'));
-        session.pickedIdx = (session.pickedIdx === idx) ? -1 : idx;
-        persistSession(); render();
-      }
-      return;
-    }
-    if(act === 'changed'){ if(session){ session.changed = el.getAttribute('data-val'); persistSession(); render(); } return; }
-    if(act === 'mic'){ activeMicBtn = el; toggleMic(el); return; }
     if(act === 'open-record'){ viewingDate = el.getAttribute('data-date'); freshSaved = false; view = 'record'; render(); return; }
     if(act === 'delete-record'){
       var dd = el.getAttribute('data-date');
@@ -1252,8 +1290,6 @@ button{font-family:var(--font);}
     var el = e.target;
     if(!el || !el.getAttribute) return;
     if(el.getAttribute('data-score-memo')){ if(scoreDraft) scoreDraft.memo = el.value; return; }
-    var field = el.getAttribute('data-field');
-    if(field && session){ session[field] = el.value; persistSession(); }
   });
 
   $('brandBtn').addEventListener('click', function(){ view = 'home'; render(); });
